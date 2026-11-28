@@ -89,7 +89,9 @@ for path in glob.glob("**/*", recursive=True):
         continue
     if os.path.abspath(path) == os.path.abspath(__file__):
         continue  # this file necessarily contains the patterns it searches for
-    if path == OWN_LICENSE:
+    # A vertical that carries its own terms keeps them at `overlay/LICENSE`, which the generator
+    # lays over the emitted root. That file is the vertical's own license, not somebody else's.
+    if path == OWN_LICENSE or path.endswith("/overlay/LICENSE"):
         continue
 
     name = os.path.basename(path)
