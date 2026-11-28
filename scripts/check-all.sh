@@ -37,6 +37,8 @@ run "Never blocks are internally consistent" \
   python3 scripts/check-never-blocks.py
 run "OpenAI/Codex manifests are current" \
   python3 scripts/build-port.py --check
+run "ChatGPT directory listings are valid" \
+  python3 scripts/build-listing.py --check
 run "Source catalog is valid" \
   python3 scripts/check-sources.py
 run "Skill source files are current" \

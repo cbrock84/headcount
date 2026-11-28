@@ -20,6 +20,9 @@ What a vertical config may do:
   * add skills           `verticals/<slug>/skills/<dept>/<skill>/SKILL.md`, discovered on disk
   * extend a core skill  `verticals/<slug>/context/<dept>/<skill>.md`, spliced in ahead of `## Never`
   * drop a department    `[emit] exclude_departments`
+  * add a department     a `[[department]]` entry
+  * change its license   `[license]`, for a pack that is sold rather than given away
+  * lay files over it    `verticals/<slug>/overlay/**`, copied verbatim over the emitted tree
 
 It may not edit a core skill in place. A core skill that is wrong for every vertical is wrong in the
 core, and belongs in a core fix.
@@ -31,9 +34,9 @@ Usage:
 """
 import argparse
 import glob
+import importlib.util
 import json
 import os
-import re
 import re
 import shutil
 import subprocess
@@ -43,6 +46,27 @@ import tomllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERTICALS = os.path.join(ROOT, "verticals")
+
+
+def load_port():
+    """`build-port.py`, loaded as a module so the emitted Codex manifests come from one generator.
+
+    The file name has a hyphen, so it cannot be imported by name. A second copy of `codex_plugin`
+    here would be the drift this repository is built to prevent: the core's ChatGPT manifests and
+    a vertical's would be written by two functions that agree only until one of them is edited.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "build_port", os.path.join(ROOT, "scripts", "build-port.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+PORT = load_port()
+
+# Workflows that cannot run downstream. `sources.yml` calls `scripts/check-sources.py`, which stays
+# upstream with the catalog it reads, so the emitted copy failed every Monday in every vertical.
+UPSTREAM_ONLY_WORKFLOWS = ["sources.yml"]
 
 # Copied into the emitted repository verbatim. The three document generators are deliberately not
 # among them: the emitted README is written by this script, so a "README is current" check
@@ -84,7 +108,7 @@ run "Manifests parse" \\
   python3 -c "
 import json,glob,sys
 bad=[]
-for f in ['.claude-plugin/marketplace.json']+glob.glob('plugins/*/.claude-plugin/plugin.json'):
+for f in ['.claude-plugin/marketplace.json','.agents/plugins/marketplace.json']+glob.glob('plugins/*/.claude-plugin/plugin.json')+glob.glob('plugins/*/.codex-plugin/plugin.json'):
     try: json.load(open(f))
     except Exception as e: bad.append(f'{f}: {e}')
 for b in bad: print(' ',b)
@@ -248,9 +272,25 @@ reach for it.
 """
 
 
+def license_terms(config):
+    """What the vertical says about its own license, with the core's MIT as the default.
+
+    A vertical that is sold carries a department under different terms from the core around it.
+    Until this existed the emitted README said "MIT, the same as the core" for every vertical,
+    including one whose LICENSE file said otherwise — two statements about the same repository,
+    and the wrong one was the one people read.
+    """
+    terms = config.get("license", {})
+    return {
+        "spdx": terms.get("spdx", "MIT"),
+        "summary": terms.get("summary", "MIT, the same as the core. See `LICENSE`.").strip(),
+    }
+
+
 def emit(slug, config, out):
     vertical, repo = config["vertical"], config["repo"]
     title = vertical["title"]
+    terms = license_terms(config)
     name = vertical.get("name", f"headcount-{slug}")
     excluded = set(config.get("emit", {}).get("exclude_departments", []))
     departments = [d for d in core_departments() if d not in excluded]
@@ -273,6 +313,7 @@ def emit(slug, config, out):
     departments += [e["name"] for e in added]
     new_departments = {e["name"]: e for e in added}
 
+    core_titles = PORT.titles()
     skills, context = collect(slug)
     for (dept, skill) in list(skills) + list(context):
         if dept not in departments:
@@ -309,6 +350,7 @@ def emit(slug, config, out):
                     "version": "1.0.0",
                     "author": {"name": vertical.get("author", "Chris Brock")},
                     "repository": repo["url"],
+                    "license": terms["spdx"],
                     "keywords": entry.get("keywords", []),
                 }, handle, indent=2)
                 handle.write("\n")
@@ -335,6 +377,19 @@ def emit(slug, config, out):
         open(manifest_path, "a", encoding="utf-8").write("\n")
         counts[dept] = len(glob.glob(os.path.join(dst, "skills", "*", "SKILL.md")))
 
+        # The ChatGPT/Codex manifest, written from the emitted Claude manifest by the same function
+        # the core uses. A copied core department already carries one, and it is rewritten anyway:
+        # the copy names the core's repository, and this one is installed from the vertical's. A
+        # department the vertical brings had none at all, which is how a pack that advertised
+        # ChatGPT support shipped its only new department without a way to install it there.
+        manifest = json.load(open(manifest_path, encoding="utf-8"))
+        display = new_departments[dept]["title"] if dept in new_departments else core_titles[dept]
+        codex = PORT.codex_plugin(manifest, display, manifest.get("license", "MIT"))
+        os.makedirs(os.path.join(dst, ".codex-plugin"), exist_ok=True)
+        with open(os.path.join(dst, ".codex-plugin", "plugin.json"), "w", encoding="utf-8") as handle:
+            json.dump(codex, handle, indent=2)
+            handle.write("\n")
+
     # Marketplace manifest, renamed and re-sourced.
     marketplace = json.load(open(os.path.join(ROOT, ".claude-plugin", "marketplace.json"), encoding="utf-8"))
     marketplace["name"] = name
@@ -356,22 +411,31 @@ def emit(slug, config, out):
     with open(os.path.join(out, ".claude-plugin", "marketplace.json"), "w", encoding="utf-8") as handle:
         json.dump(marketplace, handle, indent=2)
         handle.write("\n")
+    # The marketplace ChatGPT and Codex read, from the emitted Claude marketplace rather than the
+    # core's copy, so a department the vertical added or dropped is added or dropped here too.
+    os.makedirs(os.path.join(out, ".agents", "plugins"))
+    with open(os.path.join(out, ".agents", "plugins", "marketplace.json"), "w",
+              encoding="utf-8") as handle:
+        handle.write(PORT.codex_marketplace(marketplace))
 
     # The surface map, charters, and the checks that still apply downstream.
     os.makedirs(os.path.join(out, "docs"))
     surfaces = open(os.path.join(ROOT, "docs", "AGENT-SURFACES.md"), encoding="utf-8").read()
     shutil.copytree(os.path.join(ROOT, ".claude"), os.path.join(out, ".claude"))
     for entry in added:
-        name = entry["name"]
+        # Not `name`: that is the vertical's own name, which the README and the install strings
+        # are written from further down. Reusing it here retitled every emitted README after the
+        # last department the vertical added.
+        dept_name = entry["name"]
         # A roster row, a surface block and a charter, in the same change — the rule the map states
         # for a new department, applied by the generator because nobody is there to apply it by hand.
         surfaces = surfaces.replace(
             "verticals            builder    installed  proposes\n",
-            f"{name:<20} builder    installed  autonomous\n", 1)
+            f"{dept_name:<20} builder    installed  autonomous\n", 1)
         surfaces = surfaces.replace(
             "```surface:repo-meta",
-            f"```surface:{name}\nplugins/{name}/**\n```\n\n```surface:repo-meta", 1)
-        with open(os.path.join(out, ".claude", "agents", f"{name}.md"), "w",
+            f"```surface:{dept_name}\nplugins/{dept_name}/**\n```\n\n```surface:repo-meta", 1)
+        with open(os.path.join(out, ".claude", "agents", f"{dept_name}.md"), "w",
                   encoding="utf-8") as handle:
             handle.write(charter(entry, title))
     # `verticals` and `sources` own nothing in an emitted repository — their inputs stay upstream —
@@ -388,6 +452,11 @@ def emit(slug, config, out):
     open(check_all, "w", encoding="utf-8").write(CHECK_ALL)
     os.chmod(check_all, 0o755)
     shutil.copytree(os.path.join(ROOT, ".github"), os.path.join(out, ".github"))
+    for workflow in UPSTREAM_ONLY_WORKFLOWS:
+        os.remove(os.path.join(out, ".github", "workflows", workflow))
+    # A Sponsor button on a repository people paid to get into asks them to pay twice.
+    if not config.get("emit", {}).get("sponsor", True):
+        os.remove(os.path.join(out, ".github", "FUNDING.yml"))
     for name_ in ("LICENSE", ".gitattributes", ".gitignore"):
         shutil.copy2(os.path.join(ROOT, name_), os.path.join(out, name_))
 
@@ -399,15 +468,37 @@ def emit(slug, config, out):
         )
     )
     open(os.path.join(out, "README.md"), "w", encoding="utf-8").write(
-        readme(config, departments, counts, banner, name)
+        readme(config, departments, counts, banner, name, terms)
     )
+
+    # Last, so it wins: files a vertical lays over the emitted tree verbatim. A sold pack needs its
+    # own LICENSE and its own contributing notes, and without somewhere upstream to keep them they
+    # were edited into the emitted repository by hand — the one thing the rule above forbids.
+    # Discovered on disk, like skills, so there is no list to forget.
+    overlay = os.path.join(VERTICALS, slug, "overlay")
+    for path in sorted(glob.glob(os.path.join(overlay, "**", "*"), recursive=True)
+                       + glob.glob(os.path.join(overlay, "**", ".*"), recursive=True)):
+        if os.path.isdir(path):
+            continue
+        rel = os.path.relpath(path, overlay)
+        if rel.split(os.sep)[0] == "plugins":
+            die(f"verticals/{slug}/overlay/{rel} would overwrite a department — skills go under "
+                f"skills/ or context/, where the collision checks see them")
+        os.makedirs(os.path.dirname(os.path.join(out, rel)) or out, exist_ok=True)
+        shutil.copy2(path, os.path.join(out, rel))
     return sum(counts.values()), len(departments)
 
 
-def readme(config, departments, counts, banner, name):
+def readme(config, departments, counts, banner, name, terms):
     vertical, repo = config["vertical"], config["repo"]
     total = sum(counts.values())
     added = config.get("_added", [])
+    # Install the department the vertical is for, when it brings one. `operations` is the fallback
+    # because every vertical so far adds to it, and it cannot be assumed present: a vertical may
+    # exclude it.
+    brought = [e["name"] for e in config.get("department", [])]
+    example = (brought or [d for d in ("operations",) if d in departments] or departments)[0]
+    notice = vertical.get("notice", "").strip()
     lines = [
         f"# {name}",
         "",
@@ -415,13 +506,20 @@ def readme(config, departments, counts, banner, name):
         "",
         banner,
         "",
+    ]
+    if notice:
+        lines += [notice, ""]
+    lines += [
         f"{len(departments)} departments, {total} skills. Every department installs on its own, so "
         "only the function you are asking about loads.",
         "",
         "```",
         f"/plugin marketplace add {repo['url'].rstrip('/').split('github.com/')[-1]}",
-        f"/plugin install operations@{name}",
+        f"/plugin install {example}@{name}",
         "```",
+        "",
+        "ChatGPT and Codex read the same skills: add this repository as a plugin marketplace "
+        "there, or copy the department you want into `.agents/skills/`.",
         "",
         "## What this adds over the core",
         "",
@@ -443,7 +541,7 @@ def readme(config, departments, counts, banner, name):
         "",
         "## License",
         "",
-        "MIT, the same as the core. See `LICENSE`.",
+        terms["summary"],
         "",
     ]
     return "\n".join(lines)

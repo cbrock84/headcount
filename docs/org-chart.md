@@ -61,17 +61,19 @@ industry-specific now maps to a skill, and the gaps below are what remains.
 
 ### Tier 1 — worth building next
 
-**Customer Experience depth.** Five skills, now the thinnest department. Missing
-`customer-onboarding`, `churn-and-recovery`, and `community`.
+**Customer Experience depth.** The thinnest operating department. Onboarding is covered by
+`customer-experience:customer-onboarding-and-implementation` and churn by `revenue:retention`;
+`community` is still missing.
 
-**Legal depth.** Missing `ip-and-licensing` and `audit-readiness` — the latter pairing with
-`finance:internal-controls-and-audit`, which covers controls over financial reporting but not
-readiness for a wider audit.
+**Legal depth.** `legal-risk:intellectual-property` now exists. Still missing `audit-readiness` —
+pairing with `finance:internal-controls-and-audit`, which covers controls over financial reporting
+but not readiness for a wider audit.
 
-**Corporate Strategy depth.** Five skills. Missing `competitive-intelligence` and `market-entry`.
+**Corporate Strategy depth.** `corporate-strategy:market-entry` now exists. Still missing
+`competitive-intelligence`.
 
-**Product depth.** Nine skills, but weighted toward design and interface craft. Missing
-`product-discovery` and `roadmap-prioritization`.
+**Product depth.** Weighted toward design and interface craft. `product:product-discovery` now
+exists; `roadmap-prioritization` is still missing.
 
 ### Tier 2 — real, but situational
 
@@ -79,15 +81,13 @@ readiness for a wider audit.
 nothing covers all-hands, change communication, or executive voice. `pmo:change-and-adoption`
 covers rollout communication only.
 
-**Investor relations.** Matters once there are investors, and not before.
-
 **Labor and union relations.** SOC 13-1075. `people:employee-relations` covers individual
 grievances and investigations; collective bargaining is a different discipline. Weighted toward
-manufacturing, logistics and retail, so it belongs with the vertical packs rather than the core.
+manufacturing, logistics and retail, so it ships with the industrial vertical rather than the core.
 
 **Industrial production management.** SOC 11-3051. `operations:quality-management` and
-`operations:capacity-and-demand-planning` cover the general disciplines; plant-floor management is
-vertical.
+`operations:capacity-and-demand-planning` cover the general disciplines; plant-floor management
+ships with the industrial vertical.
 
 ### Tier 3 — when the business needs them
 

@@ -50,15 +50,19 @@ def departments(marketplace):
     return [p["name"] for p in marketplace["plugins"]]
 
 
-def codex_plugin(claude, title):
-    """The Codex manifest for one department, from the Claude manifest of the same department."""
+def codex_plugin(claude, title, license_="MIT"):
+    """The Codex manifest for one department, from the Claude manifest of the same department.
+
+    `license_` is a parameter because `build-vertical.py` calls this for departments that are not
+    the core's to license: a vertical that is sold carries its own terms.
+    """
     return {
         "name": claude["name"],
         "version": claude["version"],
         "description": claude["description"],
         "author": claude["author"],
         "repository": claude.get("repository", ""),
-        "license": "MIT",
+        "license": license_,
         "keywords": claude.get("keywords", []),
         # A path, not a list — Codex discovers the directory. One less thing to regenerate when a
         # skill is added.
@@ -71,6 +75,23 @@ def codex_plugin(claude, title):
             "developerName": claude["author"]["name"],
         },
     }
+
+
+def codex_marketplace(marketplace):
+    """The marketplace file ChatGPT and Codex read, from the Claude marketplace beside it."""
+    return json.dumps({
+        "name": marketplace["name"],
+        "interface": {"displayName": marketplace["name"]},
+        "plugins": [
+            {
+                "name": p["name"],
+                "source": {"source": "local", "path": f"./plugins/{p['name']}"},
+                "policy": {"installation": "AVAILABLE"},
+                "category": CATEGORY,
+            }
+            for p in marketplace["plugins"]
+        ],
+    }, indent=2) + "\n"
 
 
 def agents_md(department_count, skill_count, titles_by_slug, order):
@@ -157,19 +178,7 @@ def build():
         wanted[f"plugins/{department}/.codex-plugin/plugin.json"] = json.dumps(
             codex_plugin(claude, titles_by_slug[department]), indent=2) + "\n"
 
-    wanted[".agents/plugins/marketplace.json"] = json.dumps({
-        "name": marketplace["name"],
-        "interface": {"displayName": marketplace["name"]},
-        "plugins": [
-            {
-                "name": p["name"],
-                "source": {"source": "local", "path": f"./plugins/{p['name']}"},
-                "policy": {"installation": "AVAILABLE"},
-                "category": CATEGORY,
-            }
-            for p in marketplace["plugins"]
-        ],
-    }, indent=2) + "\n"
+    wanted[".agents/plugins/marketplace.json"] = codex_marketplace(marketplace)
 
     wanted["AGENTS.md"] = agents_md(len(order), total, titles_by_slug, order)
     return wanted
