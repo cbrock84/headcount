@@ -444,6 +444,8 @@ def emit(slug, config, out):
         surfaces = re.sub(rf"^{gone}\s+builder\s+installed\s+\w+\n", "", surfaces, flags=re.M)
         surfaces = re.sub(rf"```surface:{gone}\n.*?```\n\n", "", surfaces, flags=re.S)
         os.remove(os.path.join(out, ".claude", "agents", f"{gone}.md"))
+    # The directory listings stay upstream too, so repo-meta does not claim them downstream.
+    surfaces = surfaces.replace("listings/**\n", "", 1)
     open(os.path.join(out, "docs", "AGENT-SURFACES.md"), "w", encoding="utf-8").write(surfaces)
     os.makedirs(os.path.join(out, "scripts"))
     for script in EMIT_SCRIPTS:
