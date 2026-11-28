@@ -87,6 +87,7 @@ summary = "The Compliance department is proprietary; the rest is MIT. See `LICEN
 
 [emit]
 sponsor = false                                      # a paid repository does not ask twice
+banner = false                                       # its source is not in the public upstream
 ```
 
 The license text itself is `overlay/LICENSE`. Core departments keep the core's MIT license in their

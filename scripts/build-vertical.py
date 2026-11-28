@@ -504,9 +504,12 @@ def readme(config, departments, counts, banner, name, terms):
         "",
         vertical.get("tagline", ""),
         "",
-        banner,
-        "",
     ]
+    # The banner tells a reader to fix things upstream. A sold pack's source is not in the public
+    # upstream, so there the banner points a customer at a directory they cannot see; such a
+    # vertical turns it off and says what is true in its own notice and contributing notes.
+    if config.get("emit", {}).get("banner", True):
+        lines += [banner, ""]
     if notice:
         lines += [notice, ""]
     lines += [
