@@ -43,6 +43,8 @@ run "Source catalog is valid" \
   python3 scripts/check-sources.py
 run "Skill source files are current" \
   python3 scripts/build-sources.py --check
+run "Company context block is current" \
+  python3 scripts/build-context.py --check
 run "Department handoffs are current" \
   python3 scripts/build-handoff.py --check
 run "Verticals emit and pass their own checks" \

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="AGENTS.md"><img alt="Runs in Claude Code and ChatGPT" src="https://img.shields.io/badge/runs%20in-Claude%20Code%20%C2%B7%20ChatGPT-D97757?style=flat-square"></a>
   <img alt="16 departments" src="https://img.shields.io/badge/departments-16-3F4B5B?style=flat-square">
-  <img alt="172 skills" src="https://img.shields.io/badge/skills-172-3F4B5B?style=flat-square">
+  <img alt="173 skills" src="https://img.shields.io/badge/skills-173-3F4B5B?style=flat-square">
   <a href="docs/SOURCES.md"><img alt="184 cited sources" src="https://img.shields.io/badge/cited%20sources-184-3F4B5B?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT licensed" src="https://img.shields.io/badge/license-MIT-3F4B5B?style=flat-square"></a>
 </p>
@@ -23,7 +23,7 @@
   <a href="https://cbrock84.github.io/headcount/org-chart.html">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/org-chart-dark.png">
-      <img alt="The headcount org chart — 16 departments, 172 skills, searchable" src="docs/assets/org-chart-light.png" width="840">
+      <img alt="The headcount org chart — 16 departments, 173 skills, searchable" src="docs/assets/org-chart-light.png" width="840">
     </picture>
   </a>
 </p>
@@ -33,7 +33,7 @@
 </p>
 
 An agent organization structured as a company: a chief executive over
-16 departments, 172 skills in total.
+16 departments, 173 skills in total.
 
 Every department is an independently installable plugin, so a project loads only the functions it
 needs rather than all of them at once.
@@ -85,7 +85,7 @@ to as a subagent with its own exclusive write surface.
 ## Departments
 
 <details>
-<summary><b>Office of the CEO</b> (Chief Executive) — 7 skills</summary>
+<summary><b>Office of the CEO</b> (Chief Executive) — 8 skills</summary>
 
 | Skill | What it does |
 |---|---|
@@ -94,6 +94,7 @@ to as a subagent with its own exclusive write surface.
 | `business-growth-consultant` | Finds the single constraint currently limiting a business's growth and the highest-leverage moves against it, rather than producing a list of everything that could…. |
 | `ceo-advisor` | Pressure-tests a decision, plan, or idea before it is committed to — surfacing the assumption it rests on, the case against it, and what would have to be true for i…. |
 | `chief-executive` | Sets direction, allocates capital and attention, and makes the calls no one else can make. |
+| `company-onboarding` | Interviews once about the company and writes a short company profile that every other skill reads, so answers are for this company rather than a generic one. |
 | `fundraising-and-investor-relations` | Raises capital and manages the relationship afterward — deciding how much and why, understanding what dilution and preferences actually cost, running a process with…. |
 | `saas-idea-validator` | Evaluates a software or startup idea against problem, market, competition, monetization, defensibility, and execution, and returns a verdict rather than encourageme…. |
 
