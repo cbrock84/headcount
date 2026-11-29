@@ -135,3 +135,9 @@ to reproduce; the use note on each is binding.
 4. **Blocking or not**, stated explicitly.
 5. **What would resolve it**, specifically.
 6. **If accepted:** who accepted, when it expires, what is monitored meanwhile.
+
+<!-- BEGIN GENERATED: handoff -->
+## Other departments
+
+A skill written as `department:skill` belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. `references/departments.md` in this skill lists every other department, with the install step for Claude Code and for ChatGPT.
+<!-- END GENERATED: handoff -->

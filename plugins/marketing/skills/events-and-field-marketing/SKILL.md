@@ -80,3 +80,9 @@ lifecycle platform and should be built before the event opens.
 - Report badge scans as leads.
 - Leave follow-up ownership undecided until after the event.
 - Claim event-influenced revenue without stating the attribution assumption.
+
+<!-- BEGIN GENERATED: handoff -->
+## Other departments
+
+A skill written as `department:skill` belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. `references/departments.md` in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.
+<!-- END GENERATED: handoff -->

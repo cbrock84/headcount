@@ -53,6 +53,7 @@ recorded rather than being deleted.
 | D39 | A vertical that brings its own department | ✅ Resolved |
 | D40 | Closing the gap between an emitted vertical and a sold one | ✅ Resolved |
 | D41 | Where the ChatGPT directory listings live | ✅ Resolved |
+| D42 | A department that cannot see its siblings | ✅ Resolved |
 
 ---
 
@@ -1441,3 +1442,31 @@ that the file holds what was published rather than a paraphrase of it.
 
 The character limits the check enforces were reported at submission time and are not published in
 one place. A failure there is a reason to look at the portal, not a settled fact.
+
+---
+
+## D42. A department that cannot see its siblings — ✅ Resolved
+
+Skills address each other as `department:skill`, and each department installs on its own. A user
+with only Executive installed who reaches `finance:unit-economics` has a name and no way to act on
+it. In the ChatGPT directory every department is a separate listing, so that is how most people
+there will meet the catalog: one department, and no sign the other fifteen exist.
+
+- **(a) Generate a short list of sibling departments into the skills that hand off.** ← **chosen**
+- (b) A hosted router that finds the right skill across all departments. It solves the same
+  problem better and needs a service to run; nothing here runs one yet.
+- (c) Write the install hint into each cross-department reference by hand. Nearly 700 references, and the
+  hint changes whenever a department is listed somewhere new.
+
+**Resolution: (a).** `scripts/build-handoff.py` writes `references/departments.md` into every skill
+that names another department, listing only the departments it names, and into each
+department-head skill, listing all of them. Each entry gives the Claude Code install command and
+the ChatGPT step: the directory listing by name where `listings/chatgpt.toml` has one, otherwise
+the repository as a marketplace. A generated block at the end of the skill points at the file. A
+skill that names no other department gets neither, so 118 skills are untouched.
+
+The script reads only the tree it runs in, and `build-vertical.py` runs it inside an emitted
+repository, so a vertical's skills name the vertical's marketplace instead of the core's.
+
+The ChatGPT step names the listing and does not link it. A listing's address exists only after it
+is published, and a link that needs a second submission to add is a link that will be missing.

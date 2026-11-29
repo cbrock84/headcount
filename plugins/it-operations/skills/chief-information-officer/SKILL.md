@@ -91,3 +91,9 @@ to reproduce; the use note on each is binding.
 - Build an internal tool for a solved commodity problem.
 - Report IT cost without reporting what it delivered.
 - Count an untested restore as a recovery capability.
+
+<!-- BEGIN GENERATED: handoff -->
+## Other departments
+
+A skill written as `department:skill` belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. `references/departments.md` in this skill lists every other department, with the install step for Claude Code and for ChatGPT.
+<!-- END GENERATED: handoff -->

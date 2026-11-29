@@ -77,6 +77,9 @@ EMIT_SCRIPTS = [
     "check-skill-refs.py",
     "check-us-english.py",
     "check-never-blocks.py",
+    # Not a check. It rewrites each skill's list of sibling departments, and it has to run in the
+    # emitted tree: the copies that come from the core name the core's marketplace and repository.
+    "build-handoff.py",
 ]
 
 CHECK_ALL = """#!/usr/bin/env bash
@@ -104,6 +107,8 @@ run "US English spelling" \\
   python3 scripts/check-us-english.py
 run "Never blocks are internally consistent" \\
   python3 scripts/check-never-blocks.py
+run "Department handoffs are current" \\
+  python3 scripts/build-handoff.py --check
 run "Manifests parse" \\
   python3 -c "
 import json,glob,sys
@@ -488,6 +493,14 @@ def emit(slug, config, out):
                 f"skills/ or context/, where the collision checks see them")
         os.makedirs(os.path.dirname(os.path.join(out, rel)) or out, exist_ok=True)
         shutil.copy2(path, os.path.join(out, rel))
+
+    # Each skill's list of sibling departments, rewritten for this tree. The copies that came from
+    # the core tell a reader to install from the core's marketplace, and the skills this vertical
+    # brings have no list at all.
+    done = subprocess.run([sys.executable, os.path.join("scripts", "build-handoff.py")],
+                          cwd=out, capture_output=True, text=True)
+    if done.returncode != 0:
+        die(f"build-handoff.py failed in the emitted tree: {done.stdout}{done.stderr}")
     return sum(counts.values()), len(departments)
 
 
