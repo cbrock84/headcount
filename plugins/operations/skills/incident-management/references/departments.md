@@ -16,7 +16,7 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Threat modeling, security architecture review, incident response, vulnerability management, and access and identity. Reviewer-class: blocking findings are not overrulable by the department under review.
 
 - Claude Code: `/plugin install security@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `security`
+- ChatGPT and Codex: add **Headcount: Security** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

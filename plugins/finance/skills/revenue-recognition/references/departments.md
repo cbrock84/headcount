@@ -16,14 +16,14 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Outbound, sales enablement, revenue operations, pricing and packaging, activation, retention, and referrals.
 
 - Claude Code: `/plugin install revenue@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `revenue`
+- ChatGPT and Codex: add **Headcount: Revenue** from the plugin directory
 
 ## Legal & Risk (`legal-risk`)
 
 Contract review, privacy and data protection, enterprise risk, corporate governance, compliance, and audit readiness. Reviewer-class: its findings are not overrulable by the department under review.
 
 - Claude Code: `/plugin install legal-risk@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `legal-risk`
+- ChatGPT and Codex: add **Headcount: Legal & Risk** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

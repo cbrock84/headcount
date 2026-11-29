@@ -16,7 +16,7 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Financial modeling, budgeting and forecasting, unit economics, and financial decision support.
 
 - Claude Code: `/plugin install finance@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `finance`
+- ChatGPT and Codex: add **Headcount: Finance** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

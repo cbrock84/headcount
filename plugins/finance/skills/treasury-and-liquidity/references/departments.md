@@ -16,7 +16,7 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Program management, process design, vendor and supplier management, and operational delivery.
 
 - Claude Code: `/plugin install operations@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `operations`
+- ChatGPT and Codex: add **Headcount: Operations** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

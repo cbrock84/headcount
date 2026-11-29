@@ -16,7 +16,7 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Org design, hiring and interviewing, compensation and leveling, and workforce planning.
 
 - Claude Code: `/plugin install people@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `people`
+- ChatGPT and Codex: add **Headcount: People** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 
