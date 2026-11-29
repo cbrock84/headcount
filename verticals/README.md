@@ -29,6 +29,7 @@ verticals/<slug>/
   vertical.toml                              what the vertical is
   skills/<department>/<skill>/SKILL.md       industry-only skills, added to that department
   context/<department>/<skill>.md            extends a core skill of that name
+  overlay/**                                 copied verbatim over the emitted tree, last
 ```
 
 Skills and fragments are **discovered on disk, never listed** in the config. A list is a second place
@@ -43,6 +44,9 @@ emit — the failure `build-readme.py` already guards against for departments.
 | Extend a core skill | `context/<department>/<skill>.md`, spliced in ahead of the skill's `## Never` block. |
 | Add a department | A `[[department]]` entry in the config. |
 | Drop a department | `[emit] exclude_departments` in the config. |
+| Carry its own license | A `[license]` table, and the license text itself at `overlay/LICENSE`. |
+| Replace an emitted file | `overlay/<path>`. Anything under `overlay/plugins/` fails the emit. |
+| Drop the Sponsor button | `[emit] sponsor = false`. |
 
 **A vertical may bring a department the core has no reason to carry.** Industrial does not: its
 skills belong to `operations` and `people`, which already exist. Education does — a curriculum
@@ -62,6 +66,32 @@ it by hand: it writes the plugin manifest, adds the marketplace entry, inserts t
 surface block into the emitted map, and generates the charter. It also drops the `verticals` and
 `sources` rows from the emitted map — their inputs stay upstream, so downstream those rows would
 claim paths that are not there.
+
+**Every emitted department installs in ChatGPT and Codex as well as Claude Code.** The generator
+writes `.codex-plugin/plugin.json` for each department from its emitted Claude manifest, using the
+same function `build-port.py` uses for the core, and writes `.agents/plugins/marketplace.json` from
+the emitted marketplace. A department a vertical brings gets both, like any other.
+
+**A vertical that is sold says so in its config, not in its output.** The first one was emitted and
+then edited by hand — a license file swapped in, a notice added to the README, the Sponsor button
+left behind — and the README went on saying "MIT, the same as the core" above a proprietary
+`LICENSE`. Everything that was edited by hand now has somewhere upstream to live:
+
+```toml
+[vertical]
+notice = "> **Private, licensed product.** ..."     # shown under the tagline in the README
+
+[license]
+spdx = "SEE LICENSE IN LICENSE"                      # written into the added departments' manifests
+summary = "The Compliance department is proprietary; the rest is MIT. See `LICENSE`."
+
+[emit]
+sponsor = false                                      # a paid repository does not ask twice
+banner = false                                       # its source is not in the public upstream
+```
+
+The license text itself is `overlay/LICENSE`. Core departments keep the core's MIT license in their
+manifests whatever the vertical declares, because they are the core's to license.
 
 It may **not** edit a core skill in place. A core skill that is wrong for every industry is wrong in
 the core; fixing it there means every vertical gets the fix on its next emit, which is the whole

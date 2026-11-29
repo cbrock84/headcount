@@ -160,6 +160,7 @@ AGENTS.md
 CONTRIBUTING.md
 .gitattributes
 docs/**
+listings/**
 scripts/**
 .github/**
 .claude/**

@@ -51,6 +51,8 @@ recorded rather than being deleted.
 | D37 | Authoritative sources as a catalog of references | ✅ Resolved |
 | D38 | Running in ChatGPT as well as Claude Code | ✅ Resolved |
 | D39 | A vertical that brings its own department | ✅ Resolved |
+| D40 | Closing the gap between an emitted vertical and a sold one | ✅ Resolved |
+| D41 | Where the ChatGPT directory listings live | ✅ Resolved |
 
 ---
 
@@ -1390,3 +1392,52 @@ emitter now resolve against the core and every vertical.
 **The emitted map drops the `verticals` and `sources` rows.** Their inputs stay upstream, so
 downstream those rows would claim paths that are not there — a map that governs nothing, which is
 the condition the authority column was added to eliminate.
+
+---
+
+## D40. Closing the gap between an emitted vertical and a sold one — ✅ Resolved
+
+The first vertical to be sold was emitted and then finished by hand, and a review of the result
+found what that cost. The Compliance department had no ChatGPT manifest and the repository had no
+ChatGPT marketplace file, while its listing said it worked there. Its README closed with "MIT, the
+same as the core" above a proprietary `LICENSE`. It carried a Sponsor button and a weekly workflow
+calling a script that is not emitted. And every vertical that brings a department had its README
+titled after that department rather than after itself, because one loop reused the variable the
+README is named from.
+
+- **(a) Teach the generator everything that was done by hand.** ← **chosen**
+- (b) Document the manual steps as a release checklist. Cheaper today, and it is the arrangement
+  that produced the defects: a checklist is a second place to forget.
+- (c) Fix the emitted repository directly. Lost on the next emit, which is the rule D8 states.
+
+**Resolution: (a).** The generator now writes ChatGPT and Codex manifests for every emitted
+department through `build-port.py`'s own function, writes the ChatGPT marketplace, takes the
+license statement and an optional notice from the config, drops the Sponsor file on request, never
+emits a workflow that cannot run downstream, and copies `verticals/<slug>/overlay/**` over the
+result last. The overlay may not reach into `plugins/`, so it cannot become a way around the rule
+that a vertical never edits a core skill in place.
+
+---
+
+## D41. Where the ChatGPT directory listings live — ✅ Resolved
+
+Two departments are listed in the public ChatGPT and Codex plugin directory. Their packages were
+assembled outside this repository: version 1.0.1, with starter prompts, an icon and policy links,
+while the manifests here said 1.0.0 and carried none of it. Nothing in the tree could reproduce
+what was published.
+
+- **(a) A listing file plus a generator that emits the upload package.** ← **chosen**
+- (b) Add the listing fields to the generated `.codex-plugin/plugin.json`. The directory does not
+  take that file: its upload wants a root `plugin.json` with the listing under
+  `extensions.com.openai`, so this would put listing text in a manifest that is never uploaded.
+- (c) Commit the two submitted packages. A committed package is a hand-editable copy, and it holds
+  a second copy of every skill in it.
+
+**Resolution: (a).** `listings/chatgpt.toml` holds what is not derivable from the tree, one table
+per listed department, and `scripts/build-listing.py` emits the package into `dist/chatgpt/` from
+that table, the department's Claude manifest and its `skills/` directory. Regenerating the two
+live listings reproduces every file in the submitted packages byte for byte, which is the evidence
+that the file holds what was published rather than a paraphrase of it.
+
+The character limits the check enforces were reported at submission time and are not published in
+one place. A failure there is a reason to look at the portal, not a settled fact.

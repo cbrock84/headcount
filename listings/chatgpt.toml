@@ -1,0 +1,48 @@
+# ChatGPT plugin directory listings.
+#
+# What a department needs to be listed in the public ChatGPT and Codex plugin directory, beyond the
+# skills themselves. `scripts/build-listing.py` reads this and emits one upload-ready package per
+# listed department into `dist/chatgpt/`.
+#
+# This file exists because the first two listings were written outside the repository. They went
+# live at 1.0.1 with starter prompts, an icon and policy links while the manifests here still said
+# 1.0.0 and carried none of it, so nothing in this tree could reproduce what was published. The
+# entries below are those two listings, verbatim from the packages that were submitted.
+#
+# A department absent from this file is simply not listed. Adding one is a `[listing.<department>]`
+# table; everything under `[shared]` is the same for every listing.
+
+[shared]
+schema = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+homepage = "https://chrisbrockllc.com"
+category = "Productivity"
+website_url = "https://chrisbrockllc.com/plugins/headcount"
+support_url = "https://chrisbrockllc.com/plugins/support"
+privacy_policy_url = "https://chrisbrockllc.com/plugins/privacy"
+terms_of_service_url = "https://chrisbrockllc.com/plugins/terms"
+icon = "assets/icon.png"
+countries = []
+
+[listing.executive]
+version = "1.0.1"
+display_name = "Headcount: Executive"
+short_description = "Your executive department"
+long_description = "Plan priorities, compare business options, prepare leadership recommendations, and pressure-test strategy. Headcount Executive includes seven reusable skills for executive decisions, business research, growth planning, startup validation, fundraising preparation, and organizing AI agent roles. Use it to turn notes and proposals into clear priorities, tradeoffs, and next steps. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Pressure-test this growth plan and identify the decisions leadership needs to make.",
+  "Help me evaluate this business idea against its assumptions and constraints.",
+  "Turn these notes into an executive recommendation with tradeoffs and next steps.",
+]
+release_notes = "Clarified listing purpose and examples. Existing department skills unchanged."
+
+[listing.technology]
+version = "1.0.1"
+display_name = "Headcount: Technology"
+short_description = "Your technology department"
+long_description = "Plan software projects, review architecture and APIs, debug failures, and improve engineering workflows. Headcount Technology includes nineteen reusable skills covering implementation planning, code review, testing, development practices, and AI automation design. Use it to turn requirements into an actionable plan or identify what evidence to collect when a system fails. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Review this architecture proposal and explain its risks and alternatives.",
+  "Turn these requirements into a practical implementation plan.",
+  "Help me debug this failure and decide what evidence to collect next.",
+]
+release_notes = "Clarified listing purpose and examples. Existing department skills unchanged."
