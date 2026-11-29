@@ -70,6 +70,24 @@ than it punishes overruns, so nobody revises.
 Fix the incentive before fixing the arithmetic. An organization that treats a re-estimate as a
 failure will get accurate estimates from no one.
 
+## Calculator
+
+`scripts/three_point.py` rolls optimistic, most likely and pessimistic figures for each item into a
+total with a range, once assuming overruns are unrelated and once assuming they move together. Where
+you can run code, run it with the person's numbers and quote its output, instead of doing the
+arithmetic in prose:
+
+```
+python3 scripts/three_point.py --item "integrations,40,60,120" --item "data migration,30,50,110"
+```
+
+Where you cannot run code, open the script, follow the same steps, and say the figures were worked
+by hand. Run it with `--help` for every input.
+
+The two ranges bracket the answer. Quote the wider one when the items share a team, a vendor or an
+unproven technology. The script covers variation inside the scope listed and says nothing about
+scope nobody listed, which is what management reserve is for.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions

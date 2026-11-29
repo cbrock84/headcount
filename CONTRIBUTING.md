@@ -66,6 +66,7 @@ Every check CI runs, in one script — the workflow calls this same file, so the
 | Skill source files | Each skill's `references/sources.md` matches the catalog |
 | Trigger overlap | No two skills share a trigger phrase unless the pair is in `evals/overlap-allow.toml` with a reason |
 | Evals | Every skill has a trigger case, the cases are well formed, and `docs/EVALS.md` matches the recorded results |
+| Skill scripts | Every file under a skill's `scripts/` only computes (no file, network, process or `eval`), passes `--self-test`, and is named in its SKILL.md; every `assets/` file is named too |
 | Verticals | Every vertical emits, and the emitted repository passes its own checks |
 | Manifests | The marketplace file and every `plugin.json` parse |
 
@@ -101,6 +102,17 @@ imperatives ending in a period, or the chief-level `Never …` / `Do not …` li
 punctuation. Mixing them inside a single block is what a list spliced in from somewhere else looks
 like, and it is how four skills ended up with a wrapped bullet's continuation stranded on an
 unrelated rule. `scripts/check-never-blocks.py` fails the build on a block that mixes them.
+
+## A skill that ships a script or a template
+
+A skill may carry a calculator under `scripts/` and a fill-in template under `assets/`. A script
+runs on the user's machine, so `scripts/check-skill-scripts.py` holds it to a fixed bar: Python,
+standard library only (`argparse`, `json`, `math`, `statistics`, `sys`, `fractions`, `decimal`),
+no reading or writing files, no network, no starting a process, no evaluating text as code, and a
+`--self-test` that checks its arithmetic against known answers and exits 0. Take inputs as
+arguments and print the result; offer `--json`. Name every script and template in SKILL.md under
+a `## Calculator` or `## Template` heading, with the command to run. A script that needs more than
+this goes in `EXEMPT` in the check, with the reason.
 
 ## Adding a department
 

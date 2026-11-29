@@ -52,6 +52,23 @@ Do not reach for yield with money you have a date for. The return on operating c
 liquidity risk, and treasury losses of this kind are always described afterwards as conservative
 investments.
 
+## Calculator
+
+`scripts/runway.py` walks the cash balance forward month by month and reports runway under the plan
+and under a downside you choose. Where you can run code, run it with the person's numbers and quote
+its output, instead of doing the arithmetic in prose:
+
+```
+python3 scripts/runway.py --cash 1200000 --monthly-revenue 270000 --monthly-costs 420000 --downside-revenue-cut 0.2
+```
+
+Where you cannot run code, open the script, follow the same steps, and say the figures were worked
+by hand. Run it with `--help` for every input.
+
+It requires a downside case and will not run without one. It models steady monthly flows, so it does
+not replace the direct cash forecast: a quarter-end tax payment or one late customer moves the real
+date.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions

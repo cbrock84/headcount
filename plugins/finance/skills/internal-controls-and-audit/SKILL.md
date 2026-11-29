@@ -79,6 +79,14 @@ Related but distinct: `legal-risk:corporate-governance` owns board and entity go
 `legal-risk:enterprise-risk` owns the risk framework. This skill owns controls over financial
 reporting.
 
+## Template
+
+`assets/pbc-request-list-template.md` is an audit request list, also called a PBC list, with the
+usual first-year items and the rules for running it. Use it when preparing for an audit, so every
+request has an owner, a date and a status. Fill it in with the person's own facts and keep its
+headings, so the next person to open one knows where to look. Delete the bracketed prompts as you
+answer them; a template returned with its prompts intact has not been filled in.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions

@@ -47,6 +47,23 @@ tests a year — spend them on structural questions, not button colors.
 Keep a log of every test: hypothesis, result, decision. Without it, teams re-run the same tests every
 eighteen months and re-learn the same things.
 
+## Calculator
+
+`scripts/sample_size.py` gives the visitors needed per variant for a conversion test and the weeks
+it must run, rounded up to whole weeks. Where you can run code, run it with the person's numbers and
+quote its output, instead of doing the arithmetic in prose:
+
+```
+python3 scripts/sample_size.py --baseline 0.10 --relative-lift 0.10 --daily-visitors 4000
+```
+
+Where you cannot run code, open the script, follow the same steps, and say the figures were worked
+by hand. Run it with `--help` for every input.
+
+Run it before the test starts and write the result into the plan. The lift you enter is the smallest
+one worth acting on, not the one you hope for; a smaller true effect needs a larger sample than the
+script reported.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions

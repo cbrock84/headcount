@@ -49,6 +49,14 @@ is affected), or add capacity (which rarely helps late, and often hurts).
 Re-baseline once, visibly, rather than slipping a week at a time. Serial small slips destroy
 credibility far faster than one honest reset.
 
+## Template
+
+`assets/raci-template.md` is a RACI chart with the checks to run before circulating it. Use it when
+a program's decision rights are unclear or two teams each think the other owns a deliverable. Fill
+it in with the person's own facts and keep its headings, so the next person to open one knows where
+to look. Delete the bracketed prompts as you answer them; a template returned with its prompts
+intact has not been filled in.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions

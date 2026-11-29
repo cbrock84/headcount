@@ -57,6 +57,7 @@ recorded rather than being deleted.
 | D43 | Skills that answer for no company in particular | ✅ Resolved |
 | D44 | Listing all sixteen departments, and one version for a release | ✅ Resolved |
 | D45 | Measuring the skills by running them | ✅ Resolved |
+| D46 | Skills that calculate, and what a shipped script may do | ✅ Resolved |
 
 ---
 
@@ -1585,3 +1586,60 @@ and is left for a change that owns both.
 
 The README shows the newest trigger score with its model and date, and shows nothing until a run
 is recorded.
+
+---
+
+## D46. Skills that calculate, and what a shipped script may do — ✅ Resolved
+
+Every skill was prose. A skill that explains payback or sample size still left the model to do the
+arithmetic in a sentence, which is where a confident wrong number comes from, and a skill that
+describes a risk register left the person to build one from the description. The one script in the
+tree, the surface guard, was reviewed by hand and nothing checked a second.
+
+- **(a) Calculators and templates in a first set of skills, with a check that fixes what a script
+  may do.** ← **chosen**
+- (b) Formulas in the prose only. Nothing to run and nothing to check, and the arithmetic stays
+  with the model.
+- (c) Scripts with no limit beyond review. A script runs on the user's machine. A public
+  repository that takes pull requests cannot make "someone read it" the only control.
+- (d) A shared library the scripts import. Each department installs alone (D42), so a script
+  cannot depend on a file outside its own skill.
+
+**Resolution: (a).** Six skills carry a calculator under `scripts/` and five carry a template under
+`assets/`:
+
+| Skill | Ships |
+|---|---|
+| `finance:unit-economics` | contribution, payback, lifetime value |
+| `finance:treasury-and-liquidity` | runway under a base and a stressed case |
+| `demand-generation:experimentation` | sample size and test duration |
+| `pmo:estimating-and-contingency` | three-point estimate and contingency |
+| `revenue:sales-compensation-and-territory` | quota capacity against plan |
+| `operations:capacity-and-demand-planning` | queue staffing by Erlang C |
+| `pmo:program-management` | RACI chart |
+| `legal-risk:enterprise-risk` | risk register |
+| `finance:internal-controls-and-audit` | audit request list |
+| `legal-risk:corporate-governance` | board memo |
+| `legal-risk:regulatory-compliance` | policy |
+
+`scripts/check-skill-scripts.py` runs in CI and holds every script to one bar. It reads the
+script's syntax tree without running it and rejects any import outside seven standard-library
+modules and any use of `open`, `exec`, `eval`, `compile`, `__import__`, `getattr`, or the
+attributes that reach around an allowlist. A script that passes is then run with `--self-test` in
+Python's isolated mode and must exit 0. Every file under `scripts/` or `assets/` must be named in
+its SKILL.md and every path SKILL.md names must exist.
+
+What was decided against, inside (a):
+
+- **Reading a file.** A calculator that reads a spreadsheet is more useful and is also a script
+  that opens paths on the user's disk. Inputs are arguments. The agent reads the file.
+- **A dependency.** No `numpy`, no `scipy`. The normal quantile and Erlang C are a few lines each,
+  and an install step is a second thing to trust.
+- **A script nothing checks.** Each calculator's self-test compares its output with answers worked
+  independently. A script with no self-test fails the check.
+- **Silent fallback where code cannot run.** Each skill tells the model to follow the script's
+  steps by hand and say so.
+
+The surface guard is the one exemption, listed in the check with its reason. The scan is a floor
+and not a sandbox: it stops the ordinary ways a script reaches outside itself, and review still
+reads every new script.

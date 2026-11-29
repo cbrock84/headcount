@@ -58,6 +58,14 @@ conversation become an undocumented commitment.
 Findings get root-caused like any other failure. A remediation that consists of retraining people on
 a process that made the failure easy will produce the same finding next cycle.
 
+## Template
+
+`assets/policy-template.md` is a policy skeleton with an owner, testable rules, an exception route
+and a compliance check. Use it when writing or rewriting a policy, so it carries the version, owner
+and acknowledgment record described under Tooling. Fill it in with the person's own facts and keep
+its headings, so the next person to open one knows where to look. Delete the bracketed prompts as
+you answer them; a template returned with its prompts intact has not been filled in.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions

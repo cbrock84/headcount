@@ -64,6 +64,14 @@ Some responsibilities sit between functions and get dropped. When one appears, d
 right home in the abstract — assign it to whoever bears the consequence if it fails, and record the
 assignment. An owner who is imperfect beats an owner who is undecided.
 
+## Template
+
+`assets/board-memo-template.md` is a two-page board memo that leads with the decision asked for. Use
+it when a matter goes to the board for a decision, so the record shows what was asked, what was
+considered and why. Fill it in with the person's own facts and keep its headings, so the next person
+to open one knows where to look. Delete the bracketed prompts as you answer them; a template
+returned with its prompts intact has not been filled in.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions

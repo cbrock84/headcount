@@ -51,6 +51,23 @@ Before adding capacity, establish which it is:
 
 The tell: if work spends most of its life waiting rather than being worked, it is a flow problem.
 
+## Calculator
+
+`scripts/queue_staffing.py` finds the people needed to answer a queue within a target time, by the
+Erlang C formula, and adds cover for breaks, meetings and leave. Where you can run code, run it with
+the person's numbers and quote its output, instead of doing the arithmetic in prose:
+
+```
+python3 scripts/queue_staffing.py --contacts-per-hour 120 --handle-seconds 300 --answer-within-seconds 60 --service-level 0.8 --shrinkage 0.3
+```
+
+Where you cannot run code, open the script, follow the same steps, and say the figures were worked
+by hand. Run it with `--help` for every input.
+
+It fits work that arrives at random and is handled live: calls, chats, a walk-up desk. It does not
+fit email or back-office work handled in batches. Staff each interval of the day from its own
+arrival rate, because an average across the day understaffs the peak.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions
