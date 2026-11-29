@@ -4,6 +4,13 @@
 
 The departments this skill hands off to. Each one installs on its own, so the person you are working with may not have it. When a question belongs to one of these and its skills are not available, say which department owns it and give the install step below. Do not improvise that department's work.
 
+## Office of the CEO (`executive`)
+
+Direction, capital and attention allocation, cross-functional arbitration, strategy validation, and the method for structuring the organization itself.
+
+- Claude Code: `/plugin install executive@headcount`
+- ChatGPT and Codex: add **Headcount: Executive** from the plugin directory
+
 ## Operations (`operations`)
 
 Program management, process design, vendor and supplier management, and operational delivery.

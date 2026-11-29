@@ -78,3 +78,9 @@ resolutions in place rather than deleting them.
 - `references/bootstrap-prompt.md` — a fill-in-the-blanks prompt for standing this up in a
   fresh session against a target repo.
 - `scripts/agent-guard.mjs` — the executable guard. No dependencies, Node 18+.
+
+<!-- BEGIN GENERATED: company-context -->
+## Company context
+
+Before answering, look for the company profile: the file `.headcount/company.md` in the working folder, or a document titled "Headcount company profile" in the conversation, the project's instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that `executive:company-onboarding` records them so they are not asked again.
+<!-- END GENERATED: company-context -->

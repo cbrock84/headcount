@@ -54,6 +54,7 @@ recorded rather than being deleted.
 | D40 | Closing the gap between an emitted vertical and a sold one | ✅ Resolved |
 | D41 | Where the ChatGPT directory listings live | ✅ Resolved |
 | D42 | A department that cannot see its siblings | ✅ Resolved |
+| D43 | Skills that answer for no company in particular | ✅ Resolved |
 
 ---
 
@@ -1470,3 +1471,39 @@ repository, so a vertical's skills name the vertical's marketplace instead of th
 
 The ChatGPT step names the listing and does not link it. A listing's address exists only after it
 is published, and a link that needs a second submission to add is a link that will be missing.
+
+---
+
+## D43. Skills that answer for no company in particular — ✅ Resolved
+
+A skill knows the function and nothing about the company. A pricing question gets advice for a
+company of no stated size, a hiring question ignores the country, and a security question cannot
+say which rules apply. Each skill guesses or asks, and the same background is asked for again in
+every conversation.
+
+- **(a) One onboarding skill writes a profile; a generated block tells every skill to read it.** ←
+  **chosen**
+- (b) Each skill asks for what it needs. This is the status quo, and it is the repeated questions.
+- (c) A hosted profile service. It would work across tools without the person carrying a file, and
+  it needs a service and holds company information on someone else's machine.
+
+**Resolution: (a).** `executive:company-onboarding` interviews once and writes a one-page profile
+in a fixed shape (`assets/company-profile-template.md`). `scripts/build-context.py` puts one
+paragraph at the end of every other skill: look for `.headcount/company.md` in the working folder,
+or a document titled "Headcount company profile" in the conversation, project or memory; use it in
+place of asking; trust the person over the profile where they conflict; carry on without one.
+
+The profile is found by a fixed path and a fixed title because the tools differ. Claude Code and
+Codex work in a folder, so a file is the natural home. A chat window has no folder, so the profile
+has to live wherever that tool keeps standing context, and the title is the only thing a skill can
+look for there. That second route depends on the person putting the profile somewhere durable,
+which is weaker than a file and is said plainly in the skill.
+
+The block names `executive:company-onboarding`, so every skill outside Executive now names another
+department, and the D42 handoff list reaches 166 skills instead of 54. That is intended: a person
+with only Finance installed is told the profile exists and which department writes it.
+
+The block is the same in every skill. Tailoring it per department was considered and left out: the
+profile is one page, and a skill reading a page it only half needs costs less than sixteen variants
+of an instruction.
+

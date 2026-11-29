@@ -80,6 +80,12 @@ incident has a story about the plan being inside the system that was unavailable
 - Treat a backup as continuity — an unrestored backup is an untested assumption.
 - Write a plan whose first step requires the system that has just failed.
 
+<!-- BEGIN GENERATED: company-context -->
+## Company context
+
+Before answering, look for the company profile: the file `.headcount/company.md` in the working folder, or a document titled "Headcount company profile" in the conversation, the project's instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that `executive:company-onboarding` records them so they are not asked again.
+<!-- END GENERATED: company-context -->
+
 <!-- BEGIN GENERATED: handoff -->
 ## Other departments
 

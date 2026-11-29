@@ -60,6 +60,21 @@ Start from what you actually spend your week on rather than from the org chart.
 **Add `security` and `legal-risk` early regardless of what else you install.** They are the two
 that tell you something you did not want to hear, which is the whole reason to have them.
 
+## Tell it about your company once
+
+Out of the box, every skill answers for a company it knows nothing about, so it either asks or
+gives advice for no company in particular. `executive:company-onboarding` fixes that: it asks nine
+short questions and writes a one-page company profile. Every other skill looks for that profile
+before it answers.
+
+- In Claude Code or Codex, the profile is saved as `.headcount/company.md` in your project folder.
+- In a chat window, keep the finished profile in the project's instructions or files, or in saved
+  memory, so it is present in later conversations.
+
+It is optional. Without a profile the skills work as before and ask only what a question turns on.
+The profile is yours: it is plain text, it stays where you put it, and nothing here sends it
+anywhere.
+
 ## Three ways to use it
 
 **1. Just ask.** Skills load themselves when a request matches. This is the normal path and the one

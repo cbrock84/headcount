@@ -77,8 +77,10 @@ EMIT_SCRIPTS = [
     "check-skill-refs.py",
     "check-us-english.py",
     "check-never-blocks.py",
-    # Not a check. It rewrites each skill's list of sibling departments, and it has to run in the
-    # emitted tree: the copies that come from the core name the core's marketplace and repository.
+    # Not checks. They rewrite the generated blocks at the end of each skill, and they have to run
+    # in the emitted tree: the skills a vertical brings have no blocks yet, and the lists of sibling
+    # departments copied from the core name the core's marketplace and repository.
+    "build-context.py",
     "build-handoff.py",
 ]
 
@@ -107,6 +109,8 @@ run "US English spelling" \\
   python3 scripts/check-us-english.py
 run "Never blocks are internally consistent" \\
   python3 scripts/check-never-blocks.py
+run "Company context block is current" \\
+  python3 scripts/build-context.py --check
 run "Department handoffs are current" \\
   python3 scripts/build-handoff.py --check
 run "Manifests parse" \\
@@ -494,13 +498,14 @@ def emit(slug, config, out):
         os.makedirs(os.path.dirname(os.path.join(out, rel)) or out, exist_ok=True)
         shutil.copy2(path, os.path.join(out, rel))
 
-    # Each skill's list of sibling departments, rewritten for this tree. The copies that came from
-    # the core tell a reader to install from the core's marketplace, and the skills this vertical
-    # brings have no list at all.
-    done = subprocess.run([sys.executable, os.path.join("scripts", "build-handoff.py")],
-                          cwd=out, capture_output=True, text=True)
-    if done.returncode != 0:
-        die(f"build-handoff.py failed in the emitted tree: {done.stdout}{done.stderr}")
+    # The generated blocks at the end of each skill, rewritten for this tree. The lists of sibling
+    # departments that came from the core tell a reader to install from the core's marketplace,
+    # and the skills this vertical brings have neither block at all.
+    for script in ("build-context.py", "build-handoff.py"):
+        done = subprocess.run([sys.executable, os.path.join("scripts", script)],
+                              cwd=out, capture_output=True, text=True)
+        if done.returncode != 0:
+            die(f"{script} failed in the emitted tree: {done.stdout}{done.stderr}")
     return sum(counts.values()), len(departments)
 
 

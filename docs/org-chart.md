@@ -32,7 +32,7 @@ than into the function they oversee.
 <!-- BEGIN GENERATED: departments -->
 | Department | Function | Executive | Skills |
 |---|---|---|---|
-| `executive` | Office of the CEO | Chief Executive | 7 |
+| `executive` | Office of the CEO | Chief Executive | 8 |
 | `technology` | Technology | CTO / CIO | 19 |
 | `security` | Security | CISO | 8 · reviewer-class |
 | `it-operations` | IT Operations | CIO | 12 |
@@ -49,7 +49,7 @@ than into the function they oversee.
 | `people` | People | CHRO | 12 |
 | `legal-risk` | Legal & Risk | CLO / CCO | 8 · reviewer-class |
 
-16 departments, 172 skills.
+16 departments, 173 skills.
 <!-- END GENERATED: departments -->
 
 ## Remaining gaps

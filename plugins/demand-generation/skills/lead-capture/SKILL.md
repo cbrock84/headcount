@@ -66,3 +66,15 @@ to reproduce; the use note on each is binding.
 - Ask for a field nobody downstream uses. Every additional field costs conversion and the sales team is not reading it.
 - Trigger a popup before the visitor has seen anything worth staying for.
 - Treat a form fill as intent. Most of them are people who wanted the asset.
+
+<!-- BEGIN GENERATED: company-context -->
+## Company context
+
+Before answering, look for the company profile: the file `.headcount/company.md` in the working folder, or a document titled "Headcount company profile" in the conversation, the project's instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that `executive:company-onboarding` records them so they are not asked again.
+<!-- END GENERATED: company-context -->
+
+<!-- BEGIN GENERATED: handoff -->
+## Other departments
+
+A skill written as `department:skill` belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. `references/departments.md` in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.
+<!-- END GENERATED: handoff -->
