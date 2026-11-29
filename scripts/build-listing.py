@@ -23,6 +23,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import struct
 import sys
 import tomllib
@@ -38,6 +39,11 @@ MAX_PROMPTS, MAX_PROMPT = 3, 128
 MIN_ICON, MAX_ICON_BYTES = 48, 5 * 1024 * 1024
 REQUIRED = ("version", "display_name", "short_description", "long_description", "default_prompts",
             "release_notes")
+COUNT = re.compile(r"includes (\w+) reusable skills")
+NUMBERS = {word: n for n, word in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four "
+    "twenty-five".split())}
 # A fixed timestamp, so the same tree always produces the same bytes and a package can be compared
 # with the one that was uploaded.
 EPOCH = (2026, 1, 1, 0, 0, 0)
@@ -65,10 +71,23 @@ def problems(department, listing, shared):
     for key in REQUIRED:
         if not listing.get(key):
             found.append(f"{department}: missing {key}")
+    # One version per release, in both places. The first two listings went out at 1.0.1 while the
+    # department manifests said 1.0.0, and that gap is how nobody could tell what was published.
+    released = json.load(open(claude, encoding="utf-8")).get("version")
+    if listing.get("version") and listing["version"] != released:
+        found.append(f"{department}: listing is version {listing['version']}, the department "
+                     f"manifest is {released}")
     for key, limit in LIMITS.items():
         length = len(listing.get(key, ""))
         if length > limit:
             found.append(f"{department}: {key} is {length} characters, limit {limit}")
+    # The number in a description is the first thing in a listing to go stale: a skill is added,
+    # the package ships it, and the text still says seven.
+    stated = COUNT.search(listing.get("long_description", ""))
+    actual = len(glob.glob(os.path.join(ROOT, "plugins", department, "skills", "*", "SKILL.md")))
+    if stated and NUMBERS.get(stated.group(1).lower()) != actual:
+        found.append(f"{department}: description says {stated.group(1)} skills, the department "
+                     f"has {actual}")
     prompts = listing.get("default_prompts", [])
     if len(prompts) > MAX_PROMPTS:
         found.append(f"{department}: {len(prompts)} starter prompts, limit {MAX_PROMPTS}")

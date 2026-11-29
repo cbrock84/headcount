@@ -16,7 +16,7 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Positioning, content strategy and production, social and video, brand voice, copywriting, PR, and partnerships.
 
 - Claude Code: `/plugin install marketing@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `marketing`
+- ChatGPT and Codex: add **Headcount: Marketing** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

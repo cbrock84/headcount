@@ -16,7 +16,7 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Portfolio strategy, corporate development, strategic alliances, and scenario planning.
 
 - Claude Code: `/plugin install corporate-strategy@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `corporate-strategy`
+- ChatGPT and Codex: add **Headcount: Corporate Strategy** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

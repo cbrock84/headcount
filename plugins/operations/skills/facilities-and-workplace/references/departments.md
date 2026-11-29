@@ -16,21 +16,21 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Financial modeling, budgeting and forecasting, unit economics, and financial decision support.
 
 - Claude Code: `/plugin install finance@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `finance`
+- ChatGPT and Codex: add **Headcount: Finance** from the plugin directory
 
 ## Legal & Risk (`legal-risk`)
 
 Contract review, privacy and data protection, enterprise risk, corporate governance, compliance, and audit readiness. Reviewer-class: its findings are not overrulable by the department under review.
 
 - Claude Code: `/plugin install legal-risk@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `legal-risk`
+- ChatGPT and Codex: add **Headcount: Legal & Risk** from the plugin directory
 
 ## Security (`security`)
 
 Threat modeling, security architecture review, incident response, vulnerability management, and access and identity. Reviewer-class: blocking findings are not overrulable by the department under review.
 
 - Claude Code: `/plugin install security@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `security`
+- ChatGPT and Codex: add **Headcount: Security** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

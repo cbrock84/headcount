@@ -6,11 +6,16 @@
 #
 # This file exists because the first two listings were written outside the repository. They went
 # live at 1.0.1 with starter prompts, an icon and policy links while the manifests here still said
-# 1.0.0 and carried none of it, so nothing in this tree could reproduce what was published. The
-# entries below are those two listings, verbatim from the packages that were submitted.
+# 1.0.0 and carried none of it, so nothing in this tree could reproduce what was published. Git
+# history holds those two entries verbatim, at the commit that added this file.
 #
 # A department absent from this file is simply not listed. Adding one is a `[listing.<department>]`
 # table; everything under `[shared]` is the same for every listing.
+#
+# Every long description follows one shape, so sixteen listings read as one product: what you can
+# do with it, how many skills and what they cover, what to use it for, any limit on what it is, and
+# the two closing sentences. The skill count is spelled out and `build-listing.py --check` compares
+# it with the tree, because the first thing to go stale in a listing is the number in it.
 
 [shared]
 schema = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
@@ -24,19 +29,19 @@ icon = "assets/icon.png"
 countries = []
 
 [listing.executive]
-version = "1.0.1"
+version = "1.1.0"
 display_name = "Headcount: Executive"
 short_description = "Your executive department"
-long_description = "Plan priorities, compare business options, prepare leadership recommendations, and pressure-test strategy. Headcount Executive includes seven reusable skills for executive decisions, business research, growth planning, startup validation, fundraising preparation, and organizing AI agent roles. Use it to turn notes and proposals into clear priorities, tradeoffs, and next steps. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+long_description = "Plan priorities, compare business options, prepare leadership recommendations, and pressure-test strategy. Headcount Executive includes eight reusable skills for executive decisions, business research, growth planning, startup validation, fundraising preparation, organizing AI agent roles, and a one-time company onboarding that records your stage, model and constraints so every Headcount department answers for your company. Use it to turn notes and proposals into clear priorities, tradeoffs, and next steps. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
 default_prompts = [
   "Pressure-test this growth plan and identify the decisions leadership needs to make.",
   "Help me evaluate this business idea against its assumptions and constraints.",
-  "Turn these notes into an executive recommendation with tradeoffs and next steps.",
+  "Set up my company profile so Headcount answers for my company.",
 ]
-release_notes = "Clarified listing purpose and examples. Existing department skills unchanged."
+release_notes = "Reads a company profile before answering, so advice fits your company, and names the Headcount department to add when a question belongs elsewhere. Adds company onboarding."
 
 [listing.technology]
-version = "1.0.1"
+version = "1.1.0"
 display_name = "Headcount: Technology"
 short_description = "Your technology department"
 long_description = "Plan software projects, review architecture and APIs, debug failures, and improve engineering workflows. Headcount Technology includes nineteen reusable skills covering implementation planning, code review, testing, development practices, and AI automation design. Use it to turn requirements into an actionable plan or identify what evidence to collect when a system fails. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
@@ -45,4 +50,172 @@ default_prompts = [
   "Turn these requirements into a practical implementation plan.",
   "Help me debug this failure and decide what evidence to collect next.",
 ]
-release_notes = "Clarified listing purpose and examples. Existing department skills unchanged."
+release_notes = "Reads a company profile before answering, so advice fits your company, and names the Headcount department to add when a question belongs elsewhere."
+
+[listing.marketing]
+version = "1.1.0"
+display_name = "Headcount: Marketing"
+short_description = "Your marketing department"
+long_description = "Sharpen positioning, plan campaigns and launches, and write copy that sounds like your brand. Headcount Marketing includes nineteen reusable skills covering positioning and messaging, content strategy, copywriting, brand voice, product launches, public relations, newsletters, social posts, video, and partnerships. Use it to produce a positioning statement, a launch plan with owners and dates, or a first draft in your voice. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Write a positioning statement for this product and show what it rules out.",
+  "Plan a launch for this feature: audience, message, channels and timeline.",
+  "Rewrite this draft in our brand voice and explain the changes.",
+]
+release_notes = "First release in the directory."
+
+[listing.finance]
+version = "1.1.0"
+display_name = "Headcount: Finance"
+short_description = "Your finance department"
+long_description = "Build a budget or forecast, work out unit economics, and decide where capital goes. Headcount Finance includes thirteen reusable skills covering financial modeling, budgeting and forecasting, unit economics, capital allocation, cost accounting, revenue recognition, close and reporting, internal controls, treasury, and tax. Use it to produce a driver-based forecast, a unit economics breakdown, or a recommendation on a spending decision with its assumptions stated. It gives general information to prepare for, not replace, a qualified accountant or tax adviser. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Work out the unit economics for this business from the numbers below.",
+  "Build a 12-month forecast from these drivers and list the assumptions.",
+  "Should we fund this project? Compare it with our other uses of cash.",
+]
+release_notes = "First release in the directory."
+
+[listing.revenue]
+version = "1.1.0"
+display_name = "Headcount: Revenue"
+short_description = "Your revenue department"
+long_description = "Price and package a product, build a pipeline, and keep the customers you win. Headcount Revenue includes ten reusable skills covering pricing and packaging, outbound prospecting, sales enablement, deal negotiation, revenue operations, sales compensation and territories, activation, retention, and referral programs. Use it to produce a pricing structure with its reasoning, an outbound sequence for a named segment, or a diagnosis of where deals and customers are being lost. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Review our pricing and packaging and recommend what to change.",
+  "Write an outbound sequence for this customer segment.",
+  "Our churn is rising. Help me find where and why customers leave.",
+]
+release_notes = "First release in the directory."
+
+[listing.product]
+version = "1.1.0"
+display_name = "Headcount: Product"
+short_description = "Your product department"
+long_description = "Decide what to build, write requirements people can build from, and audit an interface before users do. Headcount Product includes eleven reusable skills covering product discovery, requirements, UX and usability audits, design systems, interface craft and redesign, brand identity, visual direction, and presentation design. Use it to produce a discovery plan, a requirements document with acceptance criteria, or a prioritized list of usability problems in a screen or flow. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Turn this idea into a requirements document with acceptance criteria.",
+  "Audit this screen for usability problems and rank them by impact.",
+  "Plan discovery for this problem: who to talk to and what to learn.",
+]
+release_notes = "First release in the directory."
+
+[listing.people]
+version = "1.1.0"
+display_name = "Headcount: People"
+short_description = "Your people department"
+long_description = "Design the organization, hire well, and set pay and performance on a consistent footing. Headcount People includes twelve reusable skills covering org design, hiring and interviewing, compensation and leveling, performance management, workforce planning, onboarding and offboarding, employee relations, benefits and leave, payroll operations, learning, and employment compliance. Use it to produce an interview plan with a scorecard, a leveling framework, or an org design with its tradeoffs. It gives general information to prepare for, not replace, qualified employment counsel. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Build an interview plan and scorecard for this role.",
+  "Draft a leveling framework for our engineering team.",
+  "We are growing from 20 to 50 people. How should we structure the team?",
+]
+release_notes = "First release in the directory."
+
+[listing.demand-generation]
+version = "1.1.0"
+display_name = "Headcount: Demand Generation"
+short_description = "Your demand generation team"
+long_description = "Find where growth will come from, fix the pages that lose it, and measure what worked. Headcount Demand Generation includes twelve reusable skills covering SEO strategy, programmatic SEO, AI search optimization, paid advertising, landing page conversion, lead capture, lifecycle messaging, account-based marketing, experimentation, marketing analytics, app store optimization, and listing distribution. Use it to produce an SEO plan, a landing page review with specific fixes, or an experiment design with a sample size and a stopping rule. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Review this landing page and list the changes most likely to lift conversion.",
+  "Build an SEO strategy for this site and its top competitors.",
+  "Design an A/B test for this change, with sample size and stopping rule.",
+]
+release_notes = "First release in the directory."
+
+[listing.operations]
+version = "1.1.0"
+display_name = "Headcount: Operations"
+short_description = "Your operations department"
+long_description = "Design a process that holds under load, manage vendors, and run incidents without improvising. Headcount Operations includes twelve reusable skills covering process design, operating cadence, capacity and demand planning, vendor management, procurement, service levels, incident management, quality, business continuity, supply chain and logistics, and facilities. Use it to produce a process map with owners and handoffs, a vendor scorecard, or a continuity plan for a named failure. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Map this process, find the bottleneck, and propose a redesign.",
+  "Build a scorecard to evaluate these three vendors.",
+  "Write a business continuity plan for losing this system for a week.",
+]
+release_notes = "First release in the directory."
+
+[listing.security]
+version = "1.1.0"
+display_name = "Headcount: Security"
+short_description = "Your security department"
+long_description = "Threat-model a system, review an architecture, and respond to an incident in the right order. Headcount Security includes eight reusable skills covering threat modeling, security architecture review, access and identity, data protection and encryption, detection and monitoring, vulnerability management, and incident response. Use it to produce a threat model with ranked risks, a review of a design with blocking findings called out, or an incident response plan. It reviews what you describe and does not scan or test systems. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Threat-model this system and rank the risks I should fix first.",
+  "Review this architecture for security problems before we build it.",
+  "We think an account was compromised. Walk me through the response.",
+]
+release_notes = "First release in the directory."
+
+[listing.legal-risk]
+version = "1.1.0"
+display_name = "Headcount: Legal & Risk"
+short_description = "Your legal and risk department"
+long_description = "Review a contract for what it commits you to, map your privacy obligations, and keep a risk register that drives decisions. Headcount Legal & Risk includes eight reusable skills covering contract review, privacy and data protection, enterprise risk, corporate governance, regulatory compliance, intellectual property, and disputes and legal holds. Use it to produce a clause-by-clause issues list, a summary of which privacy rules apply and why, or a ranked risk register. It gives general information to prepare for, not replace, advice from a qualified lawyer. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Review this contract and list the terms I should push back on.",
+  "Which privacy laws apply to this product, and what do they require?",
+  "Build a risk register for this company and rank the top risks.",
+]
+release_notes = "First release in the directory."
+
+[listing.customer-experience]
+version = "1.1.0"
+display_name = "Headcount: Customer Experience"
+short_description = "Your customer experience team"
+long_description = "Onboard customers so they reach value, run support that scales, and turn feedback into decisions. Headcount Customer Experience includes seven reusable skills covering customer onboarding and implementation, customer success management, support operations, escalation management, self-service and knowledge, and voice of customer. Use it to produce an onboarding plan with milestones, a support escalation policy, or a summary of what customers are asking for and what to do about it. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Design an onboarding plan that gets a new customer to first value.",
+  "Write an escalation policy for our support team.",
+  "Summarize this customer feedback into themes and recommended actions.",
+]
+release_notes = "First release in the directory."
+
+[listing.it-operations]
+version = "1.1.0"
+display_name = "Headcount: IT Operations"
+short_description = "Your IT operations department"
+long_description = "Run corporate IT with fewer surprises: accounts, devices, networks, backups and the service desk. Headcount IT Operations includes twelve reusable skills covering the service desk, systems and network administration, cloud and virtualization, endpoint management, identity lifecycle, asset management, collaboration platforms, telephony and conferencing, and backup and recovery. Use it to produce an onboarding and offboarding checklist for accounts, a backup plan with tested recovery targets, or a diagnosis path for a recurring issue. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Write an account onboarding and offboarding checklist for our company.",
+  "Design a backup and recovery plan for these systems.",
+  "Help me troubleshoot this recurring network problem step by step.",
+]
+release_notes = "First release in the directory."
+
+[listing.pmo]
+version = "1.1.0"
+display_name = "Headcount: PMO"
+short_description = "Your program management office"
+long_description = "Decide which projects to fund, plan them honestly, and see trouble before the deadline does. Headcount PMO includes nine reusable skills covering portfolio governance, program management, project delivery, schedule development and analysis, estimating and contingency, dependency and risk management, benefits realization, and change and adoption. Use it to produce a project plan with a critical path, an estimate with stated contingency, or a status report that says what is at risk and what decision is needed. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Build a project plan with milestones, dependencies and a critical path.",
+  "Estimate this project and tell me how much contingency to hold.",
+  "Turn these notes into a status report that names risks and decisions.",
+]
+release_notes = "First release in the directory."
+
+[listing.data-analytics]
+version = "1.1.0"
+display_name = "Headcount: Data & Analytics"
+short_description = "Your data and analytics team"
+long_description = "Model your data so numbers agree, build dashboards people trust, and govern data and AI use. Headcount Data & Analytics includes seven reusable skills covering data modeling, data engineering, business intelligence, quantitative analysis, data governance, and AI and machine learning governance. Use it to produce a metric definition everyone can compute the same way, a data model for a reporting need, or an analysis plan that says what the data can and cannot show. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Define this metric precisely so every team computes it the same way.",
+  "Design a data model to support this dashboard.",
+  "Review this analysis and tell me what the data does not support.",
+]
+release_notes = "First release in the directory."
+
+[listing.corporate-strategy]
+version = "1.1.0"
+display_name = "Headcount: Corporate Strategy"
+short_description = "Your corporate strategy team"
+long_description = "Decide where to compete, weigh an acquisition or partnership, and plan for more than one future. Headcount Corporate Strategy includes six reusable skills covering portfolio strategy, market entry, mergers and acquisitions, strategic alliances, and scenario planning. Use it to produce a market entry assessment, a view on whether a deal is worth pursuing and at what price logic, or a set of scenarios with the early signs of each. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "Assess whether we should enter this market, and how.",
+  "Evaluate this acquisition target: fit, risks and what must be true.",
+  "Build three scenarios for our next two years and the signals to watch.",
+]
+release_notes = "First release in the directory."

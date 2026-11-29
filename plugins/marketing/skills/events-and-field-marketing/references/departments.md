@@ -16,14 +16,14 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Organic and paid acquisition, conversion, measurement, experimentation, lifecycle messaging, and distribution.
 
 - Claude Code: `/plugin install demand-generation@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `demand-generation`
+- ChatGPT and Codex: add **Headcount: Demand Generation** from the plugin directory
 
 ## Revenue (`revenue`)
 
 Outbound, sales enablement, revenue operations, pricing and packaging, activation, retention, and referrals.
 
 - Claude Code: `/plugin install revenue@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `revenue`
+- ChatGPT and Codex: add **Headcount: Revenue** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

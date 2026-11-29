@@ -16,14 +16,14 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Contract review, privacy and data protection, enterprise risk, corporate governance, compliance, and audit readiness. Reviewer-class: its findings are not overrulable by the department under review.
 
 - Claude Code: `/plugin install legal-risk@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `legal-risk`
+- ChatGPT and Codex: add **Headcount: Legal & Risk** from the plugin directory
 
 ## Customer Experience (`customer-experience`)
 
 Support operations, escalation management, voice of customer, and self-service. Owns what the customer experiences after the sale.
 
 - Claude Code: `/plugin install customer-experience@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `customer-experience`
+- ChatGPT and Codex: add **Headcount: Customer Experience** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

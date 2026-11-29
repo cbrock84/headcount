@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "An agent organization structured as a C-suite hierarchy. Each department installs independently so only the relevant function loads.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "executive",
       "source": "./plugins/executive",
       "description": "Direction, capital and attention allocation, cross-functional arbitration, strategy validation, and the method for structuring the organization itself.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -27,7 +27,7 @@
       "name": "technology",
       "source": "./plugins/technology",
       "description": "Architecture, engineering delivery, development discipline, debugging, review, and AI and automation systems.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -44,7 +44,7 @@
       "name": "it-operations",
       "source": "./plugins/it-operations",
       "description": "Corporate IT: service desk, systems and network administration, virtualization and cloud, telephony and conferencing, endpoints, assets, identity lifecycle, and backup and recovery.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -63,7 +63,7 @@
       "name": "product",
       "source": "./plugins/product",
       "description": "Product strategy, UX and usability audit, design systems, interface craft, brand expression, and visual direction.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -80,7 +80,7 @@
       "name": "marketing",
       "source": "./plugins/marketing",
       "description": "Positioning, content strategy and production, social and video, brand voice, copywriting, PR, and partnerships.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -97,7 +97,7 @@
       "name": "demand-generation",
       "source": "./plugins/demand-generation",
       "description": "Organic and paid acquisition, conversion, measurement, experimentation, lifecycle messaging, and distribution.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -115,7 +115,7 @@
       "name": "revenue",
       "source": "./plugins/revenue",
       "description": "Outbound, sales enablement, revenue operations, pricing and packaging, activation, retention, and referrals.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -132,7 +132,7 @@
       "name": "finance",
       "source": "./plugins/finance",
       "description": "Financial modeling, budgeting and forecasting, unit economics, and financial decision support.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -148,7 +148,7 @@
       "name": "operations",
       "source": "./plugins/operations",
       "description": "Program management, process design, vendor and supplier management, and operational delivery.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -164,7 +164,7 @@
       "name": "pmo",
       "source": "./plugins/pmo",
       "description": "Enterprise program management office: portfolio governance, program and project delivery, delivery risk, benefits realization, and adoption.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -180,7 +180,7 @@
       "name": "people",
       "source": "./plugins/people",
       "description": "Org design, hiring and interviewing, compensation and leveling, and workforce planning.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -197,7 +197,7 @@
       "name": "legal-risk",
       "source": "./plugins/legal-risk",
       "description": "Contract review, privacy and data protection, enterprise risk, compliance, and audit readiness.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -214,7 +214,7 @@
       "name": "security",
       "source": "./plugins/security",
       "description": "Threat modeling, security architecture review, incident response, vulnerability management, and access and identity. Reviewer-class.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -230,7 +230,7 @@
       "name": "customer-experience",
       "source": "./plugins/customer-experience",
       "description": "Support operations, escalation management, voice of customer, and self-service. Owns what the customer experiences after the sale.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -247,7 +247,7 @@
       "name": "data-analytics",
       "source": "./plugins/data-analytics",
       "description": "Data governance, warehouse and semantic modeling, business intelligence, and AI/ML governance.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },
@@ -265,7 +265,7 @@
       "name": "corporate-strategy",
       "source": "./plugins/corporate-strategy",
       "description": "Portfolio strategy, corporate development, strategic alliances, and scenario planning.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Chris Brock"
       },

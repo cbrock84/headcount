@@ -23,91 +23,91 @@ Architecture, engineering delivery, development discipline, debugging, review, a
 Corporate IT: service desk, systems and network administration, virtualization and cloud, telephony and conferencing, endpoints, assets, identity lifecycle, and backup and recovery.
 
 - Claude Code: `/plugin install it-operations@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `it-operations`
+- ChatGPT and Codex: add **Headcount: IT Operations** from the plugin directory
 
 ## Product (`product`)
 
 Product strategy, UX and usability audit, design systems, interface craft, brand expression, and visual direction.
 
 - Claude Code: `/plugin install product@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `product`
+- ChatGPT and Codex: add **Headcount: Product** from the plugin directory
 
 ## Marketing (`marketing`)
 
 Positioning, content strategy and production, social and video, brand voice, copywriting, PR, and partnerships.
 
 - Claude Code: `/plugin install marketing@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `marketing`
+- ChatGPT and Codex: add **Headcount: Marketing** from the plugin directory
 
 ## Demand Generation (`demand-generation`)
 
 Organic and paid acquisition, conversion, measurement, experimentation, lifecycle messaging, and distribution.
 
 - Claude Code: `/plugin install demand-generation@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `demand-generation`
+- ChatGPT and Codex: add **Headcount: Demand Generation** from the plugin directory
 
 ## Finance (`finance`)
 
 Financial modeling, budgeting and forecasting, unit economics, and financial decision support.
 
 - Claude Code: `/plugin install finance@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `finance`
+- ChatGPT and Codex: add **Headcount: Finance** from the plugin directory
 
 ## Operations (`operations`)
 
 Program management, process design, vendor and supplier management, and operational delivery.
 
 - Claude Code: `/plugin install operations@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `operations`
+- ChatGPT and Codex: add **Headcount: Operations** from the plugin directory
 
 ## Program Management Office (`pmo`)
 
 Enterprise program management office: portfolio governance, program and project delivery, dependencies and delivery risk, benefits realization, and adoption.
 
 - Claude Code: `/plugin install pmo@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `pmo`
+- ChatGPT and Codex: add **Headcount: PMO** from the plugin directory
 
 ## People (`people`)
 
 Org design, hiring and interviewing, compensation and leveling, and workforce planning.
 
 - Claude Code: `/plugin install people@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `people`
+- ChatGPT and Codex: add **Headcount: People** from the plugin directory
 
 ## Legal & Risk (`legal-risk`)
 
 Contract review, privacy and data protection, enterprise risk, corporate governance, compliance, and audit readiness. Reviewer-class: its findings are not overrulable by the department under review.
 
 - Claude Code: `/plugin install legal-risk@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `legal-risk`
+- ChatGPT and Codex: add **Headcount: Legal & Risk** from the plugin directory
 
 ## Security (`security`)
 
 Threat modeling, security architecture review, incident response, vulnerability management, and access and identity. Reviewer-class: blocking findings are not overrulable by the department under review.
 
 - Claude Code: `/plugin install security@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `security`
+- ChatGPT and Codex: add **Headcount: Security** from the plugin directory
 
 ## Customer Experience (`customer-experience`)
 
 Support operations, escalation management, voice of customer, and self-service. Owns what the customer experiences after the sale.
 
 - Claude Code: `/plugin install customer-experience@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `customer-experience`
+- ChatGPT and Codex: add **Headcount: Customer Experience** from the plugin directory
 
 ## Data & Analytics (`data-analytics`)
 
 Data governance, warehouse and semantic modeling, business intelligence, and AI/ML governance.
 
 - Claude Code: `/plugin install data-analytics@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `data-analytics`
+- ChatGPT and Codex: add **Headcount: Data & Analytics** from the plugin directory
 
 ## Corporate Strategy (`corporate-strategy`)
 
 Portfolio strategy, corporate development, strategic alliances, and scenario planning.
 
 - Claude Code: `/plugin install corporate-strategy@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `corporate-strategy`
+- ChatGPT and Codex: add **Headcount: Corporate Strategy** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

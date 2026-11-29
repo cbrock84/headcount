@@ -16,7 +16,7 @@ Direction, capital and attention allocation, cross-functional arbitration, strat
 Enterprise program management office: portfolio governance, program and project delivery, dependencies and delivery risk, benefits realization, and adoption.
 
 - Claude Code: `/plugin install pmo@headcount`
-- ChatGPT and Codex: add <https://github.com/cbrock84/headcount> as a plugin marketplace and install `pmo`
+- ChatGPT and Codex: add **Headcount: PMO** from the plugin directory
 
 All departments, with both install paths: <https://chrisbrockllc.com/plugins/headcount>
 

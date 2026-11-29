@@ -55,6 +55,7 @@ recorded rather than being deleted.
 | D41 | Where the ChatGPT directory listings live | ✅ Resolved |
 | D42 | A department that cannot see its siblings | ✅ Resolved |
 | D43 | Skills that answer for no company in particular | ✅ Resolved |
+| D44 | Listing all sixteen departments, and one version for a release | ✅ Resolved |
 
 ---
 
@@ -1506,4 +1507,33 @@ with only Finance installed is told the profile exists and which department writ
 The block is the same in every skill. Tailoring it per department was considered and left out: the
 profile is one page, and a skill reading a page it only half needs costs less than sixteen variants
 of an instruction.
+
+---
+
+## D44. Listing all sixteen departments, and one version for a release — ✅ Resolved
+
+Two departments were in the public ChatGPT and Codex plugin directory and fourteen were not. D42
+and D43 changed every department, so every listing would have to be submitted again once they
+landed; listing the other fourteen before that would have meant submitting each of them twice.
+
+- **(a) List all sixteen at once, as 1.1.0, after D42 and D43.** ← **chosen**
+- (b) Submit in waves of five. Sensible when review time is unknown and a rejection could apply to
+  every listing. It is still available: the packages are independent, and which ones to upload on
+  a given day is a decision made at the portal, not here.
+- (c) Keep two listings until there is usage data. There is no usage data to wait for; the
+  directory is the only place it would come from.
+
+**Resolution: (a).** `listings/chatgpt.toml` has a table for every department. Each long
+description follows one shape so the sixteen read as one product, and Finance, People, Security
+and Legal & Risk each say what they are not a substitute for.
+
+Two checks were added to `build-listing.py --check` because both failures had already happened or
+were about to. The spelled-out skill count in a description must match the tree: Executive's said
+seven and the department has eight. And a listing's version must equal its department manifest's
+version: the first two listings went out at 1.0.1 against manifests that said 1.0.0. The
+marketplace and every department manifest move to 1.1.0 with this change.
+
+The handoff lists from D42 now name a directory listing for every department. Until a listing is
+approved that name finds nothing, and the website link under each list is the fallback. That
+window is the cost of submitting sixteen at once, and it closes without another release.
 
