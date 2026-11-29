@@ -1,0 +1,50 @@
+# Trigger cases for it-operations: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "it-operations:backup-and-recovery"
+prompt = "If ransomware hit our file server tomorrow, I am not sure we could restore. How should our backups be set up and tested?"
+
+[[case]]
+expect = "it-operations:chief-information-officer"
+prompt = "I run IT for a 400 person company. How should I set priorities and budget for internal technology next year, and where is the line with engineering?"
+
+[[case]]
+expect = "it-operations:cloud-administration"
+prompt = "We have about 120 SaaS apps and three cloud subscriptions that nobody clearly owns. How do I get the estate under control?"
+
+[[case]]
+expect = "it-operations:collaboration-platform-administration"
+prompt = "Our email keeps landing in spam and external sharing in our file platform is wide open. How should our email and chat tenant be configured?"
+
+[[case]]
+expect = "it-operations:endpoint-management"
+prompt = "We have 300 laptops, half unmanaged and unpatched. How do I get them enrolled and kept up to date?"
+
+[[case]]
+expect = "it-operations:identity-lifecycle-administration"
+also = ["security:access-and-identity"]
+prompt = "When someone leaves, their accounts stay active for weeks. How do I build a proper process for people joining, changing roles and leaving?"
+
+[[case]]
+expect = "it-operations:it-asset-management"
+prompt = "We do not know how many laptops or software licenses we own. How do I build a register and keep it accurate?"
+
+[[case]]
+expect = "it-operations:network-administration"
+prompt = "Our office wifi and guest network are on the same flat network as the servers. How should I segment it and set up remote access?"
+
+[[case]]
+expect = "it-operations:service-desk"
+prompt = "IT requests come in by chat, email and hallway conversations and things get lost. How do I set up a proper help desk?"
+
+[[case]]
+expect = "it-operations:systems-administration"
+prompt = "Our Windows and Linux servers get patched whenever someone remembers. What routine should we have for patching and configuration?"
+
+[[case]]
+expect = "it-operations:telephony-and-conferencing"
+prompt = "We are replacing our office phone system and fitting out six meeting rooms. What do I need to get right, including emergency calling?"
+
+[[case]]
+expect = "it-operations:virtualization-operations"
+prompt = "Our VMware hosts are overcommitted and there are hundreds of old snapshots and forgotten VMs. How do I clean this up?"

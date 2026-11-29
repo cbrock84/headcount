@@ -92,6 +92,10 @@ SKIP_DIRS = {".git", "node_modules", "__pycache__", "dist"}
 # LICENSE is the canonical MIT text and is never rewritten. This file lists British spellings by
 # definition, so it excludes itself the way check-provenance.py does.
 SKIP_FILES = {"LICENSE", os.path.basename(__file__)}
+# Eval results record what a model wrote, word for word. A model that spells a word the British
+# way has not made an error in this repository, and `--fix` rewriting a recorded answer would
+# change the evidence a grade was based on.
+SKIP_PATHS = {os.path.join(".", "evals", "results")}
 TEXT_EXT = {".md", ".py", ".sh", ".json", ".yml", ".yaml", ".html", ".txt", ".mjs", ".js"}
 
 
@@ -116,7 +120,7 @@ def match_case(british, american):
 
 def files():
     for root, dirs, names in os.walk("."):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and os.path.join(root, d) not in SKIP_PATHS]
         for n in names:
             if n in SKIP_FILES or os.path.splitext(n)[1] not in TEXT_EXT:
                 continue

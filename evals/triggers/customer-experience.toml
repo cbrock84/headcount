@@ -1,0 +1,30 @@
+# Trigger cases for customer-experience: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "customer-experience:chief-customer-officer"
+prompt = "Support, success and onboarding each report somewhere different and customers feel the handoffs. How should I organize everything that happens after the sale?"
+
+[[case]]
+expect = "customer-experience:customer-onboarding-and-implementation"
+prompt = "New customers take four months to go live after signing and half of them stall. How do I fix our implementation process?"
+
+[[case]]
+expect = "customer-experience:customer-success-management"
+also = ["revenue:retention"]
+prompt = "I have three CSMs and 400 accounts. How should I decide which accounts get a named person and how do I know which ones are at risk?"
+
+[[case]]
+expect = "customer-experience:escalation-management"
+prompt = "Our biggest customer's CEO just emailed ours threatening to leave after a week of outages. What do we do in the next 24 hours?"
+
+[[case]]
+expect = "customer-experience:self-service-and-knowledge"
+prompt = "Half our tickets are questions the help center should answer. How do I rebuild our knowledge base so people actually find the answer themselves?"
+
+[[case]]
+expect = "customer-experience:support-operations"
+prompt = "Our support queue has a 3 day first response time. How should I set up routing, staffing and targets to get it under control?"
+
+[[case]]
+expect = "customer-experience:voice-of-customer"
+prompt = "Feedback comes in from sales calls, tickets and surveys and nothing happens with it. How do I turn that into something product acts on?"

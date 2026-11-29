@@ -1,0 +1,79 @@
+# Trigger cases for marketing: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "marketing:behavioral-marketing"
+prompt = "How could we use anchoring and loss aversion on our pricing page without being manipulative?"
+
+[[case]]
+expect = "marketing:brand-voice"
+prompt = "Here are five things I have written. Capture how I write so future drafts sound like me."
+
+[[case]]
+expect = "marketing:chief-content-officer"
+prompt = "We publish blog posts, videos and a podcast with no shared calendar or process. How do I run content as one operation?"
+
+[[case]]
+expect = "marketing:chief-marketing-officer"
+also = ["marketing:marketing-planning"]
+prompt = "I have a 1.5 million marketing budget and a team of six. How should I split effort between brand, demand and content next year?"
+
+[[case]]
+expect = "marketing:content-strategy"
+prompt = "What topics should our blog cover, in what formats and how often, so it actually leads to customers?"
+
+[[case]]
+expect = "marketing:customer-research"
+prompt = "I want to interview ten customers who chose us and ten who did not. How should I run those and summarize what I learn?"
+
+[[case]]
+expect = "marketing:events-and-field-marketing"
+prompt = "We have a booth at a trade show in March. How do I plan it so it produces pipeline and not just badge scans?"
+
+[[case]]
+expect = "marketing:marketing-campaign-planner"
+also = ["marketing:product-launch"]
+prompt = "Plan a six week campaign across email, social and paid for our new analytics feature, built around one message."
+
+[[case]]
+expect = "marketing:marketing-copywriting"
+prompt = "Write the copy for our pricing page. The current version is vague and full of buzzwords."
+
+[[case]]
+expect = "marketing:marketing-planning"
+prompt = "I need to write the annual marketing plan with goals, channels, budget by quarter and how we will measure it."
+
+[[case]]
+expect = "marketing:newsletter-writer"
+prompt = "Draft this week's issue of our customer newsletter with a subject line people will open."
+
+[[case]]
+expect = "marketing:partnership-marketing"
+prompt = "I want to grow by working with creators and doing co-marketing with companies that share our audience. How do I find and pitch them?"
+
+[[case]]
+expect = "marketing:positioning-and-messaging"
+prompt = "People keep comparing us to project management tools and we are not one. How do I define what we are and who we are for?"
+
+[[case]]
+expect = "marketing:product-launch"
+prompt = "The new version ships in five weeks. How big a launch does it deserve and what needs to be ready internally before we announce?"
+
+[[case]]
+expect = "marketing:public-relations"
+prompt = "We closed a funding round and want press coverage. How do I pitch journalists and time the announcement?"
+
+[[case]]
+expect = "marketing:social-post-craft"
+prompt = "Write a LinkedIn post about what we learned from losing our biggest customer, with a strong first line."
+
+[[case]]
+expect = "marketing:video-content"
+prompt = "I need a script and a title for a 60 second product video for Instagram and TikTok."
+
+[[case]]
+expect = "marketing:visual-content"
+prompt = "Turn this blog post into a carousel and a quote graphic for social."
+
+[[case]]
+expect = "marketing:youtube-producer"
+prompt = "Our YouTube videos lose most viewers in the first 30 seconds. Help me plan and script the next one so people keep watching and the channel grows."

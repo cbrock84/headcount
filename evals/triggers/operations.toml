@@ -1,0 +1,49 @@
+# Trigger cases for operations: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "operations:business-continuity-and-resilience"
+prompt = "If our main office or our primary supplier went down for two weeks, I do not know how we would keep operating. How do I plan for that?"
+
+[[case]]
+expect = "operations:capacity-and-demand-planning"
+prompt = "Order volume doubles every November and we are always understaffed. How do I forecast the load and size the team?"
+
+[[case]]
+expect = "operations:chief-operating-officer"
+prompt = "As COO I see the same work stalling between departments every quarter. How do I get execution working across the company?"
+
+[[case]]
+expect = "operations:facilities-and-workplace"
+prompt = "Our lease is up in a year and half the staff work from home three days a week. How much office space do we need?"
+
+[[case]]
+expect = "operations:incident-management"
+prompt = "Our order system has been down for 40 minutes and ten people are all trying different fixes in the same chat. How should we be running this?"
+
+[[case]]
+expect = "operations:operating-cadence"
+prompt = "We have too many meetings and still nobody reviews the numbers. Which weekly, monthly and quarterly reviews should we have?"
+
+[[case]]
+expect = "operations:process-design"
+prompt = "Customer refunds take nine days and pass through five people. Map out how I should redesign that process."
+
+[[case]]
+expect = "operations:procurement-and-sourcing"
+prompt = "I need to run an RFP for a new logistics provider. How do I write the requirements and compare the bids?"
+
+[[case]]
+expect = "operations:quality-management"
+prompt = "One in twenty orders ships with a defect and we only catch it when customers complain. How do we fix the root cause?"
+
+[[case]]
+expect = "operations:service-level-management"
+prompt = "I need to write an SLA for our hosted service with uptime and response targets we can actually meet."
+
+[[case]]
+expect = "operations:supply-chain-and-logistics"
+prompt = "We keep running out of our best seller while sitting on months of slow stock. How should I manage inventory and lead times?"
+
+[[case]]
+expect = "operations:vendor-management"
+prompt = "Our outsourced fulfillment partner keeps missing deadlines. How do I manage their performance and plan an exit if it does not improve?"

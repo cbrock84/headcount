@@ -1,0 +1,77 @@
+# Trigger cases for technology: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "technology:ai-workflow-architect"
+prompt = "Our team spends hours every week copying data between invoices and the accounting system. Which of that should we automate with AI and how would the system work?"
+
+[[case]]
+expect = "technology:api-design"
+prompt = "I am designing a public REST API for our orders service. How should I handle versioning, errors and pagination?"
+
+[[case]]
+expect = "technology:branch-and-worktree-workflow"
+prompt = "I need to start a new feature without disturbing the work in progress on my current branch."
+
+[[case]]
+expect = "technology:chief-technology-officer"
+prompt = "Should we build our own billing system or buy one? I am the CTO and need to make the call with the tradeoffs laid out."
+
+[[case]]
+expect = "technology:cloud-infrastructure"
+prompt = "Set up our AWS environments with infrastructure as code, proper network isolation and a handle on cost."
+
+[[case]]
+expect = "technology:code-review"
+prompt = "Review this pull request for bugs and design problems."
+
+[[case]]
+expect = "technology:completion-verification"
+prompt = "I think the feature is finished. Check that it really is before I tell the team it is done."
+
+[[case]]
+expect = "technology:data-migration"
+prompt = "We are moving 10 years of customer records from the old CRM to a new one. How do we do it without losing or corrupting anything?"
+
+[[case]]
+expect = "technology:implementation-planning"
+prompt = "Here is the spec for the notifications service. Turn it into a step by step plan another engineer could execute."
+
+[[case]]
+expect = "technology:observability-and-reliability"
+prompt = "When production breaks we find out from customers and cannot tell why. What instrumentation and alerts do we need?"
+
+[[case]]
+expect = "technology:parallel-agent-delivery"
+prompt = "I have four independent bugs to fix. Split them across several agents working at the same time without them colliding."
+
+[[case]]
+expect = "technology:prompt-optimizer"
+prompt = "This prompt gives me different output every run. Fix it so it is reliable."
+
+[[case]]
+expect = "technology:release-and-deployment"
+prompt = "We deploy once a month and it usually breaks something. How do I set up a pipeline with feature flags and rollback?"
+
+[[case]]
+expect = "technology:skill-authoring"
+prompt = "I wrote a new agent skill and it never loads when it should. Help me fix its description."
+
+[[case]]
+expect = "technology:solution-architecture"
+prompt = "Should our new product be one service or several? Help me decide the system boundaries and record why."
+
+[[case]]
+expect = "technology:solution-exploration"
+prompt = "I want to add real-time collaboration to our editor. Before any code, what are the possible approaches and their tradeoffs?"
+
+[[case]]
+expect = "technology:systematic-debugging"
+prompt = "This test fails only on CI and passes on my machine. Find out why."
+
+[[case]]
+expect = "technology:technical-debt-management"
+prompt = "Our codebase is slowing every feature down. How do I show leadership what the debt costs and what to fix first?"
+
+[[case]]
+expect = "technology:test-driven-development"
+prompt = "Add a discount code feature to the checkout, writing the tests first."

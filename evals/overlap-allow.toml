@@ -1,0 +1,90 @@
+# Pairs of skills whose trigger clauses share a phrase, each one read and given a verdict.
+#
+# `scripts/check-overlap.py` fails on any pair that is not here, on a listed pair that picks up a
+# new shared phrase, and on a listed pair that no longer overlaps. `status` is "distinct" when the
+# words are shared and the request is not, and "open" when both skills do claim the request and the
+# descriptions have not yet been changed. An open pair is a known cost, written down, not a pass.
+
+[[pair]]
+skills = ["corporate-strategy:portfolio-strategy", "finance:cost-accounting"]
+phrases = ["product line"]
+status = "distinct"
+reason = "Portfolio strategy decides whether to fund or exit a product line. Cost accounting works out what a product line costs. Same noun, different question."
+
+[[pair]]
+skills = ["corporate-strategy:portfolio-strategy", "marketing:chief-marketing-officer"]
+phrases = ["allocate budget"]
+status = "distinct"
+reason = "One allocates capital across business lines, the other allocates the marketing budget across channels. The surrounding words in each description say which."
+
+[[pair]]
+skills = ["customer-experience:support-operations", "operations:service-level-management"]
+phrases = ["service level"]
+status = "open"
+reason = "Both claim setting service levels. Support operations means first-response and resolution targets for a support queue; service-level management means an SLA for a delivered service. A request to 'set our service levels' can load either."
+
+[[pair]]
+skills = ["data-analytics:data-engineering", "data-analytics:data-governance"]
+phrases = ["data quality"]
+status = "open"
+reason = "Both claim data quality. Engineering means tests in the pipeline; governance means ownership and definitions. A bare 'fix our data quality' can load either, and the right one depends on whether the cause is technical or organizational."
+
+[[pair]]
+skills = ["executive:ceo-advisor", "pmo:portfolio-governance"]
+phrases = ["competing initiative"]
+status = "distinct"
+reason = "The advisor pressure-tests one leader's choice between initiatives. Portfolio governance builds the standing mechanism that ranks them. A one-off choice versus a process."
+
+[[pair]]
+skills = ["executive:chief-executive", "security:chief-information-security-officer"]
+phrases = ["prioritie conflict"]
+status = "distinct"
+reason = "Each department head says it resolves conflicting priorities inside its own remit. The phrase is the shared shape of a head skill, not a shared request."
+
+[[pair]]
+skills = ["finance:budgeting-and-forecasting", "revenue:revenue-operations"]
+phrases = ["improve forecast accuracy"]
+status = "open"
+reason = "Both claim improving forecast accuracy, word for word. Finance means the financial forecast against budget; revenue operations means the sales pipeline forecast. 'Our forecast is always wrong' can load either."
+
+[[pair]]
+skills = ["finance:chief-financial-officer", "finance:financial-modeling"]
+phrases = ["decision financial consequence"]
+status = "distinct"
+reason = "The head skill owns any decision with a financial consequence; the modeling skill builds the model that shows the consequence. Head and specialist in one department, and the head routes to the specialist."
+
+[[pair]]
+skills = ["finance:internal-controls-and-audit", "legal-risk:contract-review"]
+phrases = ["approval threshold"]
+status = "distinct"
+reason = "Approval thresholds for payments and journal entries versus thresholds for which contracts need legal sign-off. The object differs and each description names it."
+
+[[pair]]
+skills = ["marketing:youtube-producer", "revenue:chief-revenue-officer"]
+phrases = ["channel strategy"]
+status = "distinct"
+reason = "A YouTube channel versus sales channels. Same word, unrelated meaning."
+
+[[pair]]
+skills = ["operations:chief-operating-officer", "technology:chief-technology-officer"]
+phrases = ["delivery risk"]
+status = "distinct"
+reason = "Two department heads each owning delivery risk in their own function: operational delivery and engineering delivery."
+
+[[pair]]
+skills = ["operations:process-design", "technology:prompt-optimizer"]
+phrases = ["repeated task"]
+status = "distinct"
+reason = "A repeated operational task to turn into a process versus a repeated task to turn into a reusable prompt. The rest of each description separates them."
+
+[[pair]]
+skills = ["operations:supply-chain-and-logistics", "operations:vendor-management"]
+phrases = ["assess concentration"]
+status = "open"
+reason = "Both claim assessing concentration risk among suppliers. Supply chain means the supply base for goods; vendor management means dependence on a service vendor. A request about relying too heavily on one supplier can load either."
+
+[[pair]]
+skills = ["security:chief-information-security-officer", "technology:chief-technology-officer"]
+phrases = ["technical choice"]
+status = "distinct"
+reason = "The security head reviews a technical choice for exposure; the technology head makes it. Review versus decision."

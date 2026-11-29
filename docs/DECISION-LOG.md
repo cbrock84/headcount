@@ -56,6 +56,7 @@ recorded rather than being deleted.
 | D42 | A department that cannot see its siblings | ✅ Resolved |
 | D43 | Skills that answer for no company in particular | ✅ Resolved |
 | D44 | Listing all sixteen departments, and one version for a release | ✅ Resolved |
+| D45 | Measuring the skills by running them | ✅ Resolved |
 
 ---
 
@@ -1537,3 +1538,50 @@ The handoff lists from D42 now name a directory listing for every department. Un
 approved that name finds nothing, and the website link under each list is the fallback. That
 window is the cost of submitting sixteen at once, and it closes without another release.
 
+---
+
+## D45. Measuring the skills by running them — ✅ Resolved
+
+Seventeen checks read the skills and none ran one. The claim the project makes is that a loaded
+skill gives a better answer than no skill, and that the right skill loads. Nothing measured either.
+D34 found two skills claiming the same request only because someone read all 172 descriptions.
+
+- **(a) Two tests run by a person, one check run by CI.** ← **chosen**
+- (b) Run the model tests in CI on every push. It needs an API key in a public repository's
+  workflow, spends money on every pull request including ones from forks, and makes the build
+  depend on a service being up.
+- (c) Adopt an eval framework. The cases are small and the two tests are a few hundred lines.
+  A framework would be the largest dependency in a repository that has none.
+
+**Resolution: (a).** `scripts/run-evals.py` has a trigger test and an output test, and
+`docs/EVALS.md` is generated from the result files they write. `run-evals.py check` runs in CI
+without a model: every skill must have a trigger case, the cases must be well formed, and the
+scorecard must match the committed results.
+
+The trigger test gives a model every description and one request and asks which skill loads. The
+output test answers a request with and without the skill and has a second model grade each answer
+against criteria taken from the skill, one criterion per call, without telling the grader which
+answer it has. Seven output cases also run with and without an invented company profile, which is
+the measurement D43 said it did not have.
+
+What was decided against, inside (a):
+
+- **A default model.** Both tests require `--model`. A default would put one vendor's current
+  model name into the repository and make an unlabeled number possible.
+- **A score that hides failed calls.** A call that fails for a reason that is not the model's is an
+  error, kept out of the score and counted beside it. A run with more than one error in twenty is
+  not written.
+- **Scoring the two arms on different cases.** A case that failed in one arm is dropped from both.
+- **A fallback model.** A second model answering some cases would put two models' results under
+  one name.
+
+`scripts/check-overlap.py` is the free half. It compares the trigger clause of every description
+and reports two skills that share a phrase no third skill uses. It skips a sentence that names
+another skill, because "for social graphics, use `marketing:visual-content`" gives a request away
+and is how D34 was resolved. It found fourteen pairs. Ten share words and not requests. Four do
+claim the same request and are recorded as open in `evals/overlap-allow.toml`: service levels,
+data quality, forecast accuracy, and supplier concentration. Each crosses two skills' descriptions
+and is left for a change that owns both.
+
+The README shows the newest trigger score with its model and date, and shows nothing until a run
+is recorded.

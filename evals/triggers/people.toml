@@ -1,0 +1,49 @@
+# Trigger cases for people: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "people:benefits-and-leave"
+prompt = "Our health plan renewal came in 18 percent higher and we have no written parental leave policy. What should we do?"
+
+[[case]]
+expect = "people:chief-human-resources-officer"
+prompt = "I am the first head of people at a 150 person company that has never had HR. What do I build first?"
+
+[[case]]
+expect = "people:compensation-and-leveling"
+prompt = "We have no salary bands and people at the same level are paid very differently. How do I build levels and pay ranges?"
+
+[[case]]
+expect = "people:employee-relations"
+prompt = "An employee filed a harassment complaint against their manager this morning. How do I handle the investigation?"
+
+[[case]]
+expect = "people:employment-compliance"
+prompt = "Are our team leads correctly classified as exempt from overtime, and are our freelancers really contractors?"
+
+[[case]]
+expect = "people:hiring-and-interviewing"
+prompt = "I am hiring a senior engineer. Design the interview loop and how we should score candidates."
+
+[[case]]
+expect = "people:learning-and-development"
+prompt = "Our engineers say there is no path for growth here. How do I build a career ladder and training that sticks?"
+
+[[case]]
+expect = "people:onboarding-and-offboarding"
+prompt = "New hires say their first week is chaos and nobody has a laptop ready. How do I design a proper first 90 days?"
+
+[[case]]
+expect = "people:org-design"
+prompt = "We have grown to 80 people with 14 reporting to the founder. How should we restructure teams and reporting lines?"
+
+[[case]]
+expect = "people:payroll-operations"
+prompt = "We had two payroll errors this quarter. How should the pay cycle, cutoffs and checks be set up so pay is right every time?"
+
+[[case]]
+expect = "people:performance-management"
+prompt = "Our annual reviews are dreaded and change nothing. How should we redesign reviews and deal with underperformers?"
+
+[[case]]
+expect = "people:workforce-planning"
+prompt = "Build a headcount plan for next year: which roles we need, when to hire them, and how that fits the budget."

@@ -1,0 +1,29 @@
+# Trigger cases for data-analytics: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "data-analytics:ai-ml-governance"
+prompt = "We are about to put a churn prediction model into production that affects which customers get discounts. What oversight should be in place before and after it goes live?"
+
+[[case]]
+expect = "data-analytics:business-intelligence"
+prompt = "We have 200 dashboards and nobody trusts or opens any of them. How do I rebuild reporting so people use it?"
+
+[[case]]
+expect = "data-analytics:chief-data-officer"
+prompt = "I was just made responsible for all data at a 300 person company. What should my first year priorities be across the warehouse, analytics team and data quality?"
+
+[[case]]
+expect = "data-analytics:data-engineering"
+prompt = "Our nightly pipeline from the production database to the warehouse fails about once a week and nobody notices until a report is wrong. How should I rebuild it?"
+
+[[case]]
+expect = "data-analytics:data-governance"
+prompt = "Finance and sales report different revenue numbers every month because they define an active customer differently. How do I fix this for good?"
+
+[[case]]
+expect = "data-analytics:data-modeling"
+prompt = "I need to design the tables in our warehouse for orders, customers and subscriptions so analysts can query them without double counting. Where do I start?"
+
+[[case]]
+expect = "data-analytics:quantitative-analysis"
+prompt = "Conversion dropped 8 percent last month. How do I work out from our data whether that is real and what caused it?"

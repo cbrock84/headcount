@@ -1,0 +1,34 @@
+# Trigger cases for security: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "security:access-and-identity"
+prompt = "Half the company has admin rights and we share API keys in chat. How should access be designed?"
+
+[[case]]
+expect = "security:chief-information-security-officer"
+prompt = "I am the first security hire at a 250 person company. What should the security program look like in year one?"
+
+[[case]]
+expect = "security:data-protection-and-encryption"
+prompt = "We store customer financial records. What needs to be encrypted, how should keys be managed, and how do we classify what we hold?"
+
+[[case]]
+expect = "security:detection-and-monitoring"
+prompt = "If someone broke in today we would not know. What should we be logging and alerting on?"
+
+[[case]]
+expect = "security:incident-response"
+prompt = "We think an employee's laptop was compromised and credentials were stolen an hour ago. What do we do?"
+
+[[case]]
+expect = "security:security-architecture-review"
+also = ["security:threat-modeling"]
+prompt = "Here is the design for our new file upload service. Review it for security problems before we build it."
+
+[[case]]
+expect = "security:threat-modeling"
+prompt = "We are adding a public API to our internal billing system. What could an attacker do and where are the trust boundaries?"
+
+[[case]]
+expect = "security:vulnerability-management"
+prompt = "Our scanner reports 4,000 vulnerabilities. How do I decide what to fix first and track it to done?"

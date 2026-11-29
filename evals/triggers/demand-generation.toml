@@ -1,0 +1,50 @@
+# Trigger cases for demand-generation: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "demand-generation:account-based-marketing"
+prompt = "We sell a 150k a year product to about 500 possible companies. Should we stop doing broad lead gen and target those companies by name instead?"
+
+[[case]]
+expect = "demand-generation:ai-search-optimization"
+prompt = "When people ask ChatGPT for the best tool in our category we never get mentioned. How do we change that?"
+
+[[case]]
+expect = "demand-generation:app-store-optimization"
+prompt = "Our iPhone app gets plenty of page views in the App Store but few installs. How do I improve the listing?"
+
+[[case]]
+expect = "demand-generation:experimentation"
+prompt = "I want to test a new pricing page against the old one. How many visitors do I need and how long should the test run?"
+
+[[case]]
+expect = "demand-generation:landing-page-cro-expert"
+also = ["marketing:marketing-copywriting"]
+prompt = "Here is our homepage copy. It gets traffic but only 0.8 percent sign up. Tell me what is wrong with it and rewrite it."
+
+[[case]]
+expect = "demand-generation:lead-capture"
+prompt = "We get 20k blog visitors a month and capture almost no emails. What should we offer and how should the forms work?"
+
+[[case]]
+expect = "demand-generation:lifecycle-messaging"
+prompt = "I need a welcome email sequence for new trial users, plus something for people who go quiet after two weeks."
+
+[[case]]
+expect = "demand-generation:listing-distribution"
+prompt = "Which directories and review sites should our B2B software be listed on, and how do I prioritize them?"
+
+[[case]]
+expect = "demand-generation:marketing-analytics"
+prompt = "I cannot tell which channels our signups come from. How do I set up tracking and attribution properly?"
+
+[[case]]
+expect = "demand-generation:paid-advertising"
+prompt = "We are spending 30k a month on Google and LinkedIn ads and cost per lead keeps rising. How do I restructure the accounts?"
+
+[[case]]
+expect = "demand-generation:programmatic-seo"
+prompt = "I want to create a page for every city and integration combination we support, about 5,000 pages, to capture search traffic. How do I do it without getting penalized?"
+
+[[case]]
+expect = "demand-generation:seo-strategy"
+prompt = "Our organic traffic has been flat for a year. Can you audit what is holding back our search rankings?"

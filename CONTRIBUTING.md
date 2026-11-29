@@ -64,6 +64,8 @@ Every check CI runs, in one script — the workflow calls this same file, so the
 | OpenAI/Codex manifests | The second set of manifests matches the Claude ones |
 | Source catalog | Structure, license vocabulary, and every skill it names resolves |
 | Skill source files | Each skill's `references/sources.md` matches the catalog |
+| Trigger overlap | No two skills share a trigger phrase unless the pair is in `evals/overlap-allow.toml` with a reason |
+| Evals | Every skill has a trigger case, the cases are well formed, and `docs/EVALS.md` matches the recorded results |
 | Verticals | Every vertical emits, and the emitted repository passes its own checks |
 | Manifests | The marketplace file and every `plugin.json` parse |
 

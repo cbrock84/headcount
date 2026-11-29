@@ -1,0 +1,53 @@
+# Trigger cases for finance: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "finance:budgeting-and-forecasting"
+prompt = "It is October and I need to build next year's budget from department submissions, then keep a forecast updated each month. How should I run that?"
+
+[[case]]
+expect = "finance:capital-allocation"
+prompt = "I can afford one of three projects: a new warehouse, a software rebuild, or a sales team expansion. How do I compare them fairly?"
+
+[[case]]
+expect = "finance:capital-structure-and-covenants"
+prompt = "The bank is offering a 5 million term loan with a leverage covenant. Should we take debt or raise equity, and what does the covenant mean for us?"
+
+[[case]]
+expect = "finance:chief-financial-officer"
+prompt = "I just joined as the first finance lead at a 60 person company. What should I get in place across planning, cash and reporting?"
+
+[[case]]
+expect = "finance:cost-accounting"
+prompt = "We make three products on the same line and I do not know what each one really costs us to make. How do I work that out?"
+
+[[case]]
+expect = "finance:financial-modeling"
+prompt = "I need a three year financial model for the business with revenue drivers and scenarios an investor can pressure-test. How should I build it?"
+
+[[case]]
+expect = "finance:financial-reporting-and-close"
+prompt = "Our month-end close takes 15 working days. How do I get it down to five?"
+
+[[case]]
+expect = "finance:financial-statement-analysis"
+prompt = "Here are our income statement and balance sheet for the last two years. What changed and what should worry me?"
+
+[[case]]
+expect = "finance:internal-controls-and-audit"
+prompt = "We have our first financial audit next year and one person can currently create a vendor and pay them. What controls do we need?"
+
+[[case]]
+expect = "finance:revenue-recognition"
+prompt = "We sold a three year contract with setup fees, a free first quarter and annual billing. When do we book that revenue?"
+
+[[case]]
+expect = "finance:tax"
+prompt = "We just hired our first employees in two other states and started selling online to customers everywhere. What new tax obligations did that create?"
+
+[[case]]
+expect = "finance:treasury-and-liquidity"
+prompt = "We have 1.2 million in the bank and burn 150k a month with lumpy customer payments. How do I forecast cash and know how long we have?"
+
+[[case]]
+expect = "finance:unit-economics"
+prompt = "We spend about 900 dollars to win a customer who pays 80 a month. Are we making money on each customer and how fast can we afford to grow?"

@@ -1,0 +1,25 @@
+# Trigger cases for corporate-strategy: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "corporate-strategy:chief-strategy-officer"
+prompt = "We sell payroll software to restaurants. Over the next three years should we stay a single-product company or become a broader platform, and how do I frame that choice for the board?"
+
+[[case]]
+expect = "corporate-strategy:market-entry"
+prompt = "We are thinking about launching in Germany next year. How do I work out if there is real demand there for us and what the right way in is?"
+
+[[case]]
+expect = "corporate-strategy:mergers-and-acquisitions"
+prompt = "A smaller competitor approached us about being bought. How should I think about what it is worth and what to check before making an offer?"
+
+[[case]]
+expect = "corporate-strategy:portfolio-strategy"
+prompt = "We have four product lines and money for maybe two of them to grow. How do I decide which to fund and which to wind down?"
+
+[[case]]
+expect = "corporate-strategy:scenario-planning"
+prompt = "Interest rates and a possible new regulation could both hit us next year and I cannot predict either. How do I plan when I do not know which future we get?"
+
+[[case]]
+expect = "corporate-strategy:strategic-alliances"
+prompt = "A much larger company wants to resell our product under a reseller agreement. How should I structure that so we do not end up dependent on them?"
