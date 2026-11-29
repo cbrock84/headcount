@@ -139,7 +139,7 @@ def agents_md(department_count, skill_count, titles_by_slug, order):
         "agent, and no two owners may claim the same path. A new department adds its roster row, "
         "its surface block and its charter in the same change.",
         "- **Generated files are never hand-edited.** The README, the org chart, the social card, "
-        "each skill's `references/sources.md`, and these manifests are all emitted from the tree "
+        "each skill's `references/sources.md` and `references/departments.md`, and these manifests are all emitted from the tree "
         "and verified with `--check`. An edit to one is lost on the next regenerate.",
         "- **Sources are references, never copies.** `sources/*.toml` maps outside authorities to "
         "the skills they settle questions for, and `scripts/build-sources.py` emits each skill's "

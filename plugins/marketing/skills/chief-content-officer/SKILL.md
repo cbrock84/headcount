@@ -87,3 +87,9 @@ Most libraries have more value in the promote pile than in anything unwritten.
 - Fill the calendar to capacity. A pipeline with no slack cannot absorb the one piece worth dropping everything for.
 - Choose the format before the argument. That is how a topic that wanted six hundred words becomes a video series.
 - Retire a piece that has inbound links without redirecting it.
+
+<!-- BEGIN GENERATED: handoff -->
+## Other departments
+
+A skill written as `department:skill` belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. `references/departments.md` in this skill lists every other department, with the install step for Claude Code and for ChatGPT.
+<!-- END GENERATED: handoff -->

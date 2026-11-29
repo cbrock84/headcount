@@ -83,3 +83,9 @@ corporate cloud estate, which is a different problem with overlapping tools.
 - Put production data in a lower environment unmasked.
 - Autoscale a tier in front of a hard downstream limit.
 - Run without cost attribution until the bill forces it.
+
+<!-- BEGIN GENERATED: handoff -->
+## Other departments
+
+A skill written as `department:skill` belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. `references/departments.md` in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.
+<!-- END GENERATED: handoff -->

@@ -79,3 +79,9 @@ incident has a story about the plan being inside the system that was unavailable
 - Count a plan as tested because it was reviewed.
 - Treat a backup as continuity — an unrestored backup is an untested assumption.
 - Write a plan whose first step requires the system that has just failed.
+
+<!-- BEGIN GENERATED: handoff -->
+## Other departments
+
+A skill written as `department:skill` belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. `references/departments.md` in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.
+<!-- END GENERATED: handoff -->
