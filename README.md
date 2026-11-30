@@ -8,6 +8,7 @@
   <img alt="173 skills" src="https://img.shields.io/badge/skills-173-3F4B5B?style=flat-square">
   <a href="docs/SOURCES.md"><img alt="184 cited sources" src="https://img.shields.io/badge/cited%20sources-184-3F4B5B?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT licensed" src="https://img.shields.io/badge/license-MIT-3F4B5B?style=flat-square"></a>
+  <a href="docs/EVALS.md"><img alt="Right skill loaded in 179 of 179 test requests on claude-opus-5-5, 2026-11-30" src="https://img.shields.io/badge/right%20skill%20loads-100%25%20on%20claude--opus--5--5%20%C2%B7%202026--11--30-2EA043?style=flat-square"></a>
 </p>
 
 <p align="center">

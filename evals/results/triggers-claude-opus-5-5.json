@@ -1,0 +1,3079 @@
+{
+  "kind": "triggers",
+  "provider": "claude-cli",
+  "model": "claude-opus-5-5",
+  "date": "2026-11-30",
+  "commit": "a281e43",
+  "digest": "d31afa955019",
+  "partial": false,
+  "errors": 0,
+  "usage": {
+    "input": 358,
+    "output": 4098,
+    "cache_read": 4152400,
+    "cache_write": 341233,
+    "cost_usd": 3.6437,
+    "calls": 179
+  },
+  "rows": [
+    {
+      "expect": "none",
+      "also": [],
+      "prompt": "What is the capital of Australia?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 11,
+          "cache_read": 0,
+          "cache_write": 25078,
+          "cost_usd": 0.200852
+        }
+      ],
+      "got": "none",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "none",
+      "also": [],
+      "prompt": "Translate 'good morning, the meeting is at ten' into Spanish.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 11,
+          "cache_read": 0,
+          "cache_write": 25097,
+          "cost_usd": 0.20100400000000002
+        }
+      ],
+      "got": "none",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "none",
+      "also": [],
+      "prompt": "Convert 72 degrees Fahrenheit to Celsius.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 11,
+          "cache_read": 0,
+          "cache_write": 25090,
+          "cost_usd": 0.20094800000000002
+        }
+      ],
+      "got": "none",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "none",
+      "also": [],
+      "prompt": "Write a haiku about autumn rain.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 11,
+          "cache_read": 0,
+          "cache_write": 25083,
+          "cost_usd": 0.20089200000000002
+        }
+      ],
+      "got": "none",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "none",
+      "also": [],
+      "prompt": "What year did the Berlin Wall come down?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 11,
+          "cache_read": 23728,
+          "cache_write": 1353,
+          "cost_usd": 0.015797600000000002
+        }
+      ],
+      "got": "none",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "none",
+      "also": [],
+      "prompt": "Suggest a recipe for a vegetarian weeknight dinner.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 11,
+          "cache_read": 23728,
+          "cache_write": 1366,
+          "cost_usd": 0.015901600000000002
+        }
+      ],
+      "got": "none",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "corporate-strategy:chief-strategy-officer",
+      "also": [],
+      "prompt": "We sell payroll software to restaurants. Over the next three years should we stay a single-product company or become a broader platform, and how do I frame that choice for the board?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 27,
+          "cache_read": 23728,
+          "cache_write": 1392,
+          "cost_usd": 0.0164296
+        }
+      ],
+      "got": "corporate-strategy:chief-strategy-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "corporate-strategy:market-entry",
+      "also": [],
+      "prompt": "We are thinking about launching in Germany next year. How do I work out if there is real demand there for us and what the right way in is?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1381,
+          "cost_usd": 0.016241600000000002
+        }
+      ],
+      "got": "corporate-strategy:market-entry",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "corporate-strategy:mergers-and-acquisitions",
+      "also": [],
+      "prompt": "A smaller competitor approached us about being bought. How should I think about what it is worth and what to check before making an offer?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 29,
+          "cache_read": 23728,
+          "cache_write": 1374,
+          "cost_usd": 0.0163256
+        }
+      ],
+      "got": "corporate-strategy:mergers-and-acquisitions",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "corporate-strategy:portfolio-strategy",
+      "also": [],
+      "prompt": "We have four product lines and money for maybe two of them to grow. How do I decide which to fund and which to wind down?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 26,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.0163376
+        }
+      ],
+      "got": "corporate-strategy:portfolio-strategy",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "corporate-strategy:scenario-planning",
+      "also": [],
+      "prompt": "Interest rates and a possible new regulation could both hit us next year and I cannot predict either. How do I plan when I do not know which future we get?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1386,
+          "cost_usd": 0.0163216
+        }
+      ],
+      "got": "corporate-strategy:scenario-planning",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "corporate-strategy:strategic-alliances",
+      "also": [],
+      "prompt": "A much larger company wants to resell our product under a reseller agreement. How should I structure that so we do not end up dependent on them?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 25,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.016317599999999998
+        }
+      ],
+      "got": "corporate-strategy:strategic-alliances",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "customer-experience:chief-customer-officer",
+      "also": [],
+      "prompt": "Support, success and onboarding each report somewhere different and customers feel the handoffs. How should I organize everything that happens after the sale?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.0162976
+        }
+      ],
+      "got": "customer-experience:chief-customer-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "customer-experience:customer-onboarding-and-implementation",
+      "also": [],
+      "prompt": "New customers take four months to go live after signing and half of them stall. How do I fix our implementation process?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 29,
+          "cache_read": 23728,
+          "cache_write": 1364,
+          "cost_usd": 0.0162456
+        }
+      ],
+      "got": "customer-experience:customer-onboarding-and-implementation",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "customer-experience:customer-success-management",
+      "also": [
+        "revenue:retention"
+      ],
+      "prompt": "I have three CSMs and 400 accounts. How should I decide which accounts get a named person and how do I know which ones are at risk?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1378,
+          "cost_usd": 0.0162176
+        }
+      ],
+      "got": "customer-experience:customer-success-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "customer-experience:escalation-management",
+      "also": [],
+      "prompt": "Our biggest customer's CEO just emailed ours threatening to leave after a week of outages. What do we do in the next 24 hours?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1387,
+          "cost_usd": 0.0162696
+        }
+      ],
+      "got": "customer-experience:escalation-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "customer-experience:self-service-and-knowledge",
+      "also": [],
+      "prompt": "Half our tickets are questions the help center should answer. How do I rebuild our knowledge base so people actually find the answer themselves?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 26,
+          "cache_read": 23728,
+          "cache_write": 1391,
+          "cost_usd": 0.016401600000000002
+        }
+      ],
+      "got": "customer-experience:self-service-and-knowledge",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "customer-experience:support-operations",
+      "also": [],
+      "prompt": "Our support queue has a 3 day first response time. How should I set up routing, staffing and targets to get it under control?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0161536
+        }
+      ],
+      "got": "customer-experience:support-operations",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "customer-experience:voice-of-customer",
+      "also": [],
+      "prompt": "Feedback comes in from sales calls, tickets and surveys and nothing happens with it. How do I turn that into something product acts on?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1382,
+          "cost_usd": 0.0162696
+        }
+      ],
+      "got": "customer-experience:voice-of-customer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "data-analytics:ai-ml-governance",
+      "also": [],
+      "prompt": "We are about to put a churn prediction model into production that affects which customers get discounts. What oversight should be in place before and after it goes live?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.0162976
+        }
+      ],
+      "got": "data-analytics:ai-ml-governance",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "data-analytics:business-intelligence",
+      "also": [],
+      "prompt": "We have 200 dashboards and nobody trusts or opens any of them. How do I rebuild reporting so people use it?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.016209599999999998
+        }
+      ],
+      "got": "data-analytics:business-intelligence",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "data-analytics:chief-data-officer",
+      "also": [],
+      "prompt": "I was just made responsible for all data at a 300 person company. What should my first year priorities be across the warehouse, analytics team and data quality?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.0162536
+        }
+      ],
+      "got": "data-analytics:chief-data-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "data-analytics:data-engineering",
+      "also": [],
+      "prompt": "Our nightly pipeline from the production database to the warehouse fails about once a week and nobody notices until a report is wrong. How should I rebuild it?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1396,
+          "cost_usd": 0.0163416
+        }
+      ],
+      "got": "data-analytics:data-engineering",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "data-analytics:data-governance",
+      "also": [],
+      "prompt": "Finance and sales report different revenue numbers every month because they define an active customer differently. How do I fix this for good?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.0161936
+        }
+      ],
+      "got": "data-analytics:data-governance",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "data-analytics:data-modeling",
+      "also": [],
+      "prompt": "I need to design the tables in our warehouse for orders, customers and subscriptions so analysts can query them without double counting. Where do I start?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.016213599999999998
+        }
+      ],
+      "got": "data-analytics:data-modeling",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "data-analytics:quantitative-analysis",
+      "also": [],
+      "prompt": "Conversion dropped 8 percent last month. How do I work out from our data whether that is real and what caused it?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1376,
+          "cost_usd": 0.016241600000000002
+        }
+      ],
+      "got": "data-analytics:quantitative-analysis",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:account-based-marketing",
+      "also": [],
+      "prompt": "We sell a 150k a year product to about 500 possible companies. Should we stop doing broad lead gen and target those companies by name instead?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1384,
+          "cost_usd": 0.0162856
+        }
+      ],
+      "got": "demand-generation:account-based-marketing",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:ai-search-optimization",
+      "also": [],
+      "prompt": "When people ask ChatGPT for the best tool in our category we never get mentioned. How do we change that?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0162336
+        }
+      ],
+      "got": "demand-generation:ai-search-optimization",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:app-store-optimization",
+      "also": [],
+      "prompt": "Our iPhone app gets plenty of page views in the App Store but few installs. How do I improve the listing?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.0161976
+        }
+      ],
+      "got": "demand-generation:app-store-optimization",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:experimentation",
+      "also": [],
+      "prompt": "I want to test a new pricing page against the old one. How many visitors do I need and how long should the test run?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1372,
+          "cost_usd": 0.0161296
+        }
+      ],
+      "got": "demand-generation:experimentation",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:landing-page-cro-expert",
+      "also": [
+        "marketing:marketing-copywriting"
+      ],
+      "prompt": "Here is our homepage copy. It gets traffic but only 0.8 percent sign up. Tell me what is wrong with it and rewrite it.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 26,
+          "cache_read": 23728,
+          "cache_write": 1386,
+          "cost_usd": 0.0163616
+        }
+      ],
+      "got": "demand-generation:landing-page-cro-expert",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:lead-capture",
+      "also": [],
+      "prompt": "We get 20k blog visitors a month and capture almost no emails. What should we offer and how should the forms work?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.0161896
+        }
+      ],
+      "got": "demand-generation:lead-capture",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:lifecycle-messaging",
+      "also": [],
+      "prompt": "I need a welcome email sequence for new trial users, plus something for people who go quiet after two weeks.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 25,
+          "cache_read": 23728,
+          "cache_write": 1372,
+          "cost_usd": 0.0162296
+        }
+      ],
+      "got": "demand-generation:lifecycle-messaging",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:listing-distribution",
+      "also": [],
+      "prompt": "Which directories and review sites should our B2B software be listed on, and how do I prioritize them?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1370,
+          "cost_usd": 0.016153599999999997
+        }
+      ],
+      "got": "demand-generation:listing-distribution",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:marketing-analytics",
+      "also": [],
+      "prompt": "I cannot tell which channels our signups come from. How do I set up tracking and attribution properly?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1378,
+          "cost_usd": 0.0162376
+        }
+      ],
+      "got": "demand-generation:marketing-analytics",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:paid-advertising",
+      "also": [],
+      "prompt": "We are spending 30k a month on Google and LinkedIn ads and cost per lead keeps rising. How do I restructure the accounts?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1391,
+          "cost_usd": 0.0163216
+        }
+      ],
+      "got": "demand-generation:paid-advertising",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:programmatic-seo",
+      "also": [],
+      "prompt": "I want to create a page for every city and integration combination we support, about 5,000 pages, to capture search traffic. How do I do it without getting penalized?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1385,
+          "cost_usd": 0.0162936
+        }
+      ],
+      "got": "demand-generation:programmatic-seo",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "demand-generation:seo-strategy",
+      "also": [],
+      "prompt": "Our organic traffic has been flat for a year. Can you audit what is holding back our search rankings?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1376,
+          "cost_usd": 0.0162016
+        }
+      ],
+      "got": "demand-generation:seo-strategy",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "executive:agent-hierarchy",
+      "also": [
+        "technology:parallel-agent-delivery"
+      ],
+      "prompt": "I want to set up a lead agent with several subagents in my repository, each allowed to edit only its own folders. How do I design that?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1384,
+          "cost_usd": 0.0162456
+        }
+      ],
+      "got": "executive:agent-hierarchy",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "executive:ai-research-analyst",
+      "also": [],
+      "prompt": "Give me a sourced research brief on the market for AI meeting notetakers: size, main competitors and where it is heading.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.016213599999999998
+        }
+      ],
+      "got": "executive:ai-research-analyst",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "executive:business-growth-consultant",
+      "also": [],
+      "prompt": "Revenue has been stuck at 2 million for 18 months. What is the one thing holding us back and what should we do about it?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1379,
+          "cost_usd": 0.0162056
+        }
+      ],
+      "got": "executive:business-growth-consultant",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "executive:ceo-advisor",
+      "also": [],
+      "prompt": "I am about to commit to opening a second office. Before I do, poke holes in the plan and tell me what I am missing.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1381,
+          "cost_usd": 0.0162016
+        }
+      ],
+      "got": "executive:ceo-advisor",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "executive:chief-executive",
+      "also": [],
+      "prompt": "Sales wants to go upmarket, product wants to stay self-serve, and finance wants to cut costs. I am the CEO and need to make the call. Help me decide.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1395,
+          "cost_usd": 0.0162736
+        }
+      ],
+      "got": "executive:chief-executive",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "executive:company-onboarding",
+      "also": [],
+      "prompt": "Set up my company profile so I do not have to explain our business every time I ask something.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1367,
+          "cost_usd": 0.0160696
+        }
+      ],
+      "got": "executive:company-onboarding",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "executive:fundraising-and-investor-relations",
+      "also": [],
+      "prompt": "We want to raise a Series A in the spring. How much should we raise, what will it cost us in ownership, and how do I run the process?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 25,
+          "cache_read": 23728,
+          "cache_write": 1379,
+          "cost_usd": 0.0162856
+        }
+      ],
+      "got": "executive:fundraising-and-investor-relations",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "executive:saas-idea-validator",
+      "also": [],
+      "prompt": "I have an idea for a scheduling tool for dog groomers. Is it worth building? Give me a straight verdict.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1376,
+          "cost_usd": 0.0161816
+        }
+      ],
+      "got": "executive:saas-idea-validator",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:budgeting-and-forecasting",
+      "also": [],
+      "prompt": "It is October and I need to build next year's budget from department submissions, then keep a forecast updated each month. How should I run that?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.0162736
+        }
+      ],
+      "got": "finance:budgeting-and-forecasting",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:capital-allocation",
+      "also": [],
+      "prompt": "I can afford one of three projects: a new warehouse, a software rebuild, or a sales team expansion. How do I compare them fairly?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1388,
+          "cost_usd": 0.016237599999999998
+        }
+      ],
+      "got": "finance:capital-allocation",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:capital-structure-and-covenants",
+      "also": [],
+      "prompt": "The bank is offering a 5 million term loan with a leverage covenant. Should we take debt or raise equity, and what does the covenant mean for us?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1390,
+          "cost_usd": 0.0163536
+        }
+      ],
+      "got": "finance:capital-structure-and-covenants",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:chief-financial-officer",
+      "also": [],
+      "prompt": "I just joined as the first finance lead at a 60 person company. What should I get in place across planning, cash and reporting?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.0161896
+        }
+      ],
+      "got": "finance:chief-financial-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:cost-accounting",
+      "also": [],
+      "prompt": "We make three products on the same line and I do not know what each one really costs us to make. How do I work that out?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1371,
+          "cost_usd": 0.0161016
+        }
+      ],
+      "got": "finance:cost-accounting",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:financial-modeling",
+      "also": [],
+      "prompt": "I need a three year financial model for the business with revenue drivers and scenarios an investor can pressure-test. How should I build it?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1385,
+          "cost_usd": 0.0162136
+        }
+      ],
+      "got": "finance:financial-modeling",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:financial-reporting-and-close",
+      "also": [],
+      "prompt": "Our month-end close takes 15 working days. How do I get it down to five?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1360,
+          "cost_usd": 0.0160936
+        }
+      ],
+      "got": "finance:financial-reporting-and-close",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:financial-statement-analysis",
+      "also": [],
+      "prompt": "Here are our income statement and balance sheet for the last two years. What changed and what should worry me?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1368,
+          "cost_usd": 0.016137600000000002
+        }
+      ],
+      "got": "finance:financial-statement-analysis",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:internal-controls-and-audit",
+      "also": [],
+      "prompt": "We have our first financial audit next year and one person can currently create a vendor and pay them. What controls do we need?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.0162296
+        }
+      ],
+      "got": "finance:internal-controls-and-audit",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:revenue-recognition",
+      "also": [],
+      "prompt": "We sold a three year contract with setup fees, a free first quarter and annual billing. When do we book that revenue?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1376,
+          "cost_usd": 0.0161616
+        }
+      ],
+      "got": "finance:revenue-recognition",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:tax",
+      "also": [],
+      "prompt": "We just hired our first employees in two other states and started selling online to customers everywhere. What new tax obligations did that create?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 15,
+          "cache_read": 23728,
+          "cache_write": 1382,
+          "cost_usd": 0.0161096
+        }
+      ],
+      "got": "finance:tax",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:treasury-and-liquidity",
+      "also": [],
+      "prompt": "We have 1.2 million in the bank and burn 150k a month with lumpy customer payments. How do I forecast cash and know how long we have?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1385,
+          "cost_usd": 0.0162936
+        }
+      ],
+      "got": "finance:treasury-and-liquidity",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "finance:unit-economics",
+      "also": [],
+      "prompt": "We spend about 900 dollars to win a customer who pays 80 a month. Are we making money on each customer and how fast can we afford to grow?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1390,
+          "cost_usd": 0.0162336
+        }
+      ],
+      "got": "finance:unit-economics",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:backup-and-recovery",
+      "also": [],
+      "prompt": "If ransomware hit our file server tomorrow, I am not sure we could restore. How should our backups be set up and tested?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.0162776
+        }
+      ],
+      "got": "it-operations:backup-and-recovery",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:chief-information-officer",
+      "also": [],
+      "prompt": "I run IT for a 400 person company. How should I set priorities and budget for internal technology next year, and where is the line with engineering?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1381,
+          "cost_usd": 0.016241600000000002
+        }
+      ],
+      "got": "it-operations:chief-information-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:cloud-administration",
+      "also": [],
+      "prompt": "We have about 120 SaaS apps and three cloud subscriptions that nobody clearly owns. How do I get the estate under control?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1385,
+          "cost_usd": 0.0162536
+        }
+      ],
+      "got": "it-operations:cloud-administration",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:collaboration-platform-administration",
+      "also": [],
+      "prompt": "Our email keeps landing in spam and external sharing in our file platform is wide open. How should our email and chat tenant be configured?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 25,
+          "cache_read": 23728,
+          "cache_write": 1385,
+          "cost_usd": 0.0163336
+        }
+      ],
+      "got": "it-operations:collaboration-platform-administration",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:endpoint-management",
+      "also": [],
+      "prompt": "We have 300 laptops, half unmanaged and unpatched. How do I get them enrolled and kept up to date?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.016213599999999998
+        }
+      ],
+      "got": "it-operations:endpoint-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:identity-lifecycle-administration",
+      "also": [
+        "security:access-and-identity"
+      ],
+      "prompt": "When someone leaves, their accounts stay active for weeks. How do I build a proper process for people joining, changing roles and leaving?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 26,
+          "cache_read": 23728,
+          "cache_write": 1390,
+          "cost_usd": 0.0163936
+        }
+      ],
+      "got": "it-operations:identity-lifecycle-administration",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:it-asset-management",
+      "also": [],
+      "prompt": "We do not know how many laptops or software licenses we own. How do I build a register and keep it accurate?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0161736
+        }
+      ],
+      "got": "it-operations:it-asset-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:network-administration",
+      "also": [],
+      "prompt": "Our office wifi and guest network are on the same flat network as the servers. How should I segment it and set up remote access?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1381,
+          "cost_usd": 0.0161816
+        }
+      ],
+      "got": "it-operations:network-administration",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:service-desk",
+      "also": [],
+      "prompt": "IT requests come in by chat, email and hallway conversations and things get lost. How do I set up a proper help desk?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1379,
+          "cost_usd": 0.016165600000000002
+        }
+      ],
+      "got": "it-operations:service-desk",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:systems-administration",
+      "also": [],
+      "prompt": "Our Windows and Linux servers get patched whenever someone remembers. What routine should we have for patching and configuration?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1376,
+          "cost_usd": 0.0161616
+        }
+      ],
+      "got": "it-operations:systems-administration",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:telephony-and-conferencing",
+      "also": [],
+      "prompt": "We are replacing our office phone system and fitting out six meeting rooms. What do I need to get right, including emergency calling?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 25,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.0162696
+        }
+      ],
+      "got": "it-operations:telephony-and-conferencing",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "it-operations:virtualization-operations",
+      "also": [],
+      "prompt": "Our VMware hosts are overcommitted and there are hundreds of old snapshots and forgotten VMs. How do I clean this up?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1392,
+          "cost_usd": 0.0163296
+        }
+      ],
+      "got": "it-operations:virtualization-operations",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "legal-risk:chief-legal-and-risk-officer",
+      "also": [],
+      "prompt": "I am the first general counsel at a 200 person company. What should I prioritize across contracts, compliance, privacy and risk?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 29,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.0163976
+        }
+      ],
+      "got": "legal-risk:chief-legal-and-risk-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "legal-risk:contract-review",
+      "also": [],
+      "prompt": "A customer sent back our MSA with unlimited liability and a 90 day termination clause. What should I push back on?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1371,
+          "cost_usd": 0.0161216
+        }
+      ],
+      "got": "legal-risk:contract-review",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "legal-risk:corporate-governance",
+      "also": [],
+      "prompt": "Our board minutes and stock records are a mess and we have a financing coming. What corporate records need to be in order?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1376,
+          "cost_usd": 0.0162016
+        }
+      ],
+      "got": "legal-risk:corporate-governance",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "legal-risk:disputes-and-legal-holds",
+      "also": [],
+      "prompt": "A former customer's lawyer sent a letter threatening to sue. What do we need to do right now about emails and documents?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 27,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0162936
+        }
+      ],
+      "got": "legal-risk:disputes-and-legal-holds",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "legal-risk:enterprise-risk",
+      "also": [],
+      "prompt": "The board asked for a risk register covering the whole company. How do I build one that is not just a spreadsheet nobody reads?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1378,
+          "cost_usd": 0.0162376
+        }
+      ],
+      "got": "legal-risk:enterprise-risk",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "legal-risk:intellectual-property",
+      "also": [],
+      "prompt": "A contractor wrote most of our early code and we used some open source libraries. Do we actually own our product?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.0161776
+        }
+      ],
+      "got": "legal-risk:intellectual-property",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "legal-risk:privacy-and-data-protection",
+      "also": [],
+      "prompt": "We collect names, emails and location from users in Europe and California. What do we have to do to handle that data properly?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 26,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.0162576
+        }
+      ],
+      "got": "legal-risk:privacy-and-data-protection",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "legal-risk:regulatory-compliance",
+      "also": [],
+      "prompt": "We are starting to sell to hospitals. Which regulations now apply to us and how do I build a program to stay inside them?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.0162736
+        }
+      ],
+      "got": "legal-risk:regulatory-compliance",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:behavioral-marketing",
+      "also": [],
+      "prompt": "How could we use anchoring and loss aversion on our pricing page without being manipulative?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1372,
+          "cost_usd": 0.0161696
+        }
+      ],
+      "got": "marketing:behavioral-marketing",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:brand-voice",
+      "also": [],
+      "prompt": "Here are five things I have written. Capture how I write so future drafts sound like me.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1365,
+          "cost_usd": 0.0160536
+        }
+      ],
+      "got": "marketing:brand-voice",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:chief-content-officer",
+      "also": [],
+      "prompt": "We publish blog posts, videos and a podcast with no shared calendar or process. How do I run content as one operation?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.0161896
+        }
+      ],
+      "got": "marketing:chief-content-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:chief-marketing-officer",
+      "also": [
+        "marketing:marketing-planning"
+      ],
+      "prompt": "I have a 1.5 million marketing budget and a team of six. How should I split effort between brand, demand and content next year?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 269,
+          "cache_read": 23728,
+          "cache_write": 1379,
+          "cost_usd": 0.0211656
+        }
+      ],
+      "got": "marketing:chief-marketing-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:content-strategy",
+      "also": [],
+      "prompt": "What topics should our blog cover, in what formats and how often, so it actually leads to customers?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1370,
+          "cost_usd": 0.0160936
+        }
+      ],
+      "got": "marketing:content-strategy",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:customer-research",
+      "also": [],
+      "prompt": "I want to interview ten customers who chose us and ten who did not. How should I run those and summarize what I learn?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0161136
+        }
+      ],
+      "got": "marketing:customer-research",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:events-and-field-marketing",
+      "also": [],
+      "prompt": "We have a booth at a trade show in March. How do I plan it so it produces pipeline and not just badge scans?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.016213599999999998
+        }
+      ],
+      "got": "marketing:events-and-field-marketing",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:marketing-campaign-planner",
+      "also": [
+        "marketing:product-launch"
+      ],
+      "prompt": "Plan a six week campaign across email, social and paid for our new analytics feature, built around one message.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1378,
+          "cost_usd": 0.0162576
+        }
+      ],
+      "got": "marketing:marketing-campaign-planner",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:marketing-copywriting",
+      "also": [],
+      "prompt": "Write the copy for our pricing page. The current version is vague and full of buzzwords.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1368,
+          "cost_usd": 0.016137600000000002
+        }
+      ],
+      "got": "marketing:marketing-copywriting",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:marketing-planning",
+      "also": [],
+      "prompt": "I need to write the annual marketing plan with goals, channels, budget by quarter and how we will measure it.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0161536
+        }
+      ],
+      "got": "marketing:marketing-planning",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:newsletter-writer",
+      "also": [],
+      "prompt": "Draft this week's issue of our customer newsletter with a subject line people will open.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1370,
+          "cost_usd": 0.016133599999999998
+        }
+      ],
+      "got": "marketing:newsletter-writer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:partnership-marketing",
+      "also": [],
+      "prompt": "I want to grow by working with creators and doing co-marketing with companies that share our audience. How do I find and pitch them?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1381,
+          "cost_usd": 0.0162216
+        }
+      ],
+      "got": "marketing:partnership-marketing",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:positioning-and-messaging",
+      "also": [],
+      "prompt": "People keep comparing us to project management tools and we are not one. How do I define what we are and who we are for?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.0161976
+        }
+      ],
+      "got": "marketing:positioning-and-messaging",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:product-launch",
+      "also": [],
+      "prompt": "The new version ships in five weeks. How big a launch does it deserve and what needs to be ready internally before we announce?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.0161296
+        }
+      ],
+      "got": "marketing:product-launch",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:public-relations",
+      "also": [],
+      "prompt": "We closed a funding round and want press coverage. How do I pitch journalists and time the announcement?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1368,
+          "cost_usd": 0.0160576
+        }
+      ],
+      "got": "marketing:public-relations",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:social-post-craft",
+      "also": [],
+      "prompt": "Write a LinkedIn post about what we learned from losing our biggest customer, with a strong first line.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1378,
+          "cost_usd": 0.0161776
+        }
+      ],
+      "got": "marketing:social-post-craft",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:video-content",
+      "also": [],
+      "prompt": "I need a script and a title for a 60 second product video for Instagram and TikTok.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1367,
+          "cost_usd": 0.016029599999999998
+        }
+      ],
+      "got": "marketing:video-content",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:visual-content",
+      "also": [],
+      "prompt": "Turn this blog post into a carousel and a quote graphic for social.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1364,
+          "cost_usd": 0.0160256
+        }
+      ],
+      "got": "marketing:visual-content",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "marketing:youtube-producer",
+      "also": [],
+      "prompt": "Our YouTube videos lose most viewers in the first 30 seconds. Help me plan and script the next one so people keep watching and the channel grows.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1388,
+          "cost_usd": 0.0162576
+        }
+      ],
+      "got": "marketing:youtube-producer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:business-continuity-and-resilience",
+      "also": [],
+      "prompt": "If our main office or our primary supplier went down for two weeks, I do not know how we would keep operating. How do I plan for that?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1385,
+          "cost_usd": 0.016313599999999998
+        }
+      ],
+      "got": "operations:business-continuity-and-resilience",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:capacity-and-demand-planning",
+      "also": [],
+      "prompt": "Order volume doubles every November and we are always understaffed. How do I forecast the load and size the team?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1374,
+          "cost_usd": 0.0162256
+        }
+      ],
+      "got": "operations:capacity-and-demand-planning",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:chief-operating-officer",
+      "also": [],
+      "prompt": "As COO I see the same work stalling between departments every quarter. How do I get execution working across the company?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.0161896
+        }
+      ],
+      "got": "operations:chief-operating-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:facilities-and-workplace",
+      "also": [],
+      "prompt": "Our lease is up in a year and half the staff work from home three days a week. How much office space do we need?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0161936
+        }
+      ],
+      "got": "operations:facilities-and-workplace",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:incident-management",
+      "also": [],
+      "prompt": "Our order system has been down for 40 minutes and ten people are all trying different fixes in the same chat. How should we be running this?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.0161576
+        }
+      ],
+      "got": "operations:incident-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:operating-cadence",
+      "also": [],
+      "prompt": "We have too many meetings and still nobody reviews the numbers. Which weekly, monthly and quarterly reviews should we have?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1384,
+          "cost_usd": 0.0162056
+        }
+      ],
+      "got": "operations:operating-cadence",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:process-design",
+      "also": [],
+      "prompt": "Customer refunds take nine days and pass through five people. Map out how I should redesign that process.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 16,
+          "cache_read": 23728,
+          "cache_write": 1365,
+          "cost_usd": 0.0159936
+        }
+      ],
+      "got": "operations:process-design",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:procurement-and-sourcing",
+      "also": [],
+      "prompt": "I need to run an RFP for a new logistics provider. How do I write the requirements and compare the bids?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.0162296
+        }
+      ],
+      "got": "operations:procurement-and-sourcing",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:quality-management",
+      "also": [],
+      "prompt": "One in twenty orders ships with a defect and we only catch it when customers complain. How do we fix the root cause?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.0161576
+        }
+      ],
+      "got": "operations:quality-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:service-level-management",
+      "also": [],
+      "prompt": "I need to write an SLA for our hosted service with uptime and response targets we can actually meet.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1368,
+          "cost_usd": 0.0160576
+        }
+      ],
+      "got": "operations:service-level-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:supply-chain-and-logistics",
+      "also": [],
+      "prompt": "We keep running out of our best seller while sitting on months of slow stock. How should I manage inventory and lead times?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.0162176
+        }
+      ],
+      "got": "operations:supply-chain-and-logistics",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "operations:vendor-management",
+      "also": [],
+      "prompt": "Our outsourced fulfillment partner keeps missing deadlines. How do I manage their performance and plan an exit if it does not improve?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1384,
+          "cost_usd": 0.0161856
+        }
+      ],
+      "got": "operations:vendor-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:benefits-and-leave",
+      "also": [],
+      "prompt": "Our health plan renewal came in 18 percent higher and we have no written parental leave policy. What should we do?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1379,
+          "cost_usd": 0.0161856
+        }
+      ],
+      "got": "people:benefits-and-leave",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:chief-human-resources-officer",
+      "also": [],
+      "prompt": "I am the first head of people at a 150 person company that has never had HR. What do I build first?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.016209599999999998
+        }
+      ],
+      "got": "people:chief-human-resources-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:compensation-and-leveling",
+      "also": [],
+      "prompt": "We have no salary bands and people at the same level are paid very differently. How do I build levels and pay ranges?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1378,
+          "cost_usd": 0.0161976
+        }
+      ],
+      "got": "people:compensation-and-leveling",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:employee-relations",
+      "also": [],
+      "prompt": "An employee filed a harassment complaint against their manager this morning. How do I handle the investigation?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.0160776
+        }
+      ],
+      "got": "people:employee-relations",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:employment-compliance",
+      "also": [],
+      "prompt": "Are our team leads correctly classified as exempt from overtime, and are our freelancers really contractors?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0161136
+        }
+      ],
+      "got": "people:employment-compliance",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:hiring-and-interviewing",
+      "also": [],
+      "prompt": "I am hiring a senior engineer. Design the interview loop and how we should score candidates.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1371,
+          "cost_usd": 0.016161599999999998
+        }
+      ],
+      "got": "people:hiring-and-interviewing",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:learning-and-development",
+      "also": [],
+      "prompt": "Our engineers say there is no path for growth here. How do I build a career ladder and training that sticks?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.0160976
+        }
+      ],
+      "got": "people:learning-and-development",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:onboarding-and-offboarding",
+      "also": [],
+      "prompt": "New hires say their first week is chaos and nobody has a laptop ready. How do I design a proper first 90 days?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1384,
+          "cost_usd": 0.0162856
+        }
+      ],
+      "got": "people:onboarding-and-offboarding",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:org-design",
+      "also": [],
+      "prompt": "We have grown to 80 people with 14 reporting to the founder. How should we restructure teams and reporting lines?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 15,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.0160936
+        }
+      ],
+      "got": "people:org-design",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:payroll-operations",
+      "also": [],
+      "prompt": "We had two payroll errors this quarter. How should the pay cycle, cutoffs and checks be set up so pay is right every time?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1382,
+          "cost_usd": 0.0161696
+        }
+      ],
+      "got": "people:payroll-operations",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:performance-management",
+      "also": [],
+      "prompt": "Our annual reviews are dreaded and change nothing. How should we redesign reviews and deal with underperformers?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 16,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.0161136
+        }
+      ],
+      "got": "people:performance-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "people:workforce-planning",
+      "also": [],
+      "prompt": "Build a headcount plan for next year: which roles we need, when to hire them, and how that fits the budget.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1379,
+          "cost_usd": 0.0161456
+        }
+      ],
+      "got": "people:workforce-planning",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "pmo:benefits-realization",
+      "also": [],
+      "prompt": "We finished a 2 million CRM project a year ago. How do I find out if it delivered the savings it was approved on?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1376,
+          "cost_usd": 0.0161616
+        }
+      ],
+      "got": "pmo:benefits-realization",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "pmo:change-and-adoption",
+      "also": [],
+      "prompt": "We rolled out a new expense system and half the company still emails receipts to finance. How do I get people to use it?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1377,
+          "cost_usd": 0.0161896
+        }
+      ],
+      "got": "pmo:change-and-adoption",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "pmo:dependency-and-risk-management",
+      "also": [],
+      "prompt": "My project depends on three other teams delivering first. How do I track those dependencies and the risks around them?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 24,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0162336
+        }
+      ],
+      "got": "pmo:dependency-and-risk-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "pmo:estimating-and-contingency",
+      "also": [],
+      "prompt": "I have to give leadership a cost estimate for a warehouse system replacement. How do I build one I can defend, and how much contingency?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1384,
+          "cost_usd": 0.0162856
+        }
+      ],
+      "got": "pmo:estimating-and-contingency",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "pmo:head-of-pmo",
+      "also": [],
+      "prompt": "I have been asked to set up a project management office. What should it govern and how do I avoid it becoming a reporting bureaucracy?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.016213599999999998
+        }
+      ],
+      "got": "pmo:head-of-pmo",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "pmo:portfolio-governance",
+      "also": [],
+      "prompt": "We have 40 projects running and capacity for 15. How do I set up intake and prioritization, and stop the ones that should stop?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1384,
+          "cost_usd": 0.0162456
+        }
+      ],
+      "got": "pmo:portfolio-governance",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "pmo:program-management",
+      "also": [],
+      "prompt": "I am running a program with six workstreams across engineering, legal and operations. How do I plan and keep it moving?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.0161576
+        }
+      ],
+      "got": "pmo:program-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "pmo:project-delivery",
+      "also": [],
+      "prompt": "My project is three weeks behind with a fixed deadline. How do I replan it and get it back on track?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.016117600000000003
+        }
+      ],
+      "got": "pmo:project-delivery",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "pmo:schedule-development-and-analysis",
+      "also": [],
+      "prompt": "Review my project schedule: what is the critical path, where is the float, and are the dependencies logical?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 25,
+          "cache_read": 23728,
+          "cache_write": 1371,
+          "cost_usd": 0.0162216
+        }
+      ],
+      "got": "pmo:schedule-development-and-analysis",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:brand-identity",
+      "also": [],
+      "prompt": "We need rules for how our logo, colors and fonts get used so everything looks like one company.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1371,
+          "cost_usd": 0.016061600000000002
+        }
+      ],
+      "got": "product:brand-identity",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:chief-product-officer",
+      "also": [],
+      "prompt": "I have a roadmap with 30 requests and engineers for five. As head of product, how do I decide what we build this year?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.0161736
+        }
+      ],
+      "got": "product:chief-product-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:design-styles",
+      "also": [],
+      "prompt": "Give this dashboard a minimalist editorial look.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 16,
+          "cache_read": 23728,
+          "cache_write": 1356,
+          "cost_usd": 0.0159216
+        }
+      ],
+      "got": "product:design-styles",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:design-system",
+      "also": [],
+      "prompt": "Our app has 14 different button styles. How do I set up tokens and shared components?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 15,
+          "cache_read": 23728,
+          "cache_write": 1359,
+          "cost_usd": 0.015925599999999998
+        }
+      ],
+      "got": "product:design-system",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:interface-craft",
+      "also": [
+        "product:interface-redesign"
+      ],
+      "prompt": "This settings screen works but looks amateur. Improve the layout, spacing and typography.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1371,
+          "cost_usd": 0.016061600000000002
+        }
+      ],
+      "got": "product:interface-craft",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:interface-redesign",
+      "also": [],
+      "prompt": "Our whole app looks dated and generic. I want to upgrade how it looks without rebuilding it from scratch.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1382,
+          "cost_usd": 0.0161696
+        }
+      ],
+      "got": "product:interface-redesign",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:presentation-design",
+      "also": [],
+      "prompt": "I am presenting to the board next week. Structure the deck so each slide makes one point.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1374,
+          "cost_usd": 0.0160856
+        }
+      ],
+      "got": "product:presentation-design",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:product-discovery",
+      "also": [],
+      "prompt": "Before we build a mobile app, how do I find out if customers actually want one?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1366,
+          "cost_usd": 0.0160216
+        }
+      ],
+      "got": "product:product-discovery",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:product-requirements",
+      "also": [],
+      "prompt": "Write the requirements document for a bulk export feature so engineering knows exactly what done means.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1371,
+          "cost_usd": 0.016061600000000002
+        }
+      ],
+      "got": "product:product-requirements",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:ux-product-auditor",
+      "also": [],
+      "prompt": "Audit our signup and onboarding flow and tell me what is costing us conversions, ranked by severity.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 123,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0182136
+        }
+      ],
+      "got": "product:ux-product-auditor",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "product:visual-reference-generation",
+      "also": [],
+      "prompt": "Before we start coding, generate some screen concepts for the mobile checkout so we can agree on a direction.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1376,
+          "cost_usd": 0.0161616
+        }
+      ],
+      "got": "product:visual-reference-generation",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "revenue:activation",
+      "also": [],
+      "prompt": "Lots of people sign up for our free trial and never do anything. How do I get them to value faster?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 16,
+          "cache_read": 23728,
+          "cache_write": 1379,
+          "cost_usd": 0.0161056
+        }
+      ],
+      "got": "revenue:activation",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "revenue:chief-revenue-officer",
+      "also": [],
+      "prompt": "Sales, customer success and partnerships each have separate targets and blame each other. How do I run revenue as one system?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1376,
+          "cost_usd": 0.0162216
+        }
+      ],
+      "got": "revenue:chief-revenue-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "revenue:deal-negotiation",
+      "also": [],
+      "prompt": "A prospect wants 40 percent off and net 90 payment terms on a 200k deal. How should I negotiate?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.016237599999999998
+        }
+      ],
+      "got": "revenue:deal-negotiation",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "revenue:outbound-prospecting",
+      "also": [],
+      "prompt": "Build me a cold email sequence for operations directors at mid-size logistics companies.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1369,
+          "cost_usd": 0.0161456
+        }
+      ],
+      "got": "revenue:outbound-prospecting",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "revenue:pricing-and-packaging",
+      "also": [],
+      "prompt": "We have one plan at 49 a month. Should we add tiers, and what goes in each?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1363,
+          "cost_usd": 0.0161176
+        }
+      ],
+      "got": "revenue:pricing-and-packaging",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "revenue:referral-programs",
+      "also": [],
+      "prompt": "I want customers to refer other customers. What reward should we offer and how do we stop people gaming it?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.016117600000000003
+        }
+      ],
+      "got": "revenue:referral-programs",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "revenue:retention",
+      "also": [],
+      "prompt": "Five percent of our subscribers cancel every month. How do I find out why and reduce it?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 16,
+          "cache_read": 23728,
+          "cache_write": 1368,
+          "cost_usd": 0.0160176
+        }
+      ],
+      "got": "revenue:retention",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "revenue:revenue-operations",
+      "also": [],
+      "prompt": "Leads get lost between marketing and sales and our forecast is always wrong. How do I fix the CRM and the handoffs?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1382,
+          "cost_usd": 0.0162096
+        }
+      ],
+      "got": "revenue:revenue-operations",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "revenue:sales-compensation-and-territory",
+      "also": [],
+      "prompt": "I need to set quotas and a commission plan for eight reps and divide up territories fairly.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 25,
+          "cache_read": 23728,
+          "cache_write": 1376,
+          "cost_usd": 0.0162616
+        }
+      ],
+      "got": "revenue:sales-compensation-and-territory",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "revenue:sales-enablement",
+      "also": [],
+      "prompt": "Build a competitive battlecard and objection handling guide for our sales team.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1362,
+          "cost_usd": 0.0160496
+        }
+      ],
+      "got": "revenue:sales-enablement",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "security:access-and-identity",
+      "also": [],
+      "prompt": "Half the company has admin rights and we share API keys in chat. How should access be designed?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.0160976
+        }
+      ],
+      "got": "security:access-and-identity",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "security:chief-information-security-officer",
+      "also": [],
+      "prompt": "I am the first security hire at a 250 person company. What should the security program look like in year one?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1369,
+          "cost_usd": 0.0161256
+        }
+      ],
+      "got": "security:chief-information-security-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "security:data-protection-and-encryption",
+      "also": [],
+      "prompt": "We store customer financial records. What needs to be encrypted, how should keys be managed, and how do we classify what we hold?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1381,
+          "cost_usd": 0.016241600000000002
+        }
+      ],
+      "got": "security:data-protection-and-encryption",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "security:detection-and-monitoring",
+      "also": [],
+      "prompt": "If someone broke in today we would not know. What should we be logging and alerting on?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1367,
+          "cost_usd": 0.016109599999999998
+        }
+      ],
+      "got": "security:detection-and-monitoring",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "security:incident-response",
+      "also": [],
+      "prompt": "We think an employee's laptop was compromised and credentials were stolen an hour ago. What do we do?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 16,
+          "cache_read": 23728,
+          "cache_write": 1372,
+          "cost_usd": 0.0160496
+        }
+      ],
+      "got": "security:incident-response",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "security:security-architecture-review",
+      "also": [
+        "security:threat-modeling"
+      ],
+      "prompt": "Here is the design for our new file upload service. Review it for security problems before we build it.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1371,
+          "cost_usd": 0.0161016
+        }
+      ],
+      "got": "security:security-architecture-review",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "security:threat-modeling",
+      "also": [],
+      "prompt": "We are adding a public API to our internal billing system. What could an attacker do and where are the trust boundaries?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1379,
+          "cost_usd": 0.0161456
+        }
+      ],
+      "got": "security:threat-modeling",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "security:vulnerability-management",
+      "also": [],
+      "prompt": "Our scanner reports 4,000 vulnerabilities. How do I decide what to fix first and track it to done?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1379,
+          "cost_usd": 0.016165600000000002
+        }
+      ],
+      "got": "security:vulnerability-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:ai-workflow-architect",
+      "also": [],
+      "prompt": "Our team spends hours every week copying data between invoices and the accounting system. Which of that should we automate with AI and how would the system work?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1383,
+          "cost_usd": 0.016257599999999997
+        }
+      ],
+      "got": "technology:ai-workflow-architect",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:api-design",
+      "also": [],
+      "prompt": "I am designing a public REST API for our orders service. How should I handle versioning, errors and pagination?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 16,
+          "cache_read": 23728,
+          "cache_write": 1374,
+          "cost_usd": 0.0160656
+        }
+      ],
+      "got": "technology:api-design",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:branch-and-worktree-workflow",
+      "also": [],
+      "prompt": "I need to start a new feature without disturbing the work in progress on my current branch.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 25,
+          "cache_read": 23728,
+          "cache_write": 1363,
+          "cost_usd": 0.0161576
+        }
+      ],
+      "got": "technology:branch-and-worktree-workflow",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:chief-technology-officer",
+      "also": [],
+      "prompt": "Should we build our own billing system or buy one? I am the CTO and need to make the call with the tradeoffs laid out.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 86,
+          "cache_read": 23728,
+          "cache_write": 1386,
+          "cost_usd": 0.0175616
+        }
+      ],
+      "got": "technology:chief-technology-officer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:cloud-infrastructure",
+      "also": [],
+      "prompt": "Set up our AWS environments with infrastructure as code, proper network isolation and a handle on cost.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 22,
+          "cache_read": 23728,
+          "cache_write": 1378,
+          "cost_usd": 0.0162176
+        }
+      ],
+      "got": "technology:cloud-infrastructure",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:code-review",
+      "also": [],
+      "prompt": "Review this pull request for bugs and design problems.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 16,
+          "cache_read": 23728,
+          "cache_write": 1361,
+          "cost_usd": 0.0159616
+        }
+      ],
+      "got": "technology:code-review",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:completion-verification",
+      "also": [],
+      "prompt": "I think the feature is finished. Check that it really is before I tell the team it is done.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 18,
+          "cache_read": 23728,
+          "cache_write": 1365,
+          "cost_usd": 0.0160336
+        }
+      ],
+      "got": "technology:completion-verification",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:data-migration",
+      "also": [],
+      "prompt": "We are moving 10 years of customer records from the old CRM to a new one. How do we do it without losing or corrupting anything?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 17,
+          "cache_read": 23728,
+          "cache_write": 1382,
+          "cost_usd": 0.0161496
+        }
+      ],
+      "got": "technology:data-migration",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:implementation-planning",
+      "also": [],
+      "prompt": "Here is the spec for the notifications service. Turn it into a step by step plan another engineer could execute.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1370,
+          "cost_usd": 0.0160936
+        }
+      ],
+      "got": "technology:implementation-planning",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:observability-and-reliability",
+      "also": [],
+      "prompt": "When production breaks we find out from customers and cannot tell why. What instrumentation and alerts do we need?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1375,
+          "cost_usd": 0.0161736
+        }
+      ],
+      "got": "technology:observability-and-reliability",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:parallel-agent-delivery",
+      "also": [],
+      "prompt": "I have four independent bugs to fix. Split them across several agents working at the same time without them colliding.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 23,
+          "cache_read": 23728,
+          "cache_write": 1369,
+          "cost_usd": 0.0161656
+        }
+      ],
+      "got": "technology:parallel-agent-delivery",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:prompt-optimizer",
+      "also": [],
+      "prompt": "This prompt gives me different output every run. Fix it so it is reliable.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 21,
+          "cache_read": 23728,
+          "cache_write": 1365,
+          "cost_usd": 0.0160936
+        }
+      ],
+      "got": "technology:prompt-optimizer",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:release-and-deployment",
+      "also": [],
+      "prompt": "We deploy once a month and it usually breaks something. How do I set up a pipeline with feature flags and rollback?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1382,
+          "cost_usd": 0.0162096
+        }
+      ],
+      "got": "technology:release-and-deployment",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:skill-authoring",
+      "also": [],
+      "prompt": "I wrote a new agent skill and it never loads when it should. Help me fix its description.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1373,
+          "cost_usd": 0.016117600000000003
+        }
+      ],
+      "got": "technology:skill-authoring",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:solution-architecture",
+      "also": [],
+      "prompt": "Should our new product be one service or several? Help me decide the system boundaries and record why.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1367,
+          "cost_usd": 0.0160696
+        }
+      ],
+      "got": "technology:solution-architecture",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:solution-exploration",
+      "also": [],
+      "prompt": "I want to add real-time collaboration to our editor. Before any code, what are the possible approaches and their tradeoffs?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1380,
+          "cost_usd": 0.0161736
+        }
+      ],
+      "got": "technology:solution-exploration",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:systematic-debugging",
+      "also": [],
+      "prompt": "This test fails only on CI and passes on my machine. Find out why.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1359,
+          "cost_usd": 0.0160256
+        }
+      ],
+      "got": "technology:systematic-debugging",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:technical-debt-management",
+      "also": [],
+      "prompt": "Our codebase is slowing every feature down. How do I show leadership what the debt costs and what to fix first?",
+      "usage": [
+        {
+          "input": 2,
+          "output": 20,
+          "cache_read": 23728,
+          "cache_write": 1374,
+          "cost_usd": 0.0161456
+        }
+      ],
+      "got": "technology:technical-debt-management",
+      "outcome": "correct",
+      "detail": ""
+    },
+    {
+      "expect": "technology:test-driven-development",
+      "also": [],
+      "prompt": "Add a discount code feature to the checkout, writing the tests first.",
+      "usage": [
+        {
+          "input": 2,
+          "output": 19,
+          "cache_read": 23728,
+          "cache_write": 1362,
+          "cost_usd": 0.016029599999999998
+        }
+      ],
+      "got": "technology:test-driven-development",
+      "outcome": "correct",
+      "detail": ""
+    }
+  ]
+}

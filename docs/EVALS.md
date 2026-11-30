@@ -12,11 +12,50 @@ cost in tokens.
 | Outputs | Does loading the skill change the answer the way the skill intends? | 16 requests, each answered with and without the skill and graded on 64 criteria |
 | Company profile | Does the answer use the company's facts when the profile is present? | 7 requests, each answered with and without the profile and graded on 21 criteria |
 
-## Results
+## Triggers
 
-No run has been recorded yet. The cases and the runner are in place; a result appears
-here when someone runs `scripts/run-evals.py triggers` or `outputs` and commits the file
-it writes.
+| Model | Right skill loaded | Exact | Date | Commit | Note |
+|---|---|---|---|---|---|
+| `claude-opus-5-5` | **100.0%** (179 of 179) | 179 | 2026-11-30 | `a281e43` |  |
+| `claude-sonnet-5-5` | **100.0%** (179 of 179) | 177 | 2026-11-30 | `a281e43` |  |
+
+"Right skill loaded" counts the expected skill and any alternative the case lists as
+equally correct. "Exact" counts the expected skill only.
+
+## Outputs and company profile
+
+Criteria met, out of all criteria, counting only cases graded in both arms.
+
+| Model | Judge | Without skill | With skill | Without profile | With profile | Date | Commit | Note |
+|---|---|---|---|---|---|---|---|---|
+| `claude-opus-5-5` | `claude-opus-5-5` | 78% (50 of 64) | 91% (58 of 64) | 0% (0 of 18) | 94% (17 of 18) | 2026-11-30 | `a281e43` | 1 answers failed and are not counted |
+
+### By case on `claude-opus-5-5`
+
+| Case | Skill | Test | Without | With | Of |
+|---|---|---|---|---|---|
+| analysis-mix-shift | `data-analytics:quantitative-analysis` | profile | 0 | 3 | 3 |
+| analysis-mix-shift | `data-analytics:quantitative-analysis` | skill | 3 | 4 | 4 |
+| backup-untested | `it-operations:backup-and-recovery` | profile | 0 | 3 | 3 |
+| backup-untested | `it-operations:backup-and-recovery` | skill | 3 | 4 | 4 |
+| contract-liability | `legal-risk:contract-review` | skill | 4 | 4 | 4 |
+| debugging-flake | `technology:systematic-debugging` | skill | 2 | 3 | 4 |
+| escalation-ceo-email | `customer-experience:escalation-management` | skill | 4 | 4 | 4 |
+| estimate-single-number | `pmo:estimating-and-contingency` | skill | 1 | 0 | 4 |
+| experiment-peeking | `demand-generation:experimentation` | skill | 4 | 3 | 4 |
+| hiring-loop | `people:hiring-and-interviewing` | skill | 4 | 4 | 4 |
+| idea-verdict | `executive:saas-idea-validator` | skill | 4 | 4 | 4 |
+| incident-wipe | `security:incident-response` | skill | 4 | 4 | 4 |
+| market-entry-top-down | `corporate-strategy:market-entry` | profile | 0 | 2 | 3 |
+| market-entry-top-down | `corporate-strategy:market-entry` | skill | 3 | 4 | 4 |
+| positioning-category | `marketing:positioning-and-messaging` | profile | 0 | 3 | 3 |
+| positioning-category | `marketing:positioning-and-messaging` | skill | 3 | 4 | 4 |
+| pricing-cost-plus | `revenue:pricing-and-packaging` | profile | 0 | 3 | 3 |
+| pricing-cost-plus | `revenue:pricing-and-packaging` | skill | 3 | 4 | 4 |
+| process-reminder | `operations:process-design` | skill | 2 | 4 | 4 |
+| requirements-solution-first | `product:product-requirements` | skill | 3 | 4 | 4 |
+| unit-economics-payback | `finance:unit-economics` | profile | 0 | 3 | 3 |
+| unit-economics-payback | `finance:unit-economics` | skill | 3 | 4 | 4 |
 
 ## What these numbers do not say
 
