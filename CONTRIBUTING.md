@@ -61,7 +61,7 @@ Every check CI runs, in one script — the workflow calls this same file, so the
 | Skill references | Every `department:skill` mentioned in the docs or in a skill body resolves |
 | US English spelling | No British spellings, by exact word form |
 | `## Never` blocks | Bullets inside one block agree on terminal punctuation |
-| OpenAI/Codex manifests | The second set of manifests matches the Claude ones |
+| Tool manifests | The ChatGPT, Codex and Cursor manifests match the Claude ones, and the Claude ones stay inside what Copilot reads |
 | Source catalog | Structure, license vocabulary, and every skill it names resolves |
 | Skill source files | Each skill's `references/sources.md` matches the catalog |
 | Trigger overlap | No two skills share a trigger phrase unless the pair is in `evals/overlap-allow.toml` with a reason |

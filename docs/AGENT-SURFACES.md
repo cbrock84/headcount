@@ -166,6 +166,7 @@ scripts/**
 .github/**
 .claude/**
 .claude-plugin/**
+.cursor-plugin/**
 README.md
 ```
 

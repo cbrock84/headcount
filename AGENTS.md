@@ -6,14 +6,17 @@ An agent organization structured as a company: 16 departments, 173 skills, each 
 
 This file describes the repository to an agent working *on* it. The skills under `plugins/` are a different thing — they describe how to do the work of a function, and they load when a request matches their description.
 
-## Installing, in either tool
+## Installing, in any tool
 
-The skills are identical. Only the manifests differ, and both are generated from the same tree, so a skill fixed once is fixed for both.
+The skills are identical. Only the manifests differ, and all are generated from the same tree, so a skill fixed once is fixed everywhere.
 
 | | Manifests |
 |---|---|
 | Claude Code | `plugins/<department>/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` |
 | ChatGPT / Codex | `plugins/<department>/.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` |
+| Cursor | `plugins/<department>/.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` |
+| GitHub Copilot CLI | the Claude Code manifests, read as they are |
+| Gemini CLI | none: `gemini skills install` takes a skill's path in this repository |
 
 ## Before you open a pull request
 

@@ -1,0 +1,20 @@
+{
+  "name": "it-operations",
+  "version": "1.1.0",
+  "description": "Corporate IT: service desk, systems and network administration, virtualization and cloud, telephony and conferencing, endpoints, assets, identity lifecycle, and backup and recovery.",
+  "author": {
+    "name": "Chris Brock"
+  },
+  "repository": "https://github.com/cbrock84/headcount",
+  "license": "MIT",
+  "keywords": [
+    "it-operations",
+    "service-desk",
+    "sysadmin",
+    "network",
+    "endpoint-management",
+    "virtualization",
+    "cloud",
+    "telephony"
+  ]
+}

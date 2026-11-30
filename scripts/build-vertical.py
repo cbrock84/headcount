@@ -398,6 +398,11 @@ def emit(slug, config, out):
         with open(os.path.join(dst, ".codex-plugin", "plugin.json"), "w", encoding="utf-8") as handle:
             json.dump(codex, handle, indent=2)
             handle.write("\n")
+        # Cursor's manifest, for the same reason and by the same generator.
+        os.makedirs(os.path.join(dst, ".cursor-plugin"), exist_ok=True)
+        with open(os.path.join(dst, ".cursor-plugin", "plugin.json"), "w", encoding="utf-8") as handle:
+            json.dump(PORT.cursor_plugin(manifest, manifest.get("license", "MIT")), handle, indent=2)
+            handle.write("\n")
 
     # Marketplace manifest, renamed and re-sourced.
     marketplace = json.load(open(os.path.join(ROOT, ".claude-plugin", "marketplace.json"), encoding="utf-8"))
@@ -426,6 +431,10 @@ def emit(slug, config, out):
     with open(os.path.join(out, ".agents", "plugins", "marketplace.json"), "w",
               encoding="utf-8") as handle:
         handle.write(PORT.codex_marketplace(marketplace))
+    os.makedirs(os.path.join(out, ".cursor-plugin"))
+    with open(os.path.join(out, ".cursor-plugin", "marketplace.json"), "w",
+              encoding="utf-8") as handle:
+        handle.write(PORT.cursor_marketplace(marketplace))
 
     # The surface map, charters, and the checks that still apply downstream.
     os.makedirs(os.path.join(out, "docs"))

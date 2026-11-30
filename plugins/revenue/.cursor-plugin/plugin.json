@@ -1,0 +1,17 @@
+{
+  "name": "revenue",
+  "version": "1.1.0",
+  "description": "Outbound, sales enablement, revenue operations, pricing and packaging, activation, retention, and referrals.",
+  "author": {
+    "name": "Chris Brock"
+  },
+  "repository": "https://github.com/cbrock84/headcount",
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "pricing",
+    "revenue",
+    "retention",
+    "revops"
+  ]
+}
