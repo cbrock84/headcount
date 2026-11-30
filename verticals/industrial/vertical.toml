@@ -30,6 +30,8 @@ to the core still reaches this repository on the next emit.
 
 [repo]
 url = "https://github.com/cbrock84/headcount-industrial"
+# Opt-in: `scripts/publish-vertical.py` pushes only a vertical that says so here.
+publish = true
 upstream = "https://github.com/cbrock84/headcount"
 
 [emit]

@@ -29,6 +29,8 @@ publisher.
 
 [repo]
 url = "https://github.com/cbrock84/headcount-education"
+# Opt-in: `scripts/publish-vertical.py` pushes only a vertical that says so here.
+publish = true
 upstream = "https://github.com/cbrock84/headcount"
 
 [[department]]

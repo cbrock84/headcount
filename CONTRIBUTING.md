@@ -171,7 +171,8 @@ runs the emitted repository's own checks against it. CI does that on every push.
 
 A vertical adds skills and extends core skills. It never edits a core skill in place — a core skill
 that is wrong for every industry is wrong in the core, and fixing it there is what reaches every
-vertical on its next emit. `verticals/README.md` has the working details.
+vertical on its next emit. `verticals/README.md` has the working details. A vertical marked `publish = true`
+is pushed to its own repository when a release is published here.
 
 ## Adding a file outside `plugins/`
 

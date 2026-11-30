@@ -1,0 +1,45 @@
+name: publish packs
+
+# Pushes each industry pack marked `publish = true` to its own repository. Runs when a release is
+# published here, so a pack never gets ahead of a released core, and by hand for a first publish
+# or a fix between releases.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Emit and check, but do not push"
+        type: boolean
+        default: false
+
+# This repository's own token only reads. Writing to the pack repositories uses a separate
+# token, held as a secret, that can reach those repositories and nothing else.
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-packs
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # The same checks a pull request runs. A release cut from a broken tree publishes nothing.
+      - run: ./scripts/check-all.sh
+      - name: Publish
+        env:
+          PACKS_PUBLISH_TOKEN: ${{ secrets.PACKS_PUBLISH_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--all)
+          if [ -n "${RELEASE_TAG:-}" ]; then args+=(--tag "$RELEASE_TAG"); fi
+          if [ "${DRY_RUN:-false}" = "true" ]; then args+=(--dry-run); fi
+          python3 scripts/publish-vertical.py "${args[@]}"

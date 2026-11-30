@@ -120,8 +120,28 @@ install strings use.
 
 ## Publishing
 
-The emitted tree is a complete repository. Publishing it is a deliberate act rather than part of the
-build: emit without `--verify`, then push `dist/headcount-<slug>/` to its own repository. It carries
-its own README, its own `CONTRIBUTING.md` pointing contributions back here, and the checks that
-still mean something downstream — the three that verify generated documents stay upstream, where the
-generators that write them live.
+The emitted tree is a complete repository. It carries its own README, its own `CONTRIBUTING.md`
+pointing contributions back here, and the checks that still mean something downstream. The three
+that verify generated documents stay upstream, where the generators that write them live.
+
+`scripts/publish-vertical.py` pushes it to the repository named by `[repo] url`:
+
+```
+python3 scripts/publish-vertical.py --all --dry-run     emit, check, commit locally, push nothing
+python3 scripts/publish-vertical.py --all               publish every vertical marked for it
+python3 scripts/publish-vertical.py industrial --tag v1.2.0
+```
+
+**Publishing is opt-in.** Only a vertical with `publish = true` under `[repo]` is pushed. One
+without it is skipped by `--all` and refused by name, so a pack that is sold or unfinished cannot
+reach a public repository because its directory exists.
+
+The `publish packs` workflow runs the same script when a release is published in this repository,
+and tags each pack with the release's tag. It can also be started by hand from the Actions tab,
+with a dry-run option. Each publish replaces the pack repository's tree and adds one commit naming
+the core commit it was emitted from. A pack that has not changed gets no commit.
+
+The workflow needs one secret in this repository, `PACKS_PUBLISH_TOKEN`: a fine-grained personal
+access token limited to the pack repositories, with **Contents: read and write** and
+**Workflows: read and write**. The second is required because the emitted tree includes
+`.github/workflows/checks.yml`, and GitHub refuses a push that touches a workflow file without it.
