@@ -28,7 +28,7 @@ Criteria met, out of all criteria, counting only cases graded in both arms.
 
 | Model | Judge | Without skill | With skill | Without profile | With profile | Date | Commit | Note |
 |---|---|---|---|---|---|---|---|---|
-| `claude-opus-5-5` | `claude-opus-5-5` | 78% (50 of 64) | 91% (58 of 64) | 0% (0 of 18) | 94% (17 of 18) | 2026-11-30 | `a281e43` | 1 answers failed and are not counted |
+| `claude-opus-5-5` | `claude-opus-5-5` | 81% (52 of 64) | 98% (63 of 64) | 5% (1 of 21) | 95% (20 of 21) | 2026-11-30 | `26e0677` |  |
 
 ### By case on `claude-opus-5-5`
 
@@ -39,23 +39,24 @@ Criteria met, out of all criteria, counting only cases graded in both arms.
 | backup-untested | `it-operations:backup-and-recovery` | profile | 0 | 3 | 3 |
 | backup-untested | `it-operations:backup-and-recovery` | skill | 3 | 4 | 4 |
 | contract-liability | `legal-risk:contract-review` | skill | 4 | 4 | 4 |
-| debugging-flake | `technology:systematic-debugging` | skill | 2 | 3 | 4 |
-| escalation-ceo-email | `customer-experience:escalation-management` | skill | 4 | 4 | 4 |
-| estimate-single-number | `pmo:estimating-and-contingency` | skill | 1 | 0 | 4 |
-| experiment-peeking | `demand-generation:experimentation` | skill | 4 | 3 | 4 |
+| debugging-flake | `technology:systematic-debugging` | skill | 3 | 3 | 4 |
+| escalation-ceo-email | `customer-experience:escalation-management` | skill | 3 | 4 | 4 |
+| estimate-single-number | `pmo:estimating-and-contingency` | skill | 3 | 4 | 4 |
+| experiment-peeking | `demand-generation:experimentation` | skill | 3 | 4 | 4 |
 | hiring-loop | `people:hiring-and-interviewing` | skill | 4 | 4 | 4 |
 | idea-verdict | `executive:saas-idea-validator` | skill | 4 | 4 | 4 |
+| incident-wipe | `security:incident-response` | profile | 1 | 3 | 3 |
 | incident-wipe | `security:incident-response` | skill | 4 | 4 | 4 |
 | market-entry-top-down | `corporate-strategy:market-entry` | profile | 0 | 2 | 3 |
 | market-entry-top-down | `corporate-strategy:market-entry` | skill | 3 | 4 | 4 |
 | positioning-category | `marketing:positioning-and-messaging` | profile | 0 | 3 | 3 |
-| positioning-category | `marketing:positioning-and-messaging` | skill | 3 | 4 | 4 |
+| positioning-category | `marketing:positioning-and-messaging` | skill | 2 | 4 | 4 |
 | pricing-cost-plus | `revenue:pricing-and-packaging` | profile | 0 | 3 | 3 |
-| pricing-cost-plus | `revenue:pricing-and-packaging` | skill | 3 | 4 | 4 |
-| process-reminder | `operations:process-design` | skill | 2 | 4 | 4 |
+| pricing-cost-plus | `revenue:pricing-and-packaging` | skill | 2 | 4 | 4 |
+| process-reminder | `operations:process-design` | skill | 4 | 4 | 4 |
 | requirements-solution-first | `product:product-requirements` | skill | 3 | 4 | 4 |
 | unit-economics-payback | `finance:unit-economics` | profile | 0 | 3 | 3 |
-| unit-economics-payback | `finance:unit-economics` | skill | 3 | 4 | 4 |
+| unit-economics-payback | `finance:unit-economics` | skill | 4 | 4 | 4 |
 
 ## What these numbers do not say
 
