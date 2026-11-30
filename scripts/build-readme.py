@@ -81,16 +81,22 @@ def skills(dept):
 
 
 total = sum(len(skills(d)) for d, _, _ in ORDER)
-def _eval_badge():
-    """The newest recorded trigger score, with its model and date, or nothing until a run exists.
-
-    Read through `run-evals.py` so the README and docs/EVALS.md compute the number one way. A score
-    with no date and no model beside it is a claim; with them it is a measurement someone can rerun.
-    """
+def _evals():
+    """`run-evals.py` as a module, so the README and docs/EVALS.md compute every number one way."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("run_evals", "scripts/run-evals.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    return module
+
+
+def _eval_badge():
+    """The newest recorded trigger score, with its model and date, or nothing until a run exists.
+
+    A score with no date and no model beside it is a claim; with them it is a measurement someone
+    can rerun.
+    """
+    module = _evals()
     best = module.headline()
     if not best:
         return []
@@ -100,6 +106,109 @@ def _eval_badge():
     message = label.replace("-", "--").replace("%", "%25").replace(" ", "%20").replace("·", "%C2%B7")
     return [f'  <a href="docs/EVALS.md"><img alt="{alt}"'
             f' src="https://img.shields.io/badge/right%20skill%20loads-{message}-2EA043?style=flat-square"></a>']
+
+def _listings():
+    """Every ChatGPT directory listing as (display name, directory address or None), in report order.
+
+    The address is `directory_url` in `listings/chatgpt.toml`, set by hand once a listing is
+    approved, because the directory assigns it and nothing in this tree can derive it.
+    """
+    import tomllib
+    with open("listings/chatgpt.toml", "rb") as handle:
+        listed = tomllib.load(handle).get("listing", {})
+    return [(listed[d]["display_name"], listed[d].get("directory_url"))
+            for d, _, _ in ORDER if d in listed]
+
+
+def _chatgpt_lines():
+    live = [(name, url) for name, url in _listings() if url]
+    waiting = sum(1 for _, url in _listings() if not url)
+    lines = [f"- [Add {name} to ChatGPT]({url})" for name, url in live]
+    if live and waiting:
+        lines += ["", f"The other {waiting} departments are packaged for the directory and not listed"
+                  " there yet. Until they are, add this repository as a plugin marketplace, or drop the"
+                  " department you want into `.agents/skills/` in your own project."]
+    elif not live:
+        lines = ["Add this repository as a plugin marketplace, or drop the department you want into"
+                 " `.agents/skills/` in your own project."]
+    return lines
+
+
+def _measured():
+    """The 'What it changes' section: answer quality from the newest output run, context from the tree.
+
+    Both halves are computed here, on every build, so the README cannot keep a number the
+    repository no longer supports. Token figures are characters divided by four and are labeled as
+    an estimate; the character counts are exact.
+    """
+    module = _evals()
+    runs = [r for r in module.load_results() if r["kind"] == "outputs"]
+    lines = ["## What it changes", ""]
+    if runs:
+        newest = max(runs, key=lambda run: run["date"])
+        summary = module.summarize_outputs(newest)
+        skill, profile = summary["skill"], summary["profile"]
+        pct = lambda arm: f"{arm['met'] / arm['total']:.0%}"
+        lines += [
+            f"**Better answers.** Measured on `{newest['model']}`, {newest['date']}, by answering the"
+            " same requests with and without each thing and grading both against fixed criteria.",
+            "",
+            "| | Without | With |",
+            "|---|---|---|",
+            f"| The skill | {pct(skill['without'])} of criteria met ({skill['without']['met']} of"
+            f" {skill['without']['total']}) | **{pct(skill['with'])}** ({skill['with']['met']} of"
+            f" {skill['with']['total']}) |",
+            f"| The company profile | {pct(profile['without'])} ({profile['without']['met']} of"
+            f" {profile['without']['total']}) | **{pct(profile['with'])}** ({profile['with']['met']} of"
+            f" {profile['with']['total']}) |",
+            "",
+            "The company profile is written once by `executive:company-onboarding` and read by every",
+            "skill, so answers use your stage, model and constraints without you retyping them into",
+            "each request. Every case and grade is in [docs/EVALS.md](docs/EVALS.md).",
+            "",
+        ]
+    bodies = described = extras = 0
+    per_dept = []
+    for dept, _, _ in ORDER:
+        dept_described = 0
+        for path in skills(dept):
+            text = open(path, encoding="utf-8").read()
+            front = re.match(r"^---\s*\n(.*?)\n---", text, re.S).group(1)
+            card = sum(len(m) for m in re.findall(r"^(?:name|description):\s*(.*)$", front, re.M))
+            bodies += len(text)
+            dept_described += card
+            for root, _, files in os.walk(os.path.dirname(path)):
+                for name in files:
+                    if name == "SKILL.md" or name.endswith(".pyc"):
+                        continue
+                    try:
+                        extras += len(open(os.path.join(root, name), encoding="utf-8").read())
+                    except UnicodeDecodeError:
+                        pass
+        described += dept_described
+        per_dept.append(dept_described)
+    tokens = lambda chars: f"{round(chars / 4, -2):,.0f}"
+    lines += [
+        "**Less in the context window.** A skill costs its name and description until a request",
+        "matches it. The instructions, references, templates and calculators load only then, and",
+        "only for that skill.",
+        "",
+        "| What | Characters | Tokens, about |",
+        "|---|---|---|",
+        f"| Every skill's full instructions | {bodies:,} | {tokens(bodies)} |",
+        f"| Their references, templates and calculators | {extras:,} | {tokens(extras)} |",
+        f"| What is loaded up front with all {len(ORDER)} departments installed | {described:,} |"
+        f" {tokens(described)} |",
+        f"| What is loaded up front with one department installed | {min(per_dept):,} to"
+        f" {max(per_dept):,} | {tokens(min(per_dept))} to {tokens(max(per_dept))} |",
+        "",
+        "Character counts are exact and recomputed on every change. Token figures are characters",
+        "divided by four, an estimate. Installing only the departments a project needs is what keeps",
+        "the up-front cost at the bottom row.",
+        "",
+    ]
+    return lines
+
 
 
 # Badge counts come from the same tree walk as the tables below, so they cannot drift from
@@ -176,8 +285,9 @@ out = [
     "/plugin install security@headcount",
     "```",
     "",
-    "**ChatGPT and Codex** — the same repository. Add it as a plugin marketplace, or drop the",
-    "department you want into `.agents/skills/` in your own project.",
+    "**ChatGPT and Codex** — each department is its own plugin in the ChatGPT plugin directory.",
+    "",
+    *_chatgpt_lines(),
     "",
     "The skills are identical in both; only the manifests differ, and both sets are generated from",
     "this tree, so a fix reaches both at once. See `AGENTS.md`.",
@@ -211,6 +321,7 @@ out = [
     "Each department also ships an agent charter in `.claude/agents/`, so a department can be delegated",
     "to as a subagent with its own exclusive write surface.",
     "",
+    *_measured(),
     "## Departments",
     "",
 ]
@@ -375,7 +486,22 @@ chart_new = re.sub(
     flags=re.S,
 )
 
+# The same listing links in the getting-started guide, between markers, for the same reason.
+guide_path = "docs/GETTING-STARTED.md"
+guide_current = open(guide_path, encoding="utf-8").read()
+guide_block = ("<!-- BEGIN GENERATED: chatgpt-listings -->\n" + "\n".join(_chatgpt_lines())
+               + "\n<!-- END GENERATED: chatgpt-listings -->")
+guide_new = re.sub(
+    r"<!-- BEGIN GENERATED: chatgpt-listings -->.*?<!-- END GENERATED: chatgpt-listings -->",
+    lambda _: guide_block,
+    guide_current,
+    flags=re.S,
+)
+
 if "--check" in sys.argv:
+    if guide_current != guide_new:
+        print("  docs/GETTING-STARTED.md listing links are stale — run: python3 scripts/build-readme.py")
+        sys.exit(1)
     if chart_current != chart_new:
         print("  docs/org-chart.md department table is stale — run: python3 scripts/build-readme.py")
         sys.exit(1)
@@ -388,4 +514,5 @@ if "--check" in sys.argv:
 
 open("README.md", "w", encoding="utf-8").write(content)
 open(chart_path, "w", encoding="utf-8").write(chart_new)
+open(guide_path, "w", encoding="utf-8").write(guide_new)
 print(f"README.md and org-chart.md regenerated — {len(ORDER)} departments, {total} skills")

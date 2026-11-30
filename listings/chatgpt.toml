@@ -12,6 +12,10 @@
 # A department absent from this file is simply not listed. Adding one is a `[listing.<department>]`
 # table; everything under `[shared]` is the same for every listing.
 #
+# `directory_url` is the listing's address in the directory. The directory assigns it on approval,
+# so it is added by hand afterward and is absent until then. It is not part of the upload package:
+# `build-readme.py` reads it to link the listing from the README and docs/GETTING-STARTED.md.
+#
 # Every long description follows one shape, so sixteen listings read as one product: what you can
 # do with it, how many skills and what they cover, what to use it for, any limit on what it is, and
 # the two closing sentences. The skill count is spelled out and `build-listing.py --check` compares
@@ -29,6 +33,7 @@ icon = "assets/icon.png"
 countries = []
 
 [listing.executive]
+directory_url = "https://chatgpt.com/plugins/plugins_6ac84b5ba2ec8191ba087c444a02106c"
 version = "1.1.0"
 display_name = "Headcount: Executive"
 short_description = "Your executive department"
@@ -41,6 +46,7 @@ default_prompts = [
 release_notes = "Reads a company profile before answering, so advice fits your company, and names the Headcount department to add when a question belongs elsewhere. Adds company onboarding."
 
 [listing.technology]
+directory_url = "https://chatgpt.com/plugins/plugins_6ac84bac80b081918c305a1574fbd186"
 version = "1.1.0"
 display_name = "Headcount: Technology"
 short_description = "Your technology department"

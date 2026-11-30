@@ -48,8 +48,12 @@ needs rather than all of them at once.
 /plugin install security@headcount
 ```
 
-**ChatGPT and Codex** — the same repository. Add it as a plugin marketplace, or drop the
-department you want into `.agents/skills/` in your own project.
+**ChatGPT and Codex** — each department is its own plugin in the ChatGPT plugin directory.
+
+- [Add Headcount: Executive to ChatGPT](https://chatgpt.com/plugins/plugins_6ac84b5ba2ec8191ba087c444a02106c)
+- [Add Headcount: Technology to ChatGPT](https://chatgpt.com/plugins/plugins_6ac84bac80b081918c305a1574fbd186)
+
+The other 14 departments are packaged for the directory and not listed there yet. Until they are, add this repository as a plugin marketplace, or drop the department you want into `.agents/skills/` in your own project.
 
 The skills are identical in both; only the manifests differ, and both sets are generated from
 this tree, so a fix reaches both at once. See `AGENTS.md`.
@@ -82,6 +86,34 @@ where a reviewer-class department stops the work rather than adding an opinion.
 
 Each department also ships an agent charter in `.claude/agents/`, so a department can be delegated
 to as a subagent with its own exclusive write surface.
+
+## What it changes
+
+**Better answers.** Measured on `claude-opus-5-5`, 2026-11-30, by answering the same requests with and without each thing and grading both against fixed criteria.
+
+| | Without | With |
+|---|---|---|
+| The skill | 81% of criteria met (52 of 64) | **98%** (63 of 64) |
+| The company profile | 5% (1 of 21) | **95%** (20 of 21) |
+
+The company profile is written once by `executive:company-onboarding` and read by every
+skill, so answers use your stage, model and constraints without you retyping them into
+each request. Every case and grade is in [docs/EVALS.md](docs/EVALS.md).
+
+**Less in the context window.** A skill costs its name and description until a request
+matches it. The instructions, references, templates and calculators load only then, and
+only for that skill.
+
+| What | Characters | Tokens, about |
+|---|---|---|
+| Every skill's full instructions | 925,122 | 231,300 |
+| Their references, templates and calculators | 558,702 | 139,700 |
+| What is loaded up front with all 16 departments installed | 70,194 | 17,500 |
+| What is loaded up front with one department installed | 2,631 to 7,630 | 700 to 1,900 |
+
+Character counts are exact and recomputed on every change. Token figures are characters
+divided by four, an estimate. Installing only the departments a project needs is what keeps
+the up-front cost at the bottom row.
 
 ## Departments
 

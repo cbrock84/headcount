@@ -32,9 +32,17 @@ Then install departments one at a time:
 
 ### ChatGPT and Codex
 
-The same repository. Add it as a plugin marketplace — the manifest ChatGPT reads is at
-`.agents/plugins/marketplace.json` — or copy the department you want into `.agents/skills/` in your
-own project.
+Each department is its own plugin in the ChatGPT plugin directory.
+
+<!-- BEGIN GENERATED: chatgpt-listings -->
+- [Add Headcount: Executive to ChatGPT](https://chatgpt.com/plugins/plugins_6ac84b5ba2ec8191ba087c444a02106c)
+- [Add Headcount: Technology to ChatGPT](https://chatgpt.com/plugins/plugins_6ac84bac80b081918c305a1574fbd186)
+
+The other 14 departments are packaged for the directory and not listed there yet. Until they are, add this repository as a plugin marketplace, or drop the department you want into `.agents/skills/` in your own project.
+<!-- END GENERATED: chatgpt-listings -->
+
+The marketplace manifest ChatGPT reads from this repository is at
+`.agents/plugins/marketplace.json`.
 
 One thing worth knowing on that side: skill descriptions share a context budget of roughly eight
 thousand characters, and all sixteen departments together come to about fifty thousand. Installing
