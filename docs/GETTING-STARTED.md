@@ -48,6 +48,28 @@ One thing worth knowing on that side: skill descriptions share a context budget 
 thousand characters, and all sixteen departments together come to about fifty thousand. Installing
 a few departments is not just tidier there, it is the only thing that works.
 
+### GitHub Copilot CLI, Cursor and Gemini CLI
+
+Copilot CLI reads the same marketplace Claude Code does:
+
+```
+copilot plugin marketplace add cbrock84/headcount
+copilot plugin install security@headcount
+```
+
+Cursor reads `.cursor-plugin/marketplace.json`. On a Teams or Enterprise plan, import this
+repository as a team marketplace from the dashboard. On your own machine, copy
+`plugins/<department>` into `~/.cursor/plugins/local/` and reload the window.
+
+Gemini CLI installs one skill at a time, by its path in this repository:
+
+```
+gemini skills install https://github.com/cbrock84/headcount.git --path plugins/security/skills/threat-modeling
+```
+
+These three follow each tool's published format and have not been run end to end by this
+project. The README says the same.
+
 **Install what you will use, not everything.** Sixteen departments is a lot of surface, and a
 smaller set produces sharper triggering. You can add more at any point.
 

@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Generate the OpenAI/Codex manifests so this repository installs in ChatGPT as well as Claude.
+"""Generate the manifests other tools read, so this repository installs outside Claude Code too.
+
+ChatGPT and Codex came first and the reasoning below was written for them. Cursor and GitHub
+Copilot CLI were added the same way, and what each needs is in the table and in D48:
+
+    Cursor         plugins/<dept>/.cursor-plugin/plugin.json   .cursor-plugin/marketplace.json
+    Copilot CLI    nothing new: it reads the Claude manifests, so `--check` verifies that they
+                   stay inside the fields and limits Copilot documents
+    Gemini CLI     nothing: it installs a skill directory straight from a repository path
 
 The skills need no porting. ChatGPT and Claude Code read the same `SKILL.md` — YAML frontmatter
 with `name` and `description`, a body, and optional `scripts/`, `references/` and `assets/`
@@ -94,6 +102,84 @@ def codex_marketplace(marketplace):
     }, indent=2) + "\n"
 
 
+def cursor_plugin(claude, license_="MIT"):
+    """The Cursor manifest for one department. Only fields Cursor's plugin reference documents.
+
+    No `skills` path: Cursor discovers `skills/*/SKILL.md` by folder when the field is absent, and
+    a declared path replaces discovery, which is one more thing that could point at nothing.
+    """
+    return {
+        "name": claude["name"],
+        "version": claude["version"],
+        "description": claude["description"],
+        "author": claude["author"],
+        "repository": claude.get("repository", ""),
+        "license": license_,
+        "keywords": claude.get("keywords", []),
+    }
+
+
+def cursor_marketplace(marketplace):
+    """`.cursor-plugin/marketplace.json`: Cursor's manifest for a repository holding many plugins."""
+    return json.dumps({
+        "name": marketplace["name"],
+        "owner": marketplace["owner"],
+        "metadata": marketplace.get("metadata", {}),
+        "plugins": [
+            {"name": p["name"], "source": f"plugins/{p['name']}", "description": p["description"]}
+            for p in marketplace["plugins"]
+        ],
+    }, indent=2) + "\n"
+
+
+# What GitHub Copilot CLI documents for the manifests it shares with Claude Code. Copilot reads
+# `.claude-plugin/marketplace.json` and each `.claude-plugin/plugin.json` directly, so there is
+# nothing to generate. There is something to hold still: a field or a length Claude accepts and
+# Copilot does not would break the install there without failing anything here.
+COPILOT_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+COPILOT_PLUGIN_FIELDS = {
+    "name", "description", "version", "author", "homepage", "repository", "license", "keywords",
+    "category", "tags", "agents", "skills", "commands", "hooks", "extensions", "mcpServers",
+    "lspServers",
+}
+COPILOT_ENTRY_FIELDS = COPILOT_PLUGIN_FIELDS - {"extensions"} | {"source", "strict"}
+COPILOT_MAX_NAME, COPILOT_MAX_DESCRIPTION = 64, 1024
+
+
+def copilot_problems(marketplace, manifests):
+    """Where the Claude manifests step outside what Copilot CLI's plugin reference accepts."""
+    found = []
+
+    def name_ok(value):
+        return bool(COPILOT_NAME.match(value or "")) and len(value) <= COPILOT_MAX_NAME
+
+    if not name_ok(marketplace.get("name")):
+        found.append("marketplace name is not kebab-case of at most 64 characters")
+    if not marketplace.get("owner", {}).get("name"):
+        found.append("marketplace has no owner name")
+    for entry in marketplace["plugins"]:
+        label = f"marketplace entry {entry.get('name')}"
+        if not name_ok(entry.get("name")):
+            found.append(f"{label}: name is not kebab-case of at most 64 characters")
+        if not entry.get("source"):
+            found.append(f"{label}: no source")
+        if len(entry.get("description", "")) > COPILOT_MAX_DESCRIPTION:
+            found.append(f"{label}: description is over {COPILOT_MAX_DESCRIPTION} characters")
+        for key in sorted(set(entry) - COPILOT_ENTRY_FIELDS):
+            found.append(f"{label}: field `{key}` is not one Copilot documents")
+    for department, claude in manifests.items():
+        label = f"plugins/{department}/.claude-plugin/plugin.json"
+        if not name_ok(claude.get("name")):
+            found.append(f"{label}: name is not kebab-case of at most 64 characters")
+        if len(claude.get("description", "")) > COPILOT_MAX_DESCRIPTION:
+            found.append(f"{label}: description is over {COPILOT_MAX_DESCRIPTION} characters")
+        if "author" in claude and not claude["author"].get("name"):
+            found.append(f"{label}: author has no name")
+        for key in sorted(set(claude) - COPILOT_PLUGIN_FIELDS):
+            found.append(f"{label}: field `{key}` is not one Copilot documents")
+    return found
+
+
 def agents_md(department_count, skill_count, titles_by_slug, order):
     """The cross-tool repository context file.
 
@@ -113,15 +199,18 @@ def agents_md(department_count, skill_count, titles_by_slug, order):
         "`plugins/` are a different thing — they describe how to do the work of a function, and "
         "they load when a request matches their description.",
         "",
-        "## Installing, in either tool",
+        "## Installing, in any tool",
         "",
-        "The skills are identical. Only the manifests differ, and both are generated from the same "
-        "tree, so a skill fixed once is fixed for both.",
+        "The skills are identical. Only the manifests differ, and all are generated from the same "
+        "tree, so a skill fixed once is fixed everywhere.",
         "",
         "| | Manifests |",
         "|---|---|",
         "| Claude Code | `plugins/<department>/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` |",
         "| ChatGPT / Codex | `plugins/<department>/.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` |",
+        "| Cursor | `plugins/<department>/.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` |",
+        "| GitHub Copilot CLI | the Claude Code manifests, read as they are |",
+        "| Gemini CLI | none: `gemini skills install` takes a skill's path in this repository |",
         "",
         "## Before you open a pull request",
         "",
@@ -170,6 +259,7 @@ def build():
     order = departments(marketplace)
 
     wanted = {}
+    manifests = {}
     total = 0
     for department in order:
         claude_path = f"plugins/{department}/.claude-plugin/plugin.json"
@@ -177,11 +267,15 @@ def build():
         total += len(glob.glob(os.path.join(ROOT, "plugins", department, "skills", "*", "SKILL.md")))
         wanted[f"plugins/{department}/.codex-plugin/plugin.json"] = json.dumps(
             codex_plugin(claude, titles_by_slug[department]), indent=2) + "\n"
+        wanted[f"plugins/{department}/.cursor-plugin/plugin.json"] = json.dumps(
+            cursor_plugin(claude), indent=2) + "\n"
+        manifests[department] = claude
 
     wanted[".agents/plugins/marketplace.json"] = codex_marketplace(marketplace)
+    wanted[".cursor-plugin/marketplace.json"] = cursor_marketplace(marketplace)
 
     wanted["AGENTS.md"] = agents_md(len(order), total, titles_by_slug, order)
-    return wanted
+    return wanted, copilot_problems(marketplace, manifests)
 
 
 def main():
@@ -189,10 +283,11 @@ def main():
     parser.add_argument("--check", action="store_true", help="report drift instead of writing")
     args = parser.parse_args()
 
-    wanted = build()
-    # A department removed from the tree must lose its Codex manifest too, or the marketplace
+    wanted, copilot = build()
+    # A department removed from the tree must lose its generated manifests too, or a marketplace
     # advertises a plugin that is not there.
-    stale = sorted(set(glob.glob("plugins/*/.codex-plugin/plugin.json")) - set(wanted))
+    stale = sorted(set(glob.glob("plugins/*/.codex-plugin/plugin.json")
+                       + glob.glob("plugins/*/.cursor-plugin/plugin.json")) - set(wanted))
 
     if args.check:
         drifted = [p for p, text in sorted(wanted.items())
@@ -201,11 +296,14 @@ def main():
             print(f"  stale or missing: {path}")
         for path in stale:
             print(f"  department no longer exists: {path}")
+        for problem in copilot:
+            print(f"  copilot: {problem}")
         problems = len(drifted) + len(stale)
         if problems:
             print("  run: python3 scripts/build-port.py")
-        print(f"openai/codex manifests: {len(wanted)} expected, {problems} out of date")
-        return 1 if problems else 0
+        print(f"tool manifests: {len(wanted)} expected, {problems} out of date, "
+              f"{len(copilot)} outside what Copilot reads")
+        return 1 if problems or copilot else 0
 
     for path, text in sorted(wanted.items()):
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -213,7 +311,7 @@ def main():
             handle.write(text)
     for path in stale:
         os.remove(path)
-    print(f"openai/codex manifests: {len(wanted)} written"
+    print(f"tool manifests: {len(wanted)} written"
           + (f", {len(stale)} removed" if stale else ""))
     return 0
 

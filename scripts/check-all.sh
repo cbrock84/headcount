@@ -35,7 +35,7 @@ run "US English spelling" \
   python3 scripts/check-us-english.py
 run "Never blocks are internally consistent" \
   python3 scripts/check-never-blocks.py
-run "OpenAI/Codex manifests are current" \
+run "Manifests for ChatGPT, Codex, Cursor and Copilot are current" \
   python3 scripts/build-port.py --check
 run "ChatGPT directory listings are valid" \
   python3 scripts/build-listing.py --check
@@ -59,7 +59,7 @@ run "Manifests parse" \
   python3 -c "
 import json,glob,sys
 bad=[]
-for f in ['.claude-plugin/marketplace.json','.agents/plugins/marketplace.json']+glob.glob('plugins/*/.claude-plugin/plugin.json')+glob.glob('plugins/*/.codex-plugin/plugin.json'):
+for f in ['.claude-plugin/marketplace.json','.agents/plugins/marketplace.json','.cursor-plugin/marketplace.json']+glob.glob('plugins/*/.claude-plugin/plugin.json')+glob.glob('plugins/*/.codex-plugin/plugin.json')+glob.glob('plugins/*/.cursor-plugin/plugin.json'):
     try: json.load(open(f))
     except Exception as e: bad.append(f'{f}: {e}')
 for b in bad: print(' ',b)
