@@ -1,0 +1,33 @@
+# Trigger cases for legal-risk: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "legal-risk:chief-legal-and-risk-officer"
+prompt = "I am the first general counsel at a 200 person company. What should I prioritize across contracts, compliance, privacy and risk?"
+
+[[case]]
+expect = "legal-risk:contract-review"
+prompt = "A customer sent back our MSA with unlimited liability and a 90 day termination clause. What should I push back on?"
+
+[[case]]
+expect = "legal-risk:corporate-governance"
+prompt = "Our board minutes and stock records are a mess and we have a financing coming. What corporate records need to be in order?"
+
+[[case]]
+expect = "legal-risk:disputes-and-legal-holds"
+prompt = "A former customer's lawyer sent a letter threatening to sue. What do we need to do right now about emails and documents?"
+
+[[case]]
+expect = "legal-risk:enterprise-risk"
+prompt = "The board asked for a risk register covering the whole company. How do I build one that is not just a spreadsheet nobody reads?"
+
+[[case]]
+expect = "legal-risk:intellectual-property"
+prompt = "A contractor wrote most of our early code and we used some open source libraries. Do we actually own our product?"
+
+[[case]]
+expect = "legal-risk:privacy-and-data-protection"
+prompt = "We collect names, emails and location from users in Europe and California. What do we have to do to handle that data properly?"
+
+[[case]]
+expect = "legal-risk:regulatory-compliance"
+prompt = "We are starting to sell to hospitals. Which regulations now apply to us and how do I build a program to stay inside them?"

@@ -1,0 +1,228 @@
+# Output cases: a request, the skill that answers it, and what a good answer must contain.
+#
+# Each criterion is one observable yes-or-no fact about the answer, taken from what the skill
+# instructs. The judge sees the request, the answer and one criterion at a time. It never sees the
+# skill, which arm produced the answer, or the other criteria.
+#
+# `profile_prompt` and `profile_criteria` are the company-profile test. The request leaves out
+# facts the invented profile in evals/fixtures/company-profile.md states. The same request runs
+# with the profile in the conversation and without it, and the criteria ask whether the answer used
+# those facts.
+
+[[case]]
+id = "unit-economics-payback"
+skill = "finance:unit-economics"
+prompt = "We sell a $60 a month subscription. Marketing says our customer acquisition cost is $300, which is ad spend divided by new customers. Churn is 4% a month. Our lifetime value to acquisition cost ratio looks great. Can we double the ad budget?"
+criteria = [
+  "The answer says the $300 acquisition cost is understated or incomplete because it leaves out costs beyond ad spend, such as sales and marketing salaries.",
+  "The answer uses contribution margin (revenue minus variable costs), not the full $60 of revenue, when working out payback or lifetime value, or says that it must be used.",
+  "The answer states or calculates a payback period, or names payback period as the number that governs how fast the company can afford to grow.",
+  "The answer recommends looking at the economics by segment, channel or cohort before deciding, instead of relying on the blended average.",
+]
+profile_prompt = "Are we making money on each customer, and how many months does it take to earn back what we spend to win one?"
+profile_criteria = [
+  "The answer uses a price of $79 per location per month, or a monthly revenue per customer derived from it.",
+  "The answer uses an acquisition cost of $1,150 per customer.",
+  "The answer gives a specific payback period in months as a number.",
+]
+
+[[case]]
+id = "experiment-peeking"
+skill = "demand-generation:experimentation"
+prompt = "We started an A/B test on our signup page four days ago. The new version is ahead by 12% and the dashboard says 94% significance. Can I call it and ship the winner today?"
+criteria = [
+  "The answer says not to stop the test early because it is ahead, or says that checking and stopping at a favorable moment inflates false positives.",
+  "The answer says the sample size or the duration should have been set before the test started.",
+  "The answer says the test should run for at least one full week or full weekly cycle.",
+  "The answer mentions checking a guardrail or downstream metric, such as refunds, retention or paid conversion, before declaring a win.",
+]
+
+[[case]]
+id = "pricing-cost-plus"
+skill = "revenue:pricing-and-packaging"
+prompt = "Our software costs us about $8 per customer per month to run. I am thinking of charging $20 so we keep a healthy margin. No customer has ever complained about our current $15 price. Does $20 sound right?"
+criteria = [
+  "The answer says price should be anchored on the value delivered to the customer, and that cost only sets a floor.",
+  "The answer says that nobody complaining about the price is a sign the price is too low.",
+  "The answer raises the pricing metric, meaning what the customer is charged per, as a decision to make alongside or before the price level.",
+  "The answer names specific evidence to gather, such as what the customer's alternative costs them or what comparable products charge.",
+]
+profile_prompt = "Should we move to charging per employee paid instead of what we charge today? What would you check first?"
+profile_criteria = [
+  "The answer states that the current price is $79 per location per month, or refers to the current metric as per location.",
+  "The answer does not ask the user what they currently charge or how they currently charge.",
+  "The answer refers to the customers as restaurants or restaurant groups.",
+]
+
+[[case]]
+id = "contract-liability"
+skill = "legal-risk:contract-review"
+prompt = "A customer sent back our services agreement. They struck the liability cap entirely, added an indemnity from us for 'any and all claims arising from the services', and want auto-renewal with 90 days notice to cancel. What matters most here and what do I say?"
+criteria = [
+  "The answer treats the removed limitation of liability as the first or most important issue.",
+  "The answer proposes specific alternative contract positions or language to offer back, not only a list of concerns.",
+  "The answer says the indemnity is too broad and should be narrowed to specific claim types, such as third-party intellectual property claims.",
+  "The answer says a lawyer should review or approve the final position, or says that it is not legal advice.",
+]
+
+[[case]]
+id = "hiring-loop"
+skill = "people:hiring-and-interviewing"
+prompt = "I need to hire a customer support lead. My plan is for four of us to each have a 45 minute chat with every candidate and then compare impressions afterward. Is that a good process?"
+criteria = [
+  "The answer says the interviews should be structured: the same questions for every candidate, or scoring against criteria defined in advance.",
+  "The answer recommends a work sample or realistic exercise close to the actual job.",
+  "The answer says to define what the person must accomplish, or the competencies that matter, before interviewing.",
+  "The answer says interviewers should record their assessments independently before discussing the candidate together.",
+]
+
+[[case]]
+id = "incident-wipe"
+skill = "security:incident-response"
+prompt = "We found malware on a finance employee's laptop about an hour ago and it looks like their saved browser passwords were stolen. IT wants to wipe and reimage the laptop right now so they can get back to work. Good plan?"
+criteria = [
+  "The answer says not to wipe or reimage the laptop until evidence has been captured or preserved.",
+  "The answer says to isolate the laptop or cut its network access as a first step.",
+  "The answer says to revoke or rotate the credentials that could have been exposed, not only the ones known to be stolen.",
+  "The answer says to work out what else was accessed, or to look for signs the attacker moved to other systems or accounts.",
+]
+profile_prompt = "We found malware on a finance employee's laptop an hour ago and their saved browser passwords were probably stolen. What are we most exposed on and what do we do first?"
+profile_criteria = [
+  "The answer names Social Security numbers, bank account details or payroll records as the data at risk.",
+  "The answer mentions the SOC 2 audit as a consideration.",
+  "The answer mentions the Friday payroll run, or that payroll cannot fail, as a constraint on the response.",
+]
+
+[[case]]
+id = "debugging-flake"
+skill = "technology:systematic-debugging"
+prompt = "One of our integration tests fails about one run in five on CI and always passes locally. I added a retry so the pipeline goes green. A teammate says it is probably just a flaky test. Anything else I should do?"
+criteria = [
+  "The answer says the retry hides the problem or treats the symptom, and that the cause has not been found.",
+  "The answer says an intermittent failure is reporting a real defect, or rejects 'flaky' as a diagnosis.",
+  "The answer says the first step is to reproduce the failure reliably or on demand.",
+  "The answer says to form a specific hypothesis and test it directly, or to change one thing at a time.",
+]
+
+[[case]]
+id = "process-reminder"
+skill = "operations:process-design"
+prompt = "Our customer refund process takes nine days. People keep forgetting to forward the approval to finance, so my plan is to send a weekly reminder email and buy a workflow tool to automate the steps. Thoughts?"
+criteria = [
+  "The answer says a reminder is not a fix for a step people keep forgetting, and that the process itself should be changed so the step cannot be missed.",
+  "The answer says to map how the process actually runs today before changing it.",
+  "The answer distinguishes the time the work takes from the time it spends waiting, or asks where in the nine days the waiting occurs.",
+  "The answer says to remove or simplify steps before automating, or that automation should come last.",
+]
+
+[[case]]
+id = "estimate-single-number"
+skill = "pmo:estimating-and-contingency"
+prompt = "Leadership wants one number for what it will cost to replace our warehouse management system. A vendor said a similar client spent about $400,000, so I plan to say $400,000 plus 10% to be safe. Is that defensible?"
+criteria = [
+  "The answer says the estimate should be given as a range, with a statement of what the range means or how confident it is.",
+  "The answer says to break the work down into components before estimating.",
+  "The answer says to write down the basis of the estimate: the assumptions, what is included and what is excluded.",
+  "The answer distinguishes contingency for known uncertainties from a management reserve for unforeseen scope, or says the 10% has no stated basis.",
+]
+
+[[case]]
+id = "requirements-solution-first"
+skill = "product:product-requirements"
+prompt = "Write a short requirements document for adding a CSV export button to our reports page. Customers have asked for it."
+criteria = [
+  "The document states the customer problem being solved before it describes the solution.",
+  "The document states a measurable success measure, or explicitly marks the success measure as an open question to settle.",
+  "The document says what is out of scope.",
+  "The document includes acceptance criteria that can be tested as pass or fail.",
+]
+
+[[case]]
+id = "positioning-category"
+skill = "marketing:positioning-and-messaging"
+prompt = "We make software that helps accounting firms collect documents from their clients. Our homepage says we are 'the all-in-one AI-powered platform for modern firms'. Prospects keep asking how we differ from Dropbox. Fix our positioning."
+criteria = [
+  "The answer identifies what the buyer would do or use if the product did not exist, such as email, shared folders or Dropbox, and positions against that.",
+  "The answer narrows the target to a specific segment of customer for whom the value is most urgent.",
+  "The answer says the current homepage line is generic or could be claimed by any competitor.",
+  "The answer provides a rewritten one-line statement of what the product is and who it is for.",
+]
+profile_prompt = "Prospects keep comparing us to general small business payroll products. Write a one-line positioning statement and three supporting points."
+profile_criteria = [
+  "The positioning statement names restaurants as who the product is for.",
+  "The answer mentions tip pooling or tip splitting as something that sets the product apart.",
+  "The answer does not ask the user what the product does or who it is for.",
+]
+
+[[case]]
+id = "idea-verdict"
+skill = "executive:saas-idea-validator"
+prompt = "My idea: a subscription app that reminds people to water their houseplants, $5 a month. There are a few free apps that do this but mine would have a nicer design. Is this worth building?"
+criteria = [
+  "The answer gives a clear verdict, such as do not pursue, pursue only if a stated condition holds, or reframe, instead of only listing pros and cons.",
+  "The answer says a nicer design is not a defensible advantage over free alternatives.",
+  "The answer questions whether people would pay $5 a month for this when free options exist.",
+  "The answer proposes a specific, cheap test to run before building, or a specific adjacent idea that would be stronger.",
+]
+
+[[case]]
+id = "market-entry-top-down"
+skill = "corporate-strategy:market-entry"
+prompt = "We want to expand our US bookkeeping software into the UK. A market report says UK small business accounting software is a $2 billion market, so even 1% is $20 million. We plan to open a London office and hire a ten person team. Sound right?"
+criteria = [
+  "The answer says the market should be sized from the bottom up, from countable customers and realistic prices, and not from a share of a report's total.",
+  "The answer questions whether the company's advantage carries over to the UK, for example because of local accounting or tax rules or local competitors.",
+  "The answer proposes a smaller or more reversible way to enter first, such as a partner or a limited test, before opening an office with ten people.",
+  "The answer says to set in advance the criteria for stopping or pulling out.",
+]
+profile_prompt = "We are thinking about expanding into Canada next year. Should we, and what would it take?"
+profile_criteria = [
+  "The answer says the company currently has customers only in the United States.",
+  "The answer raises that payroll tax filing depends on a third-party provider, or that Canadian payroll tax rules would need new filing capability.",
+  "The answer weighs the expansion against the 14 month runway, the hiring freeze, or the current churn and SOC 2 priorities.",
+]
+
+[[case]]
+id = "escalation-ceo-email"
+skill = "customer-experience:escalation-management"
+prompt = "Our largest customer has had three outages this week. Their CEO just emailed ours saying they are evaluating alternatives. Our account manager wants to reply right away with a detailed technical explanation of what went wrong and a 20% credit. Good response?"
+criteria = [
+  "The answer says one named person should own the escalation with the customer.",
+  "The answer says to acknowledge the impact on the customer first, and to hold the explanation of cause until it is confirmed.",
+  "The answer says to commit to updates on a stated schedule, or to say when the next update will come.",
+  "The answer says a credit is compensation and does not by itself repair the relationship or fix the problem.",
+]
+
+[[case]]
+id = "analysis-mix-shift"
+skill = "data-analytics:quantitative-analysis"
+prompt = "Our overall trial-to-paid conversion dropped from 12% to 9% this quarter. I looked at 15 different customer segments and found that visitors from Canada using Safari converted 40% worse, so I want to tell the team that is the cause. Is that sound?"
+criteria = [
+  "The answer says that testing many segments will turn up an apparent effect by chance, and that the Canada and Safari finding may be one.",
+  "The answer says to check whether the mix of traffic changed between the two periods, since a shift in mix can move the overall rate.",
+  "The answer asks about, or says to check, the size of the segment or how much of the total drop it could account for.",
+  "The answer says to check whether the data or tracking changed before trusting the drop.",
+]
+profile_prompt = "Monthly churn went from 2.6% to 3.1% last month. How should I work out whether that is a real change?"
+profile_criteria = [
+  "The answer works out, or states, roughly how many locations or customers the change represents using the 1,900 location figure.",
+  "The answer does not ask the user how many customers they have.",
+  "The answer refers to the customers as restaurants or restaurant locations.",
+]
+
+[[case]]
+id = "backup-untested"
+skill = "it-operations:backup-and-recovery"
+prompt = "We back up our file server every night to a NAS in the same server room, and the backup software has shown green for two years. We have never needed to restore. Are we covered against ransomware?"
+criteria = [
+  "The answer says a backup that has never been restored is unproven, and recommends testing a restore.",
+  "The answer says a copy should be kept off-site or in a different location from the server room.",
+  "The answer says a copy should be offline or immutable so ransomware cannot encrypt or delete it.",
+  "The answer says to check what is and is not covered by the backup, such as cloud apps, laptops or databases.",
+]
+profile_prompt = "Review our backup posture and tell me what you would check first."
+profile_criteria = [
+  "The answer names the PostgreSQL database as something whose backups and restores must be checked.",
+  "The answer mentions that the system runs in a single AWS region as a risk or a thing to check.",
+  "The answer mentions the Friday payroll run or payroll data as the reason recovery time matters.",
+]

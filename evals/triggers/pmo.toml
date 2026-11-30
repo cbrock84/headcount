@@ -1,0 +1,37 @@
+# Trigger cases for pmo: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "pmo:benefits-realization"
+prompt = "We finished a 2 million CRM project a year ago. How do I find out if it delivered the savings it was approved on?"
+
+[[case]]
+expect = "pmo:change-and-adoption"
+prompt = "We rolled out a new expense system and half the company still emails receipts to finance. How do I get people to use it?"
+
+[[case]]
+expect = "pmo:dependency-and-risk-management"
+prompt = "My project depends on three other teams delivering first. How do I track those dependencies and the risks around them?"
+
+[[case]]
+expect = "pmo:estimating-and-contingency"
+prompt = "I have to give leadership a cost estimate for a warehouse system replacement. How do I build one I can defend, and how much contingency?"
+
+[[case]]
+expect = "pmo:head-of-pmo"
+prompt = "I have been asked to set up a project management office. What should it govern and how do I avoid it becoming a reporting bureaucracy?"
+
+[[case]]
+expect = "pmo:portfolio-governance"
+prompt = "We have 40 projects running and capacity for 15. How do I set up intake and prioritization, and stop the ones that should stop?"
+
+[[case]]
+expect = "pmo:program-management"
+prompt = "I am running a program with six workstreams across engineering, legal and operations. How do I plan and keep it moving?"
+
+[[case]]
+expect = "pmo:project-delivery"
+prompt = "My project is three weeks behind with a fixed deadline. How do I replan it and get it back on track?"
+
+[[case]]
+expect = "pmo:schedule-development-and-analysis"
+prompt = "Review my project schedule: what is the critical path, where is the float, and are the dependencies logical?"

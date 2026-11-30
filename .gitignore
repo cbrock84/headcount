@@ -7,3 +7,5 @@ __pycache__/
 # committing it would put a hand-editable copy in front of every contributor. `build-vertical.py
 # --verify` proves the emit is sound without keeping a copy (D36).
 dist/
+# Pilot eval runs over part of the cases. Full runs are committed; these are not.
+evals/results/pilot/

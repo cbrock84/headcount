@@ -47,6 +47,10 @@ run "Company context block is current" \
   python3 scripts/build-context.py --check
 run "Department handoffs are current" \
   python3 scripts/build-handoff.py --check
+run "No two skills claim the same request" \
+  python3 scripts/check-overlap.py
+run "Eval cases and scorecard are current" \
+  python3 scripts/run-evals.py check
 run "Verticals emit and pass their own checks" \
   python3 scripts/build-vertical.py --all --verify
 run "Manifests parse" \

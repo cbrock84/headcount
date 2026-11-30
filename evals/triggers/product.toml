@@ -1,0 +1,46 @@
+# Trigger cases for product: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "product:brand-identity"
+prompt = "We need rules for how our logo, colors and fonts get used so everything looks like one company."
+
+[[case]]
+expect = "product:chief-product-officer"
+prompt = "I have a roadmap with 30 requests and engineers for five. As head of product, how do I decide what we build this year?"
+
+[[case]]
+expect = "product:design-styles"
+prompt = "Give this dashboard a minimalist editorial look."
+
+[[case]]
+expect = "product:design-system"
+prompt = "Our app has 14 different button styles. How do I set up tokens and shared components?"
+
+[[case]]
+expect = "product:interface-craft"
+also = ["product:interface-redesign"]
+prompt = "This settings screen works but looks amateur. Improve the layout, spacing and typography."
+
+[[case]]
+expect = "product:interface-redesign"
+prompt = "Our whole app looks dated and generic. I want to upgrade how it looks without rebuilding it from scratch."
+
+[[case]]
+expect = "product:presentation-design"
+prompt = "I am presenting to the board next week. Structure the deck so each slide makes one point."
+
+[[case]]
+expect = "product:product-discovery"
+prompt = "Before we build a mobile app, how do I find out if customers actually want one?"
+
+[[case]]
+expect = "product:product-requirements"
+prompt = "Write the requirements document for a bulk export feature so engineering knows exactly what done means."
+
+[[case]]
+expect = "product:ux-product-auditor"
+prompt = "Audit our signup and onboarding flow and tell me what is costing us conversions, ranked by severity."
+
+[[case]]
+expect = "product:visual-reference-generation"
+prompt = "Before we start coding, generate some screen concepts for the mobile checkout so we can agree on a direction."

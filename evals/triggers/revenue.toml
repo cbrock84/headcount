@@ -1,0 +1,41 @@
+# Trigger cases for revenue: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "revenue:activation"
+prompt = "Lots of people sign up for our free trial and never do anything. How do I get them to value faster?"
+
+[[case]]
+expect = "revenue:chief-revenue-officer"
+prompt = "Sales, customer success and partnerships each have separate targets and blame each other. How do I run revenue as one system?"
+
+[[case]]
+expect = "revenue:deal-negotiation"
+prompt = "A prospect wants 40 percent off and net 90 payment terms on a 200k deal. How should I negotiate?"
+
+[[case]]
+expect = "revenue:outbound-prospecting"
+prompt = "Build me a cold email sequence for operations directors at mid-size logistics companies."
+
+[[case]]
+expect = "revenue:pricing-and-packaging"
+prompt = "We have one plan at 49 a month. Should we add tiers, and what goes in each?"
+
+[[case]]
+expect = "revenue:referral-programs"
+prompt = "I want customers to refer other customers. What reward should we offer and how do we stop people gaming it?"
+
+[[case]]
+expect = "revenue:retention"
+prompt = "Five percent of our subscribers cancel every month. How do I find out why and reduce it?"
+
+[[case]]
+expect = "revenue:revenue-operations"
+prompt = "Leads get lost between marketing and sales and our forecast is always wrong. How do I fix the CRM and the handoffs?"
+
+[[case]]
+expect = "revenue:sales-compensation-and-territory"
+prompt = "I need to set quotas and a commission plan for eight reps and divide up territories fairly."
+
+[[case]]
+expect = "revenue:sales-enablement"
+prompt = "Build a competitive battlecard and objection handling guide for our sales team."

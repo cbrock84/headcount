@@ -81,6 +81,27 @@ def skills(dept):
 
 
 total = sum(len(skills(d)) for d, _, _ in ORDER)
+def _eval_badge():
+    """The newest recorded trigger score, with its model and date, or nothing until a run exists.
+
+    Read through `run-evals.py` so the README and docs/EVALS.md compute the number one way. A score
+    with no date and no model beside it is a claim; with them it is a measurement someone can rerun.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run_evals", "scripts/run-evals.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    best = module.headline()
+    if not best:
+        return []
+    label = f"{best['share']:.0%} on {best['model']} · {best['date']}"
+    alt = f"Right skill loaded in {best['right']} of {best['scored']} test requests on {best['model']}, {best['date']}"
+    # Shields reads a single dash as a field separator, so a literal dash is doubled.
+    message = label.replace("-", "--").replace("%", "%25").replace(" ", "%20").replace("·", "%C2%B7")
+    return [f'  <a href="docs/EVALS.md"><img alt="{alt}"'
+            f' src="https://img.shields.io/badge/right%20skill%20loads-{message}-2EA043?style=flat-square"></a>']
+
+
 # Badge counts come from the same tree walk as the tables below, so they cannot drift from
 # reality — a wrong count fails `build-readme.py --check` in CI like any other staleness.
 # Two bases, and the difference matters: the static `/badge/` endpoint takes a literal
@@ -104,6 +125,7 @@ out = [
     f'  <a href="docs/SOURCES.md"><img alt="{SOURCE_COUNT} cited sources"'
     f' src="{B}/cited%20sources-{SOURCE_COUNT}-3F4B5B?style=flat-square"></a>',
     f'  <a href="LICENSE"><img alt="MIT licensed" src="{B}/license-MIT-3F4B5B?style=flat-square"></a>',
+    *_eval_badge(),
     "</p>",
     "",
     # A second row, live rather than generated. The first row says what this is and is computed

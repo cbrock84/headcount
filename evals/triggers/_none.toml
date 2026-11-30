@@ -1,0 +1,26 @@
+# Requests no skill should load for. A catalog that fires on everything is as broken as one that
+# fires on nothing.
+
+[[case]]
+expect = "none"
+prompt = "What is the capital of Australia?"
+
+[[case]]
+expect = "none"
+prompt = "Translate 'good morning, the meeting is at ten' into Spanish."
+
+[[case]]
+expect = "none"
+prompt = "Convert 72 degrees Fahrenheit to Celsius."
+
+[[case]]
+expect = "none"
+prompt = "Write a haiku about autumn rain."
+
+[[case]]
+expect = "none"
+prompt = "What year did the Berlin Wall come down?"
+
+[[case]]
+expect = "none"
+prompt = "Suggest a recipe for a vegetarian weeknight dinner."

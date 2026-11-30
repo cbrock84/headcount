@@ -1,0 +1,34 @@
+# Trigger cases for executive: a request a person would type, and the skill that should load.
+
+[[case]]
+expect = "executive:agent-hierarchy"
+also = ["technology:parallel-agent-delivery"]
+prompt = "I want to set up a lead agent with several subagents in my repository, each allowed to edit only its own folders. How do I design that?"
+
+[[case]]
+expect = "executive:ai-research-analyst"
+prompt = "Give me a sourced research brief on the market for AI meeting notetakers: size, main competitors and where it is heading."
+
+[[case]]
+expect = "executive:business-growth-consultant"
+prompt = "Revenue has been stuck at 2 million for 18 months. What is the one thing holding us back and what should we do about it?"
+
+[[case]]
+expect = "executive:ceo-advisor"
+prompt = "I am about to commit to opening a second office. Before I do, poke holes in the plan and tell me what I am missing."
+
+[[case]]
+expect = "executive:chief-executive"
+prompt = "Sales wants to go upmarket, product wants to stay self-serve, and finance wants to cut costs. I am the CEO and need to make the call. Help me decide."
+
+[[case]]
+expect = "executive:company-onboarding"
+prompt = "Set up my company profile so I do not have to explain our business every time I ask something."
+
+[[case]]
+expect = "executive:fundraising-and-investor-relations"
+prompt = "We want to raise a Series A in the spring. How much should we raise, what will it cost us in ownership, and how do I run the process?"
+
+[[case]]
+expect = "executive:saas-idea-validator"
+prompt = "I have an idea for a scheduling tool for dog groomers. Is it worth building? Give me a straight verdict."
