@@ -1720,3 +1720,44 @@ documentation did not settle them:
 Cursor's documentation address now redirects to pages titled Grok Build, which describe the same
 `.cursor-plugin` format. Gemini CLI's own pages say its free tier moved to Antigravity CLI. Both
 are recorded here because a format that is being renamed is one that may move.
+
+---
+
+## D49. A page for every skill — ✅ Resolved
+
+A skill here could be found two ways: by reading the README table, or by already having the
+plugin installed. Neither is an address. Nobody can link to the variance analysis skill, a search
+engine has one page to rank for 173 subjects, and an answer engine asked which skill handles a
+SOC 2 readiness review has a table row to go on.
+
+- **(a) Generate a static page per skill and per department into `docs/skills/`, served by the
+  GitHub Pages site D34 already turned on.** ← **chosen**
+- (b) A site generator: Jekyll, Astro, Eleventy. Each brings a dependency tree and a build step
+  into a repository whose every script runs on the Python standard library, to render a subset
+  of Markdown that fits in a hundred lines.
+- (c) Build the pages in a workflow and publish the artifact, committing nothing. The pages would
+  then exist only after a deploy, a pull request could not show what changed on them, and
+  `--check` would have nothing to compare.
+- (d) Host on the company domain now. That is a second repository and a second deploy for the
+  same files. `SITE` in `build-site.py` is the one line that changes when it moves.
+
+**Resolution: (a).** `scripts/build-site.py` writes 190 pages, one stylesheet, `docs/llms.txt` and
+`docs/sitemap.xml`, and `--check` fails on a stale page, a missing page, or a page left behind by
+a skill that was renamed or removed. A skill page carries the description the assistant matches
+on, the install steps for all six tools, the full skill text, the files it ships, and the
+cataloged sources it checks against. Each page has a canonical address, Open Graph tags and
+schema.org data (`TechArticle`, `CollectionPage`, `BreadcrumbList`).
+
+**The cost.** About 3 MB of generated HTML is committed, and a one-word change to a skill also
+changes its page. That is the same trade the README and the org chart already make.
+
+**What it does not do.**
+
+- `llms.txt` and `sitemap.xml` sit under `/headcount/`, because a project site does not own the
+  root of `cbrock84.github.io`. Crawlers that only look at a domain root will not find them, and
+  no `robots.txt` can point at the sitemap. Both become root files when the site moves to its own
+  domain. Until then the sitemap has to be submitted to a search console by hand.
+- Nothing here measures traffic or ranking. The pages make the skills addressable; whether anyone
+  arrives is not known from this change.
+- The install steps repeat the README's. They are written in two places, and D48's caveat that
+  the Copilot, Cursor and Gemini steps were not run end to end is printed on every page.

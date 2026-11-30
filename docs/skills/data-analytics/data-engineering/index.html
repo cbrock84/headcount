@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data engineering: AI skill for Data &amp; Analytics | Headcount</title>
+<meta name="description" content="Builds and operates data pipelines — ingestion, transformation, orchestration, quality testing, and reliability of data delivery.">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/data-analytics/data-engineering/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Data engineering: AI skill for Data &amp; Analytics | Headcount">
+<meta property="og:description" content="Builds and operates data pipelines — ingestion, transformation, orchestration, quality testing, and reliability of data delivery.">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/data-analytics/data-engineering/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/data-analytics/data-engineering/",
+   "url": "https://cbrock84.github.io/headcount/skills/data-analytics/data-engineering/",
+   "headline": "Data engineering",
+   "name": "Data engineering",
+   "description": "Builds and operates data pipelines — ingestion, transformation, orchestration, quality testing, and reliability of data delivery. Use this to design or debug a pipeline, decide batch versus streaming, add data quality checks, handle late or duplicate data, or work out why a dashboard's numbers changed without anyone changing the dashboard.",
+   "articleSection": "Data & Analytics",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/data-analytics/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/data-analytics/skills/data-engineering/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Data & Analytics",
+     "item": "https://cbrock84.github.io/headcount/skills/data-analytics/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Data engineering",
+     "item": "https://cbrock84.github.io/headcount/skills/data-analytics/data-engineering/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Data &amp; Analytics</a> / Data engineering</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Data engineering</h1>
+<p class="lede">Builds and operates data pipelines — ingestion, transformation, orchestration, quality testing, and reliability of data delivery.</p>
+<ul class="facts"><li><a href="../">Data &amp; Analytics</a></li><li class="mono">data-engineering</li><li>version 1.1.0</li><li>MIT license</li><li>5 outside sources</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Builds and operates data pipelines — ingestion, transformation, orchestration, quality testing, and reliability of data delivery. Use this to design or debug a pipeline, decide batch versus streaming, add data quality checks, handle late or duplicate data, or work out why a dashboard&#x27;s numbers changed without anyone changing the dashboard.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Data &amp; Analytics department, with 6 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install data-analytics@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/data-analytics/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install data-analytics@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/data-analytics</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/data-analytics/skills/data-engineering</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/data-analytics/skills/data-engineering/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>Pipelines are production systems whose failures are quiet. A broken service pages someone; a broken pipeline produces plausible numbers that people act on for a week.</p>
+<p>This is movement and transformation. Schema and semantics belong to <code>data-analytics:data-modeling</code>, policy and stewardship to <code>data-analytics:data-governance</code>.</p>
+<h3>Land raw, transform downstream</h3>
+<p>Keep an immutable copy of source data exactly as received. Transformation logic will be wrong at some point, and raw data is what lets you reprocess rather than re-request from a source that may no longer have it.</p>
+<p>Business logic belongs downstream where it is visible and testable, not buried in ingestion. The exception is transformation required for privacy — minimization, pseudonymization, dropping fields you have no basis to hold — which belongs at ingest precisely because raw storage is what the obligation attaches to. See <code>legal-risk:privacy-and-data-protection</code>.</p>
+<h3>Idempotence is the property that matters</h3>
+<p>Every pipeline will be re-run: after a failure, after a fix, after a late-arriving correction. A re-run that double-counts is worse than a failure, because it produces a wrong answer silently.</p>
+<p>Design for exactly-once effect at the destination — deterministic keys, merges rather than blind appends, partitioned overwrites. Then re-running is safe and recovery stops being frightening.</p>
+<h3>Late, duplicate and out-of-order data</h3>
+<p>Real sources deliver all three. Decide explicitly, per pipeline: how late is an event still accepted, what happens to one arriving after its window closed, and how duplicates are identified.</p>
+<p>Distinguish <strong>event time</strong> from <strong>processing time</strong> and partition on event time. Aggregations built on arrival time silently reassign yesterday&#x27;s activity to today whenever a delivery is delayed.</p>
+<h3>Test data, not just code</h3>
+<p>Unit tests on transformation logic catch the wrong class of failure. Most damage comes from data that is valid but wrong. Assert on the data itself, in the pipeline, and fail loudly:</p>
+<ul>
+<li>Row counts within an expected range, not merely non-zero.</li>
+<li>Uniqueness of keys, and referential integrity across joins.</li>
+<li>Freshness — the newest record is recent enough to be meaningful.</li>
+<li>Distribution shifts in important columns.</li>
+</ul>
+<p>A silent failure is worse than a loud one. Prefer stopping the pipeline to publishing data you do not trust.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Tooling</h3>
+<p>Warehouses and lakehouses: Snowflake, BigQuery, Databricks, Redshift, and Postgres or DuckDB at small scale, and similar.</p>
+<p>Ingestion: Fivetran, Airbyte, Stitch, and similar. Transformation: dbt, SQLMesh. Orchestration: Airflow, Dagster, Prefect, and similar.</p>
+<p>Buy ingestion and build transformation. Connector maintenance returns nothing for the time your team puts into it.</p>
+<h3>Never</h3>
+<ul>
+<li>Transform on ingest for business reasons and discard the raw copy.</li>
+<li>Build a pipeline whose re-run double-counts.</li>
+<li>Aggregate on processing time when event time is available.</li>
+<li>Let a pipeline fail silently and publish stale data as current.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/data-analytics/skills/data-engineering/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/data-analytics/skills/data-engineering/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://www.w3.org/TR/vocab-dcat-3/">Data Catalog Vocabulary</a> <span class="by">World Wide Web Consortium</span><p>The interoperable vocabulary for describing datasets and catalogs — what a catalog entry must carry to be exchangeable rather than specific to one tool.</p></li>
+<li><a href="https://www.w3.org/TR/shacl/">Shapes Constraint Language</a> <span class="by">World Wide Web Consortium</span><p>How a data constraint is expressed and what conformance means — the normative answer to whether a record is valid against a model, rather than each tool inventing its own semantics.</p></li>
+<li><a href="https://iceberg.apache.org/spec/">Apache Iceberg table specification</a> <span class="by">Apache Software Foundation</span><p>The on-disk contract — metadata layout, snapshots, schema and partition evolution, and what isolation a reader may assume. The document that decides whether two engines agree on what a table is.</p></li>
+<li><a href="https://parquet.apache.org/docs/file-format/">Apache Parquet file format specification</a> <span class="by">Apache Software Foundation</span><p>Physical layout, encodings, nesting and the statistics a reader may rely on for predicate pushdown. The normative answer to why a file is slow or unreadable.</p></li>
+<li><a href="https://openlineage.io/docs/spec/object-model/">OpenLineage object model</a> <span class="by">LF AI and Data Foundation</span><p>The vendor-neutral event schema for lineage — what an event must contain to be portable, rather than whatever one catalog happens to record.</p></li>
+</ul>
+<h2>More in Data &amp; Analytics</h2>
+<ul class="grid">
+<li class="card"><a href="../ai-ml-governance/">AI and ML governance</a><p>Governs models and AI systems in production — intended use, evaluation, monitoring, human oversight, documentation, and the decision to deploy or retire.</p></li>
+<li class="card"><a href="../business-intelligence/">Business intelligence</a><p>Builds reporting and self-serve analytics that people actually use — metric trees, dashboard design, distribution, and the discipline that stops dashboards proliferating.</p></li>
+<li class="card"><a href="../chief-data-officer/">Chief Data Officer</a><p>Owns data as an asset — governance, quality, the warehouse and semantic layer, analytics capability, and the governance of models built on top.</p></li>
+<li class="card"><a href="../data-governance/">Data governance</a><p>Establishes ownership, definitions, quality, access, and lineage for the organization&#x27;s data.</p></li>
+<li class="card"><a href="../data-modeling/">Data modeling</a><p>Designs the warehouse and semantic layer — source-to-mart structure, dimensional modeling, grain, slowly changing dimensions, and the metric layer analytics reads through.</p></li>
+<li class="card"><a href="../quantitative-analysis/">Quantitative analysis</a><p>Answers a business question with data without fooling yourself — framing the question so an answer would change something, choosing the right comparison, checking the data before…</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

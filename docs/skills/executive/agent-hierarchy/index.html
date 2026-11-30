@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent hierarchy: AI skill for Office of the CEO | Headcount</title>
+<meta name="description" content="Designs orchestrator-and-subagent hierarchies for a repository — splitting agents by exclusive write surface, pairing every producer with an independent auditor, and enforcing the…">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/executive/agent-hierarchy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agent hierarchy: AI skill for Office of the CEO | Headcount">
+<meta property="og:description" content="Designs orchestrator-and-subagent hierarchies for a repository — splitting agents by exclusive write surface, pairing every producer with an independent auditor, and enforcing the…">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/executive/agent-hierarchy/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/executive/agent-hierarchy/",
+   "url": "https://cbrock84.github.io/headcount/skills/executive/agent-hierarchy/",
+   "headline": "Agent hierarchy",
+   "name": "Agent hierarchy",
+   "description": "Designs orchestrator-and-subagent hierarchies for a repository — splitting agents by exclusive write surface, pairing every producer with an independent auditor, and enforcing the split with a script that runs in CI. Use this whenever the user wants to set up, expand, audit, or fix a multi-agent or subagent structure for a codebase; asks how to divide work between agents; wants agent charters, roles, or a surface map written; or is hitting agents that collide on the same files, review their own work, or drift from their remit. Also use when sizing a roster or deciding whether a new agent is justified.",
+   "articleSection": "Office of the CEO",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/executive/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/executive/skills/agent-hierarchy/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Office of the CEO",
+     "item": "https://cbrock84.github.io/headcount/skills/executive/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Agent hierarchy",
+     "item": "https://cbrock84.github.io/headcount/skills/executive/agent-hierarchy/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Office of the CEO</a> / Agent hierarchy</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Agent hierarchy</h1>
+<p class="lede">Designs orchestrator-and-subagent hierarchies for a repository — splitting agents by exclusive write surface, pairing every producer with an independent auditor, and enforcing the…</p>
+<ul class="facts"><li><a href="../">Office of the CEO</a></li><li class="mono">agent-hierarchy</li><li>version 1.1.0</li><li>MIT license</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Designs orchestrator-and-subagent hierarchies for a repository — splitting agents by exclusive write surface, pairing every producer with an independent auditor, and enforcing the split with a script that runs in CI. Use this whenever the user wants to set up, expand, audit, or fix a multi-agent or subagent structure for a codebase; asks how to divide work between agents; wants agent charters, roles, or a surface map written; or is hitting agents that collide on the same files, review their own work, or drift from their remit. Also use when sizing a roster or deciding whether a new agent is justified.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Office of the CEO department, with 7 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install executive@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p><a href="https://chatgpt.com/plugins/plugins_6ac84b5ba2ec8191ba087c444a02106c">Add Headcount: Executive to ChatGPT</a> from the ChatGPT plugin directory.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install executive@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/executive</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/executive/skills/agent-hierarchy</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/executive/skills/agent-hierarchy/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>A method for standing up an orchestrator → specialist-subagent hierarchy, extracted from a working implementation of ~24 agents over a 1,500-file monorepo, machine-checked on every PR.</p>
+<h3>The whole method in one paragraph</h3>
+<p>Split agents by <strong>write surface, not by topic</strong>. Two classes only: <strong>builders</strong>, which edit inside exactly one exclusive surface and never commit, and <strong>reviewers</strong>, which are permanently read-only and can always run in parallel. The orchestrator — the main chat — is the sole committer. Write the surface map <strong>before</strong> any charters, keep it in one Markdown file, and enforce it with a script that runs in CI. Each row also carries an <strong>authority</strong> — <code>autonomous</code>, <code>proposes</code>, or <code>escalates</code> — which answers the separate question of whether that agent&#x27;s work may land without a decision; most rows are <code>autonomous</code>, and gating everything makes the gate meaningless. Producer and auditor are never the same agent. For each class of fact, exactly one file owns it and everyone else derives.</p>
+<h3>Why topic splits fail</h3>
+<p>&quot;One agent on SEO, one on UI&quot; is the intuitive split and it breaks immediately: both end up editing <code>tokens.css</code>. Neither is wrong, and neither can be held responsible. A surface split has no such overlap by construction — which is exactly what makes it checkable.</p>
+<h3>Order of operations</h3>
+<p>Do not start writing charters early; the order is the method.</p>
+<ol>
+<li><strong>Inventory the real tree</strong> — <code>git ls-files | sed &#x27;s|/[^/]*$||&#x27; | sort -u</code>. Report what is actually there before proposing anything.</li>
+<li><strong>Propose the roster</strong> — the smallest set where no two agents share a file. Each needs an id, a class, a one-line remit, and its exact globs. An agent whose surface cannot be stated in globs is not an agent; fold it in.</li>
+<li><strong>Write the surface map</strong> — one Markdown file, one row per agent.</li>
+<li><strong>Wire the guard</strong> — <code>scripts/agent-guard.mjs check</code> proves the map is coherent (no path claimed twice, no path unowned); <code>agent-guard.mjs diff &lt;agent&gt;</code> proves a given diff obeyed it. Both are needed: once the orchestrator commits, the authorship that <code>diff</code> checks is gone, so it has to run while the work is still attributable.</li>
+<li><strong>Write charters last</strong>, in the format in the playbook: why the agent exists, what it must never do, the verification its surface implies, and a six-section return contract.</li>
+</ol>
+<h3>Rules that carry a failure behind them</h3>
+<ul>
+<li><strong>Producer and auditor are never the same agent.</strong> An agent that reviews its own output reliably approves it.</li>
+<li><strong>The orchestrator is not one of the two classes.</strong> It is the sole committer, and giving it a surface makes it a builder that can also merge.</li>
+<li><strong>One file owns each class of fact.</strong> Everything else derives from it, or the two copies diverge and nobody notices which is stale.</li>
+<li><strong>Never remove a shared-core export because it looks unused.</strong> You cannot see the consumers from inside the core. Deprecate, announce, then remove.</li>
+</ul>
+<h3>This repository&#x27;s own log</h3>
+<p><code>docs/DECISION-LOG.md</code> is the live instance of the decision log described in the playbook. When a decision is raised, assign it the next number immediately — before it is answered — and give it lettered options with an explicit recommendation. Never renumber, never reuse a number, and record resolutions in place rather than deleting them.</p>
+<h3>Never</h3>
+<ul>
+<li>Add an agent before the surface it will own exists. The map comes first, the agent second.</li>
+<li>Let two agents hold a write claim on the same path. Overlap resolves itself as a race.</li>
+<li>Hand-edit a generated artifact instead of the source it derives from.</li>
+<li>Skip the guard because the change is small. Small changes are how surfaces drift.</li>
+</ul>
+<h3>References</h3>
+<ul>
+<li><code>references/playbook.md</code> — the full 415-line playbook: surface splitting, the guard, the registry, the decision log, anti-patterns with their failure modes, sizing, multi-repo and shared-core layouts, the charter format, and a day-one checklist.</li>
+<li><code>references/starter-rosters.md</code> — concrete rosters for a mobile-app portfolio, a game portfolio, and a shared core, with producer/auditor pairings.</li>
+<li><code>references/bootstrap-prompt.md</code> — a fill-in-the-blanks prompt for standing this up in a fresh session against a target repo.</li>
+<li><code>scripts/agent-guard.mjs</code> — the executable guard. No dependencies, Node 18+.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/executive/skills/agent-hierarchy/references/bootstrap-prompt.md">references/bootstrap-prompt.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/executive/skills/agent-hierarchy/references/playbook.md">references/playbook.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/executive/skills/agent-hierarchy/references/starter-rosters.md">references/starter-rosters.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/executive/skills/agent-hierarchy/scripts/agent-guard.mjs">scripts/agent-guard.mjs</a></li></ul>
+<h2>More in Office of the CEO</h2>
+<ul class="grid">
+<li class="card"><a href="../ai-research-analyst/">AI research analyst</a><p>Produces executive-level research — market sizing, competitor mapping, trend analysis, and strategic intelligence — grounded in cited sources with the confidence in each claim mad…</p></li>
+<li class="card"><a href="../business-growth-consultant/">Business growth consultant</a><p>Finds the single constraint currently limiting a business&#x27;s growth and the highest-leverage moves against it, rather than producing a list of everything that could be improved.</p></li>
+<li class="card"><a href="../ceo-advisor/">CEO advisor</a><p>Pressure-tests a decision, plan, or idea before it is committed to — surfacing the assumption it rests on, the case against it, and what would have to be true for it to work.</p></li>
+<li class="card"><a href="../chief-executive/">Chief Executive</a><p>Sets direction, allocates capital and attention, and makes the calls no one else can make.</p></li>
+<li class="card"><a href="../company-onboarding/">Company onboarding</a><p>Interviews once about the company and writes a short company profile that every other skill reads, so answers are for this company rather than a generic one.</p></li>
+<li class="card"><a href="../fundraising-and-investor-relations/">Fundraising and investor relations</a><p>Raises capital and manages the relationship afterward — deciding how much and why, understanding what dilution and preferences actually cost, running a process with real competiti…</p></li>
+<li class="card"><a href="../saas-idea-validator/">SaaS idea validator</a><p>Evaluates a software or startup idea against problem, market, competition, monetization, defensibility, and execution, and returns a verdict rather than encouragement.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

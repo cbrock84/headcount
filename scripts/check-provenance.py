@@ -58,6 +58,8 @@ LICENSE_FAMILY_MENTION_GLOBS = (
     ".claude/agents/sources.md",
     "docs/SOURCES.md",
     "plugins/*/skills/*/references/sources.md",
+    # A skill's page lists its cataloged sources by title, the same text as the files above.
+    "docs/skills/*/*/index.html",
 )
 LICENSE_FAMILY_PATTERNS = {r"\bCreative Commons Attribution\b", r"\bMIT License\b",
                            r"\bApache License\b", r"\bBSD \d-Clause\b",

@@ -33,6 +33,10 @@
   <a href="https://cbrock84.github.io/headcount/org-chart.html"><b>Open the interactive org chart</b></a> — search every skill, open a department, jump to the source.
 </p>
 
+<p align="center">
+  <a href="https://cbrock84.github.io/headcount/skills/"><b>Browse the skill directory</b></a> — a page for every skill, with the steps to add it to each tool.
+</p>
+
 An agent organization structured as a company: a chief executive over
 16 departments, 173 skills in total.
 
@@ -483,6 +487,8 @@ docs/GETTING-STARTED.md        install, what to take first, and how to invoke a 
 docs/SOURCES.md                every source in the catalog, and what may be done with it
 docs/USE-CASES.md              situations worked end to end across departments
 docs/org-chart.html            interactive org chart, searchable across every skill
+docs/skills/                   the skill directory site: a generated page per skill and department
+docs/llms.txt, docs/sitemap.xml the catalog as plain links, for language models and crawlers
 docs/index.html                GitHub Pages entry point, redirects to the chart
 ```
 

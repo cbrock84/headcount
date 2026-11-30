@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat modeling: AI skill for Security | Headcount</title>
+<meta name="description" content="Identifies what could go wrong in a system before it is built or changed — the assets worth attacking, the entry points, the trust boundaries, and the controls that actually addre…">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/security/threat-modeling/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Threat modeling: AI skill for Security | Headcount">
+<meta property="og:description" content="Identifies what could go wrong in a system before it is built or changed — the assets worth attacking, the entry points, the trust boundaries, and the controls that actually addre…">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/security/threat-modeling/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/security/threat-modeling/",
+   "url": "https://cbrock84.github.io/headcount/skills/security/threat-modeling/",
+   "headline": "Threat modeling",
+   "name": "Threat modeling",
+   "description": "Identifies what could go wrong in a system before it is built or changed — the assets worth attacking, the entry points, the trust boundaries, and the controls that actually address the realistic threats. Use this when designing a feature or system, when a change touches authentication, data handling, payments, or external input, before a security review, or when deciding which security work is worth doing at all.",
+   "articleSection": "Security",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/security/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/threat-modeling/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Security",
+     "item": "https://cbrock84.github.io/headcount/skills/security/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Threat modeling",
+     "item": "https://cbrock84.github.io/headcount/skills/security/threat-modeling/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Security</a> / Threat modeling</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Threat modeling</h1>
+<p class="lede">Identifies what could go wrong in a system before it is built or changed — the assets worth attacking, the entry points, the trust boundaries, and the controls that actually addre…</p>
+<ul class="facts"><li><a href="../">Security</a></li><li class="mono">threat-modeling</li><li>version 1.1.0</li><li>MIT license</li><li>2 outside sources</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Identifies what could go wrong in a system before it is built or changed — the assets worth attacking, the entry points, the trust boundaries, and the controls that actually address the realistic threats. Use this when designing a feature or system, when a change touches authentication, data handling, payments, or external input, before a security review, or when deciding which security work is worth doing at all.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Security department, with 7 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install security@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/security/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install security@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/security</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/security/skills/threat-modeling</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/threat-modeling/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>Done at design time this is cheap and changes the design. Done after launch it produces a list of things that are expensive to fix, so the timing is most of the value.</p>
+<h3>Four questions, in order</h3>
+<p><strong>1. What are we building?</strong> A diagram of the actual data flow — not the org chart, not the marketing architecture. Components, the data moving between them, and where each store lives. If nobody can draw it, that is the first finding.</p>
+<p>Mark the <strong>trust boundaries</strong>: every point where data crosses from something you control to something you do not, or from one privilege level to another. Almost every real vulnerability lives on a boundary.</p>
+<p><strong>2. What can go wrong?</strong> Walk each boundary and each asset. A usable prompt set:</p>
+<ul>
+<li><strong>Spoofing</strong> — can someone claim to be another user, service, or system?</li>
+<li><strong>Tampering</strong> — can data be modified in transit, at rest, or in the client?</li>
+<li><strong>Repudiation</strong> — can someone deny an action, and would we be able to show otherwise?</li>
+<li><strong>Information disclosure</strong> — what leaks: to other users, to logs, to error messages, to the client bundle?</li>
+<li><strong>Denial of service</strong> — what is unbounded? Uploads, queries, retries, fan-out.</li>
+<li><strong>Elevation of privilege</strong> — can a user reach data or actions belonging to another tenant, role, or account?</li>
+</ul>
+<p>Two that catch more real bugs than the classic list: <strong>what does the client enforce that the server does not</strong>, and <strong>what happens on the second attempt</strong> — replay, race, and double-submit.</p>
+<p><strong>3. What are we going to do about it?</strong> For each realistic threat: mitigate, transfer, avoid, or accept. Accepting is legitimate; accepting silently is not.</p>
+<p>Prioritize by attacker effort against impact, not by how alarming it sounds. A trivially exploitable tenant-isolation bug outranks a theoretical timing attack every time.</p>
+<p><strong>4. Did we do a good job?</strong> Re-check the model when the design changes. A threat model that describes last quarter&#x27;s architecture is worse than none, because it produces false confidence.</p>
+<h3>Scoping</h3>
+<p>Model per feature or per boundary, not per system. A whole-system model is too big to finish and too vague to act on.</p>
+<p>Timebox it. An hour on a specific feature with the engineers who will build it beats a week-long exercise producing a document nobody reads.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Never</h3>
+<ul>
+<li>Model the system as designed rather than as built. Ask what actually got shipped.</li>
+<li>Assume internal traffic is trusted. That assumption is what turns one compromised service into an incident.</li>
+<li>Accept &quot;the framework handles that&quot; without checking that it is configured to.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/threat-modeling/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/threat-modeling/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> <span class="by">The MITRE Corporation</span><p>The shared vocabulary for adversary tactics and techniques — what to name a behavior so a detection, a threat model and an incident report refer to the same thing.</p></li>
+<li><a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a> <span class="by">OWASP Foundation</span><p>The application-security risk categories a customer questionnaire or a pen-test report will be organized around.</p></li>
+</ul>
+<h2>More in Security</h2>
+<ul class="grid">
+<li class="card"><a href="../access-and-identity/">Access and identity</a><p>Designs and audits who can reach what — authentication, authorization models, privileged access, service credentials, and joiner-mover-leaver process.</p></li>
+<li class="card"><a href="../chief-information-security-officer/">Chief Information Security Officer</a><p>Owns the security posture of the organization — architecture, program strategy, risk acceptance, incident command, and the authority to stop work that creates unacceptable exposure.</p></li>
+<li class="card"><a href="../data-protection-and-encryption/">Data protection and encryption</a><p>Protects data itself rather than the systems around it — classifying what you hold, encrypting in transit and at rest and understanding what each actually defends against, managin…</p></li>
+<li class="card"><a href="../detection-and-monitoring/">Detection and monitoring</a><p>Builds the capability to notice an attack in progress — deciding what to log and retain, centralizing it somewhere tamper-resistant, writing detections that fire on attacker behav…</p></li>
+<li class="card"><a href="../incident-response/">Incident response</a><p>Runs a security incident from detection to closure — triage, containment, investigation, communication, and the review afterward.</p></li>
+<li class="card"><a href="../security-architecture-review/">Security architecture review</a><p>Reviews a design or change for security before it ships — authentication and authorization, data handling, secrets, dependencies, and the secure-development practices around it.</p></li>
+<li class="card"><a href="../vulnerability-management/">Vulnerability management</a><p>Runs the loop from discovering a weakness to confirming it is fixed — scanning, triage, prioritization by real exploitability, remediation tracking, and patch policy.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

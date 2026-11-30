@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support operations: AI skill for Customer Experience | Headcount</title>
+<meta name="description" content="Designs and runs the support function — channels, queues, routing, staffing, service levels, quality, and the metrics that show whether it is working.">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/customer-experience/support-operations/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Support operations: AI skill for Customer Experience | Headcount">
+<meta property="og:description" content="Designs and runs the support function — channels, queues, routing, staffing, service levels, quality, and the metrics that show whether it is working.">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/customer-experience/support-operations/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/customer-experience/support-operations/",
+   "url": "https://cbrock84.github.io/headcount/skills/customer-experience/support-operations/",
+   "headline": "Support operations",
+   "name": "Support operations",
+   "description": "Designs and runs the support function — channels, queues, routing, staffing, service levels, quality, and the metrics that show whether it is working. Use this to set up or fix support operations, choose channels, size a team, set or renegotiate service levels, reduce cost per contact, diagnose long queues or poor quality, or decide what to automate.",
+   "articleSection": "Customer Experience",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/customer-experience/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/customer-experience/skills/support-operations/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Customer Experience",
+     "item": "https://cbrock84.github.io/headcount/skills/customer-experience/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Support operations",
+     "item": "https://cbrock84.github.io/headcount/skills/customer-experience/support-operations/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Customer Experience</a> / Support operations</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Support operations</h1>
+<p class="lede">Designs and runs the support function — channels, queues, routing, staffing, service levels, quality, and the metrics that show whether it is working.</p>
+<ul class="facts"><li><a href="../">Customer Experience</a></li><li class="mono">support-operations</li><li>version 1.1.0</li><li>MIT license</li><li>3 outside sources</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Designs and runs the support function — channels, queues, routing, staffing, service levels, quality, and the metrics that show whether it is working. Use this to set up or fix support operations, choose channels, size a team, set or renegotiate service levels, reduce cost per contact, diagnose long queues or poor quality, or decide what to automate.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Customer Experience department, with 6 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install customer-experience@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/customer-experience/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install customer-experience@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/customer-experience</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/customer-experience/skills/support-operations</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/customer-experience/skills/support-operations/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<h3>Understand demand before designing supply</h3>
+<p>Categorize a real sample of recent contacts — a few hundred, read individually, not a report. Almost every support operation finds the same shape: a small number of causes generating most of the volume, and most of those are preventable rather than answerable.</p>
+<p>That analysis decides everything downstream. Staffing to demand you have not examined means staffing to demand you could have eliminated.</p>
+<h3>The hierarchy of handling</h3>
+<p>In order of cost, cheapest first. Push volume up this list rather than getting faster at the bottom:</p>
+<ol>
+<li><strong>Eliminate</strong> — fix the product defect or confusing flow generating the contact.</li>
+<li><strong>Deflect</strong> — answer it in the interface at the moment of confusion, not in a help center nobody visits.</li>
+<li><strong>Self-serve</strong> — findable documentation for people who go looking.</li>
+<li><strong>Automate</strong> — genuine resolution of routine requests, not a bot that stalls people before a human.</li>
+<li><strong>Assist</strong> — a person.</li>
+</ol>
+<p>Most support improvement programs work on level 5 exclusively, because it is the visible one.</p>
+<h3>Channels</h3>
+<p>Pick by what the work needs, not by what is fashionable. Asynchronous channels are cheaper and better for anything requiring investigation. Synchronous channels are worth their cost for urgency, high-value accounts, and anything where a customer is stuck mid-task.</p>
+<p>Every channel you open must be staffed to its expectation. An unstaffed live-chat widget is worse than no chat.</p>
+<h3>Service levels</h3>
+<p>Set by severity and customer tier, published internally, and — this is the part usually missing — <strong>checked against actual capacity before being promised</strong>. A commitment the staffing cannot meet is a commitment to fail visibly.</p>
+<p>Measure first response and time to resolution separately. They have different causes: first response is a staffing problem, resolution is usually a product or escalation problem.</p>
+<h3>Metrics that mean something</h3>
+<ul>
+<li><strong>Contacts per active customer</strong>, trending. The only metric that captures whether the product is getting better rather than the team getting faster.</li>
+<li><strong>First-contact resolution</strong> — reopens are the honest signal.</li>
+<li><strong>Backlog age distribution</strong>, not average age. Averages hide the tickets rotting at the back, and those are the ones that become complaints.</li>
+<li><strong>Customer-effort</strong>, asked at resolution.</li>
+</ul>
+<p>Be careful with time-to-close and volume handled. Both are easily gamed and both reward closing over solving.</p>
+<h3>Staffing</h3>
+<p>Size to peak-hour concurrency, not to daily volume — queues form in hours, not days. Model the shrinkage honestly: training, breaks, meetings, leave. A plan assuming full utilization understaffs by a wide margin and then blames the team.</p>
+<h3>Quality</h3>
+<p>Review a sample of resolved contacts against a rubric agreed with the team, and coach against it. Reviewing only escalations trains for defense rather than quality.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Tooling</h3>
+<p>Ticketing: Zendesk, Freshdesk, Intercom, Front, Help Scout, and similar; Jira Service Management where support and engineering work one queue.</p>
+<p>Knowledge base: usually the ticketing tool&#x27;s own, or Confluence, Notion, or Guru.</p>
+<p>Quality review and workforce management — Klaus, Assembled, and similar — start paying off once you staff shifts rather than a team. Before that they are overhead.</p>
+<h3>Never</h3>
+<ul>
+<li>Staff to average volume. Support arrives in peaks.</li>
+<li>Publish a service level you have not staffed to meet.</li>
+<li>Manage on handle time. It optimizes for closing tickets, not for solving problems.</li>
+<li>Let a repeat driver stay a support problem. Route it to whoever owns the cause.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/customer-experience/skills/support-operations/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/customer-experience/skills/support-operations/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section2511&amp;num=0&amp;edition=prelim">18 U.S.C. 2511 — interception of communications</a> <span class="by">US Congress, via the Office of the Law Revision Counsel</span><p>The federal one-party-consent floor for recording a call, and the criminal exposure for recording without it. It settles only the floor: several states require all-party consent, and there is no free authoritative single document for that matrix — it must be looked up per state.</p></li>
+<li><a href="https://www.pcisecuritystandards.org/document_library/">PCI Data Security Standard</a> <span class="by">PCI Security Standards Council</span><p>Whether a support agent may take a card number by phone, whether that call may be recorded, and what must happen to card data in ticket attachments and screen shares. Assessed by a qualified assessor, so genuinely dispositive.</p></li>
+<li><a href="https://www.plainlanguage.gov/guidelines/">Federal Plain Language Guidelines</a> <span class="by">Plain Language Action and Information Network</span><p>What counts as plain language in user-facing writing — audience-first structure, active voice, short sections. Backed by statute for federal agencies, and the only free normative writing standard that is not one author&#x27;s style preference.</p></li>
+</ul>
+<h2>More in Customer Experience</h2>
+<ul class="grid">
+<li class="card"><a href="../chief-customer-officer/">Chief Customer Officer</a><p>Owns the customer&#x27;s experience after the sale — support, success, escalation, and the feedback loop back into product.</p></li>
+<li class="card"><a href="../customer-onboarding-and-implementation/">Customer onboarding and implementation</a><p>Takes a new customer from signature to working — setting a definition of live that both sides agreed before the contract was signed, planning and staffing the implementation, runn…</p></li>
+<li class="card"><a href="../customer-success-management/">Customer success management</a><p>Runs the ongoing relationship with accounts after the sale — segmenting coverage against account value, building a health score that predicts rather than describes, running review…</p></li>
+<li class="card"><a href="../escalation-management/">Escalation management</a><p>Handles customer situations that have exceeded normal support — severity assessment, incident communication, executive escalation, and recovering a relationship after a failure.</p></li>
+<li class="card"><a href="../self-service-and-knowledge/">Self-service and knowledge</a><p>Builds the help center, in-product guidance, and knowledge base that let customers resolve problems without contacting anyone — content, findability, maintenance, and deflection m…</p></li>
+<li class="card"><a href="../voice-of-customer/">Voice of customer</a><p>Builds the loop from what customers say to what gets changed — collecting feedback, distinguishing signal from noise, routing it to owners, and closing the loop back to the custom…</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

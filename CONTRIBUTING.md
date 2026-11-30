@@ -57,7 +57,7 @@ Every check CI runs, in one script — the workflow calls this same file, so the
 | Surface map | Every tracked path has exactly one owner |
 | Skill frontmatter | `name` equals the directory name, lowercase-hyphenated, unique, description substantial |
 | Provenance | No license headers, copyright notices, license-named files, or font assets |
-| Generated docs | README, social card and org chart match the tree |
+| Generated docs | README, social card, org chart and skill directory site match the tree |
 | Skill references | Every `department:skill` mentioned in the docs or in a skill body resolves |
 | US English spelling | No British spellings, by exact word form |
 | `## Never` blocks | Bullets inside one block agree on terminal punctuation |

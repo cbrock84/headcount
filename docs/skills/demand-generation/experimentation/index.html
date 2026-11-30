@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimentation: AI skill for Demand Generation | Headcount</title>
+<meta name="description" content="Designs, runs, and reads A/B tests and growth experiments — hypothesis, sample size, duration, and honest interpretation.">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/demand-generation/experimentation/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Experimentation: AI skill for Demand Generation | Headcount">
+<meta property="og:description" content="Designs, runs, and reads A/B tests and growth experiments — hypothesis, sample size, duration, and honest interpretation.">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/demand-generation/experimentation/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/demand-generation/experimentation/",
+   "url": "https://cbrock84.github.io/headcount/skills/demand-generation/experimentation/",
+   "headline": "Experimentation",
+   "name": "Experimentation",
+   "description": "Designs, runs, and reads A/B tests and growth experiments — hypothesis, sample size, duration, and honest interpretation. Use this to plan a test, judge whether a result is real, build an experimentation program, decide what to test next, or diagnose why tests keep producing inconclusive or non-replicating results.",
+   "articleSection": "Demand Generation",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/demand-generation/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/demand-generation/skills/experimentation/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Demand Generation",
+     "item": "https://cbrock84.github.io/headcount/skills/demand-generation/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Experimentation",
+     "item": "https://cbrock84.github.io/headcount/skills/demand-generation/experimentation/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Demand Generation</a> / Experimentation</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Experimentation</h1>
+<p class="lede">Designs, runs, and reads A/B tests and growth experiments — hypothesis, sample size, duration, and honest interpretation.</p>
+<ul class="facts"><li><a href="../">Demand Generation</a></li><li class="mono">experimentation</li><li>version 1.1.0</li><li>MIT license</li><li>2 outside sources</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Designs, runs, and reads A/B tests and growth experiments — hypothesis, sample size, duration, and honest interpretation. Use this to plan a test, judge whether a result is real, build an experimentation program, decide what to test next, or diagnose why tests keep producing inconclusive or non-replicating results.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Demand Generation department, with 11 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install demand-generation@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/demand-generation/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install demand-generation@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/demand-generation</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/demand-generation/skills/experimentation</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/demand-generation/skills/experimentation/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>Most A/B testing programs produce confident conclusions from insufficient data. The discipline is almost entirely in what you do before launch.</p>
+<h3>Before running</h3>
+<ul>
+<li><strong>Hypothesis with a mechanism.</strong> &quot;Moving the pricing table above the fold will raise trial starts, because visitors currently leave before seeing pricing.&quot; Not &quot;let&#x27;s try a green button.&quot;</li>
+<li><strong>One primary metric</strong>, chosen in advance. Secondary metrics are context, never the verdict.</li>
+<li><strong>Sample size calculated in advance</strong>, from your baseline rate and the smallest lift that would change a decision. If the required sample is unreachable, do not run the test — decide by judgment and say so.</li>
+<li><strong>Duration set in advance</strong>, covering at least one full weekly cycle, and two if the buying cycle is long.</li>
+<li><strong>Guardrail metrics</strong> that would make you reject a win: refunds, support volume, downstream retention.</li>
+</ul>
+<h3>While running</h3>
+<p>Do not look at results and act on them mid-flight. Peeking and stopping at significance is the single most common way to generate false positives, and it is very effective at it.</p>
+<p>Check only that the test is running correctly — even split, no broken variant, tracking firing.</p>
+<h3>Reading</h3>
+<ul>
+<li><strong>At the pre-set duration</strong>, not before, and not extended because it is nearly significant. Extending until significance manufactures it.</li>
+<li><strong>Significance is not size.</strong> A statistically significant 0.3% lift may not be worth shipping.</li>
+<li><strong>Inconclusive is a real result</strong> and the most common one. It means the change did not matter enough to detect, which is useful.</li>
+<li><strong>Check the guardrails</strong> before declaring a win.</li>
+<li><strong>Segment afterward for hypotheses only</strong>, never for verdicts. Slice enough ways and something is always significant.</li>
+</ul>
+<h3>Program level</h3>
+<p>Test where the traffic and the leverage are. Most sites can only run a handful of adequately powered tests a year — spend them on structural questions, not button colors.</p>
+<p>Keep a log of every test: hypothesis, result, decision. Without it, teams re-run the same tests every eighteen months and re-learn the same things.</p>
+<h3>Calculator</h3>
+<p><code>scripts/sample_size.py</code> gives the visitors needed per variant for a conversion test and the weeks it must run, rounded up to whole weeks. Where you can run code, run it with the person&#x27;s numbers and quote its output, instead of doing the arithmetic in prose:</p>
+<pre><code>python3 scripts/sample_size.py --baseline 0.10 --relative-lift 0.10 --daily-visitors 4000</code></pre>
+<p>Where you cannot run code, open the script, follow the same steps, and say the figures were worked by hand. Run it with <code>--help</code> for every input.</p>
+<p>Run it before the test starts and write the result into the plan. The lift you enter is the smallest one worth acting on, not the one you hope for; a smaller true effect needs a larger sample than the script reported.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Tooling</h3>
+<p>Client-side and web testing: Optimizely, VWO, AB Tasty, and similar. Warehouse- or product-native: GrowthBook, Statsig, Eppo, PostHog, and similar — these compute against your own event data, which is what you want once the metric definitions matter.</p>
+<p>Feature flags are the server-side path to the same thing: LaunchDarkly, Unleash, Split, and similar. Running an experiment behind a flag you already use for release control is cheaper than adding a second system, and <code>technology:release-and-deployment</code> covers the release side of it.</p>
+<p>No tool fixes an underpowered test. The platform reports a result either way, which is exactly the risk.</p>
+<h3>Never</h3>
+<ul>
+<li>Stop a test because it reached significance early. Peeking until it looks conclusive manufactures the result.</li>
+<li>Run a test that cannot reach adequate sample size in a reasonable window. Ship the change on judgment instead and say so.</li>
+<li>Change more than one variable and attribute the outcome to the one you liked.</li>
+<li>Count a flat result as a failure. A well-run test that rules out a plausible idea has bought information.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/demand-generation/skills/experimentation/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/demand-generation/skills/experimentation/references/sources.md">references/sources.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/demand-generation/skills/experimentation/scripts/sample_size.py">scripts/sample_size.py</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/">Guide to PECR: cookies and similar technologies</a> <span class="by">UK Information Commissioner&#x27;s Office</span><p>Which trackers are strictly necessary and therefore exempt from consent, and which are not. Analytics, A/B testing and personalization are addressed by name, which is where most internal arguments about test tooling end.</p></li>
+<li><a href="https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf">ASA Statement on Statistical Significance and P-Values</a> <span class="by">American Statistical Association</span><p>What a p-value does and does not mean. It settles the most common error in marketing experimentation, which is reading a test that crossed ninety-five percent as a result.</p></li>
+</ul>
+<h2>More in Demand Generation</h2>
+<ul class="grid">
+<li class="card"><a href="../account-based-marketing/">Account-based marketing</a><p>Concentrates marketing and sales effort on a named set of accounts rather than on volume — qualifying whether the model fits your economics at all, building the account list and t…</p></li>
+<li class="card"><a href="../ai-search-optimization/">AI search optimization</a><p>Optimizes for AI assistants and AI-generated answers — being retrievable, being cited, and being represented accurately when a model answers on your behalf.</p></li>
+<li class="card"><a href="../app-store-optimization/">App store optimization</a><p>Improves visibility and conversion in the App Store and Google Play — metadata, keywords, screenshots, ratings, and the listing experience that turns an impression into an install.</p></li>
+<li class="card"><a href="../landing-page-cro-expert/">Landing page CRO</a><p>Audits and rewrites landing pages, homepages, and sales pages to increase conversion — diagnosing why a page is not converting, rewriting headlines, hero copy and calls to action,…</p></li>
+<li class="card"><a href="../lead-capture/">Lead capture</a><p>Converts anonymous traffic into known contacts — lead magnets, gated content, free tools, popups, and the forms behind them.</p></li>
+<li class="card"><a href="../lifecycle-messaging/">Lifecycle messaging</a><p>Designs automated email and SMS programs — welcome and onboarding sequences, nurture, re-engagement, transactional messaging, and the timing and segmentation behind them.</p></li>
+<li class="card"><a href="../listing-distribution/">Listing distribution</a><p>Gets a product listed where buyers and crawlers look — directories, marketplaces, review sites, comparison pages, and aggregators.</p></li>
+<li class="card"><a href="../marketing-analytics/">Marketing analytics</a><p>Sets up, audits, and reports on marketing measurement — tracking plans, event schemas, attribution models, and the dashboards built on them.</p></li>
+<li class="card"><a href="../paid-advertising/">Paid advertising</a><p>Plans, runs, and optimizes paid acquisition across search, social, and display — account structure, targeting, creative, bidding, budget, and the analysis that says whether to sca…</p></li>
+<li class="card"><a href="../programmatic-seo/">Programmatic SEO</a><p>Builds large sets of search-targeted pages from a template and a dataset — the location, comparison, integration, and use-case pages that capture long-tail demand at scale.</p></li>
+<li class="card"><a href="../seo-strategy/">SEO strategy</a><p>Audits and improves organic search performance — technical health, site architecture, internal linking, structured data, and the content decisions that determine what can rank.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

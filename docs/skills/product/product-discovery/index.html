@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product discovery: AI skill for Product | Headcount</title>
+<meta name="description" content="Finds out whether a problem is real and a solution would work, before building it — recruiting the right people, interviewing without leading them, separating what users say from…">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/product/product-discovery/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Product discovery: AI skill for Product | Headcount">
+<meta property="og:description" content="Finds out whether a problem is real and a solution would work, before building it — recruiting the right people, interviewing without leading them, separating what users say from…">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/product/product-discovery/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/product/product-discovery/",
+   "url": "https://cbrock84.github.io/headcount/skills/product/product-discovery/",
+   "headline": "Product discovery",
+   "name": "Product discovery",
+   "description": "Finds out whether a problem is real and a solution would work, before building it — recruiting the right people, interviewing without leading them, separating what users say from what they do, naming the riskiest assumption and testing that one first, and reaching a decision rather than a summary. Use this to validate a problem, test an idea cheaply, decide whether to build something, or fix a discovery process that keeps confirming what the team already believed.",
+   "articleSection": "Product",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/product/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/product/skills/product-discovery/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Product",
+     "item": "https://cbrock84.github.io/headcount/skills/product/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Product discovery",
+     "item": "https://cbrock84.github.io/headcount/skills/product/product-discovery/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Product</a> / Product discovery</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Product discovery</h1>
+<p class="lede">Finds out whether a problem is real and a solution would work, before building it — recruiting the right people, interviewing without leading them, separating what users say from…</p>
+<ul class="facts"><li><a href="../">Product</a></li><li class="mono">product-discovery</li><li>version 1.1.0</li><li>MIT license</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Finds out whether a problem is real and a solution would work, before building it — recruiting the right people, interviewing without leading them, separating what users say from what they do, naming the riskiest assumption and testing that one first, and reaching a decision rather than a summary. Use this to validate a problem, test an idea cheaply, decide whether to build something, or fix a discovery process that keeps confirming what the team already believed.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Product department, with 10 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install product@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/product/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install product@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/product</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/product/skills/product-discovery</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/product/skills/product-discovery/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>Discovery is how you find out you were wrong while it is still cheap. A process that never kills anything is not discovery, it is a preparation ritual with research attached.</p>
+<h3>Start from the assumption that would sink this if it were false</h3>
+<p>Every idea rests on a stack: that the problem exists, that people care enough to change what they do, that your approach solves it, that they would pay, that you can build and deliver it. They are not equally uncertain, and testing them in order of comfort is how teams spend six weeks confirming the safe one.</p>
+<p>Write the assumptions down, mark the one that would be most damaging to be wrong about, and test that one first. Usually it is the second: the problem is real, and people are living with it comfortably enough not to move.</p>
+<h3>Recruit the people who have the problem, not the people who are easy to reach</h3>
+<p>Interviewing your friendliest customers produces reliable encouragement. Talk to people who churned, people who evaluated and chose something else, and people who solved it another way — those three groups carry most of the information.</p>
+<p>Five to eight conversations in a segment usually exhausts the new material. If you are still hearing new things at eight, the segment is too broad.</p>
+<h3>Interview about the past, not about the future</h3>
+<p>People are poor at predicting their own behavior and generous when asked to react to an idea. They are reliable narrators of what they actually did.</p>
+<ul>
+<li><strong>Ask about the last time it happened.</strong> What triggered it, what they tried, what it cost them, what they did instead.</li>
+<li><strong>Follow the workaround.</strong> A spreadsheet someone maintains by hand every week is stronger evidence of a real problem than any amount of enthusiasm about a proposed feature.</li>
+<li><strong>Do not describe your solution until the end</strong>, and treat everything said after that point as weaker evidence.</li>
+<li><strong>Silence is a tool.</strong> Most of the useful material arrives after the pause you were tempted to fill.</li>
+</ul>
+<p><strong>&quot;Would you use this?&quot; and &quot;would you pay for this?&quot; produce answers that do not predict anything.</strong> What predicts is whether they have already spent money or time on the problem.</p>
+<h3>Weigh what people do over what they say</h3>
+<p>Rank evidence honestly: what they have paid for, what they have built themselves, what they do in an unprompted usage log, what they say in an interview, what they say in a survey. A prototype someone tries in front of you sits high on that list; an enthusiastic reaction to a mockup sits low.</p>
+<h3>Test with the cheapest thing that could produce a real signal</h3>
+<p>Match the artifact to the assumption. Demand risk is testable with a landing page or a sales conversation, usability risk with a rough prototype, feasibility with a spike. Building a working version to test whether anyone wants it is the expensive way to answer the cheap question.</p>
+<p>Define the outcome that would change your mind before you run it. A test with no failing threshold is a demonstration.</p>
+<h3>End with a decision</h3>
+<p>Discovery output is build, do not build, or a specific next test — not a deck of themes. Write what you learned, what you still do not know, and what you are doing about it, and keep the record of the ideas you killed and why. That record is what stops the same idea returning every six months.</p>
+<h3>Never</h3>
+<ul>
+<li>Test the assumption you are most confident about first.</li>
+<li>Ask whether someone would use a thing instead of what they did last time it came up.</li>
+<li>Recruit only from customers who already like you.</li>
+<li>Run a test with no threshold that would have counted as failure.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/product/skills/product-discovery/references/departments.md">references/departments.md</a></li></ul>
+<h2>More in Product</h2>
+<ul class="grid">
+<li class="card"><a href="../brand-identity/">Brand identity</a><p>Defines and applies visual brand — logo usage, palette, typography, imagery direction, and the guidelines that keep expression consistent across product and marketing surfaces.</p></li>
+<li class="card"><a href="../chief-product-officer/">Chief Product Officer</a><p>Owns what gets built and why: product strategy, roadmap, discovery, user experience, and the definition of success for each release.</p></li>
+<li class="card"><a href="../design-styles/">Design styles</a><p>Applies a deliberate visual direction to an interface — minimalist editorial, industrial utilitarian, or high-polish commercial — each with its own type scale, palette behavior, s…</p></li>
+<li class="card"><a href="../design-system/">Design system</a><p>Builds and maintains the design system a product is assembled from — tokens for color, type, spacing and elevation, component contracts, and the rules that keep them coherent as t…</p></li>
+<li class="card"><a href="../interface-craft/">Interface craft</a><p>Raises the visual and interaction quality of an interface — layout, hierarchy, type, spacing, density, and the details that separate a considered product from a generic one.</p></li>
+<li class="card"><a href="../interface-redesign/">Interface redesign</a><p>Upgrades an existing interface to a higher standard without rebuilding it — auditing what is there, identifying what reads as generic or unfinished, and sequencing changes by impa…</p></li>
+<li class="card"><a href="../presentation-design/">Presentation design</a><p>Designs slide decks and one-pagers that carry an argument rather than decorate one — deck structure, headlines that state the takeaway, charts that make a single point, and the di…</p></li>
+<li class="card"><a href="../product-requirements/">Product requirements</a><p>Writes down what is being built so a team can build it and know when they are done — problem and success measure before solution, scope stated by exclusion, user-visible behavior…</p></li>
+<li class="card"><a href="../ux-product-auditor/">UX and product auditor</a><p>Audits a website, app, onboarding flow, or design for usability, conversion, and product problems, tying every finding to a business outcome and a severity.</p></li>
+<li class="card"><a href="../visual-reference-generation/">Visual reference generation</a><p>Produces design reference imagery before implementation — screen concepts, layout directions, and flows for web or mobile that make a verbal brief concrete enough to argue with.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

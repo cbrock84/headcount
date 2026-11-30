@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product requirements: AI skill for Product | Headcount</title>
+<meta name="description" content="Writes down what is being built so a team can build it and know when they are done — problem and success measure before solution, scope stated by exclusion, user-visible behavior…">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/product/product-requirements/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Product requirements: AI skill for Product | Headcount">
+<meta property="og:description" content="Writes down what is being built so a team can build it and know when they are done — problem and success measure before solution, scope stated by exclusion, user-visible behavior…">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/product/product-requirements/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/product/product-requirements/",
+   "url": "https://cbrock84.github.io/headcount/skills/product/product-requirements/",
+   "headline": "Product requirements",
+   "name": "Product requirements",
+   "description": "Writes down what is being built so a team can build it and know when they are done — problem and success measure before solution, scope stated by exclusion, user-visible behavior including the states everyone forgets, acceptance criteria someone can test, and the open questions named rather than buried. Use this to write a specification, review one that is causing rework, or work out why a delivered feature technically matched the request and still was not what anyone wanted.",
+   "articleSection": "Product",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/product/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/product/skills/product-requirements/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Product",
+     "item": "https://cbrock84.github.io/headcount/skills/product/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Product requirements",
+     "item": "https://cbrock84.github.io/headcount/skills/product/product-requirements/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Product</a> / Product requirements</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Product requirements</h1>
+<p class="lede">Writes down what is being built so a team can build it and know when they are done — problem and success measure before solution, scope stated by exclusion, user-visible behavior…</p>
+<ul class="facts"><li><a href="../">Product</a></li><li class="mono">product-requirements</li><li>version 1.1.0</li><li>MIT license</li><li>7 outside sources</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Writes down what is being built so a team can build it and know when they are done — problem and success measure before solution, scope stated by exclusion, user-visible behavior including the states everyone forgets, acceptance criteria someone can test, and the open questions named rather than buried. Use this to write a specification, review one that is causing rework, or work out why a delivered feature technically matched the request and still was not what anyone wanted.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Product department, with 10 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install product@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/product/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install product@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/product</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/product/skills/product-requirements</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/product/skills/product-requirements/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>A specification exists to prevent expensive rediscovery — of decisions already made, of scope already agreed, and of the edge cases that are found either now on a page or later in production.</p>
+<h3>Lead with the problem and the number, not the solution</h3>
+<p>Open with who has the problem, what it costs them today, and what you expect to change if this ships — expressed as a measure with a target and a date. A document that starts with a solution invites the team to optimize the wrong thing and gives you no way to tell afterward whether it worked.</p>
+<p><strong>Decide the success measure before building, not at launch.</strong> A number chosen afterward is chosen to be met.</p>
+<h3>State scope by exclusion</h3>
+<p>Everyone reads what is in scope and assumes the rest is coming. An explicit &quot;not in this&quot; list is the cheapest thing in the document and prevents most scope arguments — including the ones that arrive as clarifications rather than as requests.</p>
+<p>Say what is deferred versus what is rejected. Those are different, and conflating them means the rejected thing comes back.</p>
+<h3>Describe behavior, not implementation</h3>
+<p>Write what the user experiences and what the system guarantees. Leave the how to the people who will own it — a specification that dictates implementation gets a worse implementation and blurs who is accountable for it.</p>
+<p><strong>The states nobody writes down are where the rework comes from.</strong> Empty, loading, error, partial, permission-denied, offline, and the first-run case with no data. Also: what happens to records that already exist, what happens at the limits, and what happens when two people do it at once. Most &quot;that wasn&#x27;t what I meant&quot; traces back to one of these.</p>
+<h3>Make acceptance criteria testable</h3>
+<p>Each one should be a statement someone can evaluate as true or false without asking you. &quot;Fast&quot; and &quot;intuitive&quot; are not criteria; a response-time budget and a task someone completes unaided are.</p>
+<p>If a criterion cannot be tested, it is either a principle — say so and move it — or it is not finished being thought about.</p>
+<h3>Name the open questions and who owns them</h3>
+<p>Every specification has unknowns. Listing them, with an owner and a date needed by, is what separates a document that is honestly incomplete from one that is quietly wrong. Buried uncertainty gets resolved by whoever hits it first, usually at the least convenient moment and without anyone noticing a decision was made.</p>
+<h3>Keep it alive, or state that it is frozen</h3>
+<p>A specification that diverges from what was built becomes a trap for the next person. Either update it as decisions change, or mark it as-of-a-date and point at wherever the truth now lives. The worst outcome is a document that looks current and is not.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Never</h3>
+<ul>
+<li>Open with a solution and leave the problem implied.</li>
+<li>Ship a specification with no explicit out-of-scope list.</li>
+<li>Write an acceptance criterion that requires asking you whether it passed.</li>
+<li>Leave an unresolved question inside the body where it reads as a decision.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/product/skills/product-requirements/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/product/skills/product-requirements/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312">Children&#x27;s Online Privacy Protection Rule, 16 CFR 312</a> <span class="by">US Federal Trade Commission</span><p>Whether a property counts as directed to children, and therefore whether behavioral advertising, retargeting pixels or lead capture may run on it at all.</p></li>
+<li><a href="https://www.ecfr.gov/current/title-36/subtitle-B/chapter-XI/part-1194">36 CFR Part 1194 — Section 508 information and communication technology standards</a> <span class="by">US Access Board</span><p>What a product must satisfy to be lawfully procurable by a US federal agency. This decides a public-sector deal rather than expressing a design preference, which is why it reaches sales as often as engineering.</p></li>
+<li><a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf">EN 301 549 — accessibility requirements for ICT products and services</a> <span class="by">ETSI</span><p>The requirement set an EU public-sector buyer measures against, including non-web software, documents and hardware that the web guidelines do not cover. Which version is legally operative depends on what the Official Journal currently cites — check before relying on a newer one.</p></li>
+<li><a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section8403&amp;num=0&amp;edition=prelim">15 U.S.C. 8403 — Restore Online Shoppers&#x27; Confidence Act</a> <span class="by">US Congress, via the Office of the Law Revision Counsel</span><p>Whether an online auto-renewal offer is lawful — clear disclosure of material terms before billing, express informed consent, and a simple cancellation mechanism. This area has seen rules issued and struck down, so cite the statute rather than a rule summary.</p></li>
+<li><a href="https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?division=7.&amp;chapter=1.&amp;part=3.&amp;lawCode=BPC&amp;article=9.">California Automatic Renewal Law, Business and Professions Code 17600-17606</a> <span class="by">California Legislative Counsel</span><p>The concrete cancellation obligations a subscription business actually has to meet, because California&#x27;s requirements are stricter than the federal floor and apply to any California customer — which in practice makes them the binding ones.</p></li>
+<li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/">Age Appropriate Design Code</a> <span class="by">UK Information Commissioner&#x27;s Office</span><p>What default settings, nudges and profiling are permissible in a service likely to be used by children. A statutory code, so it settles whether onboarding may default a toggle on.</p></li>
+<li><a href="https://cldr.unicode.org/">Unicode Common Locale Data Repository</a> <span class="by">Unicode Consortium</span><p>Correct date, number, currency, name-order, plural and sort behavior for a locale. Settles how something should render in a given language with data rather than guesswork, and every platform&#x27;s internationalization library derives from it.</p></li>
+</ul>
+<h2>More in Product</h2>
+<ul class="grid">
+<li class="card"><a href="../brand-identity/">Brand identity</a><p>Defines and applies visual brand — logo usage, palette, typography, imagery direction, and the guidelines that keep expression consistent across product and marketing surfaces.</p></li>
+<li class="card"><a href="../chief-product-officer/">Chief Product Officer</a><p>Owns what gets built and why: product strategy, roadmap, discovery, user experience, and the definition of success for each release.</p></li>
+<li class="card"><a href="../design-styles/">Design styles</a><p>Applies a deliberate visual direction to an interface — minimalist editorial, industrial utilitarian, or high-polish commercial — each with its own type scale, palette behavior, s…</p></li>
+<li class="card"><a href="../design-system/">Design system</a><p>Builds and maintains the design system a product is assembled from — tokens for color, type, spacing and elevation, component contracts, and the rules that keep them coherent as t…</p></li>
+<li class="card"><a href="../interface-craft/">Interface craft</a><p>Raises the visual and interaction quality of an interface — layout, hierarchy, type, spacing, density, and the details that separate a considered product from a generic one.</p></li>
+<li class="card"><a href="../interface-redesign/">Interface redesign</a><p>Upgrades an existing interface to a higher standard without rebuilding it — auditing what is there, identifying what reads as generic or unfinished, and sequencing changes by impa…</p></li>
+<li class="card"><a href="../presentation-design/">Presentation design</a><p>Designs slide decks and one-pagers that carry an argument rather than decorate one — deck structure, headlines that state the takeaway, charts that make a single point, and the di…</p></li>
+<li class="card"><a href="../product-discovery/">Product discovery</a><p>Finds out whether a problem is real and a solution would work, before building it — recruiting the right people, interviewing without leading them, separating what users say from…</p></li>
+<li class="card"><a href="../ux-product-auditor/">UX and product auditor</a><p>Audits a website, app, onboarding flow, or design for usability, conversion, and product problems, tying every finding to a business outcome and a severity.</p></li>
+<li class="card"><a href="../visual-reference-generation/">Visual reference generation</a><p>Produces design reference imagery before implementation — screen concepts, layout directions, and flows for web or mobile that make a verbal brief concrete enough to argue with.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

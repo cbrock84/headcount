@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detection and monitoring: AI skill for Security | Headcount</title>
+<meta name="description" content="Builds the capability to notice an attack in progress — deciding what to log and retain, centralizing it somewhere tamper-resistant, writing detections that fire on attacker behav…">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/security/detection-and-monitoring/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Detection and monitoring: AI skill for Security | Headcount">
+<meta property="og:description" content="Builds the capability to notice an attack in progress — deciding what to log and retain, centralizing it somewhere tamper-resistant, writing detections that fire on attacker behav…">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/security/detection-and-monitoring/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/security/detection-and-monitoring/",
+   "url": "https://cbrock84.github.io/headcount/skills/security/detection-and-monitoring/",
+   "headline": "Detection and monitoring",
+   "name": "Detection and monitoring",
+   "description": "Builds the capability to notice an attack in progress — deciding what to log and retain, centralizing it somewhere tamper-resistant, writing detections that fire on attacker behavior rather than on individual events, tuning out the noise that trains people to ignore alerts, and defining what happens when something fires. Use this to design or assess monitoring coverage, work out why an incident went unnoticed, cut alert volume without losing signal, or decide what a detection capability should cost.",
+   "articleSection": "Security",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/security/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/detection-and-monitoring/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Security",
+     "item": "https://cbrock84.github.io/headcount/skills/security/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Detection and monitoring",
+     "item": "https://cbrock84.github.io/headcount/skills/security/detection-and-monitoring/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Security</a> / Detection and monitoring</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Detection and monitoring</h1>
+<p class="lede">Builds the capability to notice an attack in progress — deciding what to log and retain, centralizing it somewhere tamper-resistant, writing detections that fire on attacker behav…</p>
+<ul class="facts"><li><a href="../">Security</a></li><li class="mono">detection-and-monitoring</li><li>version 1.1.0</li><li>MIT license</li><li>4 outside sources</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Builds the capability to notice an attack in progress — deciding what to log and retain, centralizing it somewhere tamper-resistant, writing detections that fire on attacker behavior rather than on individual events, tuning out the noise that trains people to ignore alerts, and defining what happens when something fires. Use this to design or assess monitoring coverage, work out why an incident went unnoticed, cut alert volume without losing signal, or decide what a detection capability should cost.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Security department, with 7 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install security@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/security/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install security@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/security</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/security/skills/detection-and-monitoring</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/detection-and-monitoring/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>Incident response assumes someone noticed. Most organizations that respond well to incidents found out from a customer, a vendor, or an extortion note, and the gap between compromise and discovery is where nearly all of the damage accumulates.</p>
+<h3>Decide what to log by asking what you would need afterward</h3>
+<p>Work backwards from the questions an investigation asks: who authenticated, from where, and what did they then do. That points at a short list that matters far more than volume.</p>
+<ul>
+<li><strong>Identity events</strong> — authentication success and failure, MFA changes, privilege grants, new API keys and tokens, consent grants to applications.</li>
+<li><strong>Endpoint process activity</strong> — what ran, what spawned it, what it connected to.</li>
+<li><strong>Administrative actions</strong> in the platforms that hold your data, especially permission and sharing changes.</li>
+<li><strong>Network egress</strong> where you have it, and DNS, which is cheap and unusually informative.</li>
+</ul>
+<p><strong>Retention decides whether you can investigate at all.</strong> Intrusions are commonly discovered months after entry, so logs kept for thirty days answer none of the useful questions. Split it: a short hot window you can search fast, and a longer cold archive you can still reach.</p>
+<h3>Centralize, and make the copy hard to erase</h3>
+<p>Logs stored only on the system that produced them are logs the attacker controls. Ship them off the host as they are written, to a destination with different credentials from the systems it collects from — otherwise one compromised administrator account ends both the intrusion and the evidence of it.</p>
+<h3>Write detections for behavior, not for events</h3>
+<p>A single event is almost never an incident. What distinguishes an attacker is a sequence: authentication from a new location, followed by a mailbox rule creation, followed by a bulk download.</p>
+<ul>
+<li><strong>Start from the techniques that actually apply to you.</strong> Coverage is a property of your own estate, not of a vendor&#x27;s rule count.</li>
+<li><strong>Detect the steps an attacker cannot skip</strong> — persistence, privilege escalation, credential access, and exfiltration — rather than the tools they might use, which change.</li>
+<li><strong>High-signal detections available cheaply</strong>: inbox rules that forward or delete externally, new federation or identity-provider trust, disabled logging, impossible travel on administrative accounts, and mass file access by a single principal.</li>
+</ul>
+<p>Every detection needs a documented response. A detection that fires with no defined next step becomes noise on its second occurrence.</p>
+<h3>Tune ruthlessly, because alert fatigue is the real failure mode</h3>
+<p>An alert that is wrong most of the time trains people to close it without reading. The team stops noticing, and the eventual real one closes the same way.</p>
+<p>Measure the proportion of alerts that are actually actioned. Anything consistently below roughly half is a tuning problem, and the fix is narrowing or suppressing the rule rather than adding another analyst. A smaller number of trustworthy detections beats broad coverage nobody believes.</p>
+<h3>Decide who is watching, and when</h3>
+<p>Coverage hours are an explicit decision with a cost. Business-hours monitoring means an intrusion starting on Friday evening runs unobserved for two days, which is exactly why attacks are timed that way. If you cannot staff around the clock, say so, and choose a small number of detections that page a human at any hour rather than pretending the queue is monitored.</p>
+<p>Outsourcing detection is legitimate and does not outsource the decision. The provider escalates; someone inside still has to be reachable and authorized to disconnect something.</p>
+<h3>Test that it would actually fire</h3>
+<p>Detection coverage is assumed far more often than it is verified. Run the behavior — a benign version of the technique — and confirm the alert arrives, reaches a person, and carries enough context to act on. Coverage claimed from a configuration page is not coverage.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Never</h3>
+<ul>
+<li>Retain logs for a window shorter than the time it typically takes to discover an intrusion.</li>
+<li>Store the only copy of a log on the system it describes.</li>
+<li>Ship a detection with no defined response.</li>
+<li>Claim coverage for a technique nobody has tested end to end.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/detection-and-monitoring/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/detection-and-monitoring/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://csrc.nist.gov/pubs/sp/800/92/final">NIST SP 800-92: Guide to Computer Security Log Management</a> <span class="by">NIST</span><p>What log management must provide — source prioritization, retention and rotation, log integrity, and the review responsibility that makes logs useful rather than merely voluminous. The final version is old and a revision is in draft, so check for a newer one.</p></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61: Incident Response Recommendations and Considerations</a> <span class="by">NIST</span><p>What an incident response capability must contain and what evidence must be captured at each stage. The current revision is a substantial rewrite that drops the older four-phase framing, so do not mix guidance across revisions.</p></li>
+<li><a href="https://www.pcisecuritystandards.org/document_library/">PCI Data Security Standard</a> <span class="by">PCI Security Standards Council</span><p>Whether a support agent may take a card number by phone, whether that call may be recorded, and what must happen to card data in ticket attachments and screen shares. Assessed by a qualified assessor, so genuinely dispositive.</p></li>
+<li><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> <span class="by">The MITRE Corporation</span><p>The shared vocabulary for adversary tactics and techniques — what to name a behavior so a detection, a threat model and an incident report refer to the same thing.</p></li>
+</ul>
+<h2>More in Security</h2>
+<ul class="grid">
+<li class="card"><a href="../access-and-identity/">Access and identity</a><p>Designs and audits who can reach what — authentication, authorization models, privileged access, service credentials, and joiner-mover-leaver process.</p></li>
+<li class="card"><a href="../chief-information-security-officer/">Chief Information Security Officer</a><p>Owns the security posture of the organization — architecture, program strategy, risk acceptance, incident command, and the authority to stop work that creates unacceptable exposure.</p></li>
+<li class="card"><a href="../data-protection-and-encryption/">Data protection and encryption</a><p>Protects data itself rather than the systems around it — classifying what you hold, encrypting in transit and at rest and understanding what each actually defends against, managin…</p></li>
+<li class="card"><a href="../incident-response/">Incident response</a><p>Runs a security incident from detection to closure — triage, containment, investigation, communication, and the review afterward.</p></li>
+<li class="card"><a href="../security-architecture-review/">Security architecture review</a><p>Reviews a design or change for security before it ships — authentication and authorization, data handling, secrets, dependencies, and the secure-development practices around it.</p></li>
+<li class="card"><a href="../threat-modeling/">Threat modeling</a><p>Identifies what could go wrong in a system before it is built or changed — the assets worth attacking, the entry points, the trust boundaries, and the controls that actually addre…</p></li>
+<li class="card"><a href="../vulnerability-management/">Vulnerability management</a><p>Runs the loop from discovering a weakness to confirming it is fixed — scanning, triage, prioritization by real exploitability, remediation tracking, and patch policy.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

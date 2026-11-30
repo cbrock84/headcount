@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solution architecture: AI skill for Technology | Headcount</title>
+<meta name="description" content="Designs system structure and makes architectural decisions defensible — boundaries, coupling, trade-offs, and recording why.">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/technology/solution-architecture/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solution architecture: AI skill for Technology | Headcount">
+<meta property="og:description" content="Designs system structure and makes architectural decisions defensible — boundaries, coupling, trade-offs, and recording why.">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/technology/solution-architecture/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/technology/solution-architecture/",
+   "url": "https://cbrock84.github.io/headcount/skills/technology/solution-architecture/",
+   "headline": "Solution architecture",
+   "name": "Solution architecture",
+   "description": "Designs system structure and makes architectural decisions defensible — boundaries, coupling, trade-offs, and recording why. Use this to design a new system or major component, choose between architectural options, review an existing design, decide where a boundary belongs, or document an architectural decision so it survives the people who made it.",
+   "articleSection": "Technology",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/technology/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/technology/skills/solution-architecture/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Technology",
+     "item": "https://cbrock84.github.io/headcount/skills/technology/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Solution architecture",
+     "item": "https://cbrock84.github.io/headcount/skills/technology/solution-architecture/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Technology</a> / Solution architecture</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Solution architecture</h1>
+<p class="lede">Designs system structure and makes architectural decisions defensible — boundaries, coupling, trade-offs, and recording why.</p>
+<ul class="facts"><li><a href="../">Technology</a></li><li class="mono">solution-architecture</li><li>version 1.1.0</li><li>MIT license</li><li>1 outside source</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Designs system structure and makes architectural decisions defensible — boundaries, coupling, trade-offs, and recording why. Use this to design a new system or major component, choose between architectural options, review an existing design, decide where a boundary belongs, or document an architectural decision so it survives the people who made it.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Technology department, with 18 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install technology@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p><a href="https://chatgpt.com/plugins/plugins_6ac84bac80b081918c305a1574fbd186">Add Headcount: Technology to ChatGPT</a> from the ChatGPT plugin directory.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install technology@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/technology</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/technology/skills/solution-architecture</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/technology/skills/solution-architecture/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>Architecture is the set of decisions that are expensive to reverse. Everything cheap to change later is design, and does not need this level of ceremony.</p>
+<h3>Start from what constrains, not from what appeals</h3>
+<p>Architecture is driven by quality attributes, not by features. Establish the ones that actually bind before drawing anything: expected load and its shape, latency the user notices, availability the business will fund, data residency and retention obligations, the rate of change the team needs to sustain, and the size and skills of the team who will operate it.</p>
+<p>Vague attributes produce vague architecture. &quot;Scalable&quot; is not a requirement; &quot;20,000 concurrent sessions with p99 under 300ms&quot; is a constraint that eliminates options.</p>
+<h3>Boundaries are the whole game</h3>
+<p>Draw boundaries where change is independent and where data has a single owner. A boundary in the right place absorbs change; a boundary in the wrong place turns every feature into a negotiation across three teams.</p>
+<p>The reliable test: if a routine change requires coordinated deployment across two components, the boundary is wrong regardless of how clean the diagram looks.</p>
+<p>Prefer coarse boundaries until you have evidence for finer ones. Distributed systems convert simple in-process failures into network, partial-failure and consistency problems — a cost worth paying for independent scaling or independent deployment, and not worth paying for tidiness.</p>
+<h3>Trade-offs, stated</h3>
+<p>Every architecture sacrifices something. The failure is not choosing badly; it is choosing without naming what was given up, so nobody later understands why the constraint exists.</p>
+<p>Present options with their costs: what each makes easy, what each makes hard, what it costs to operate, and what it would take to reverse. Two credible options and an honest comparison beat one recommendation.</p>
+<h3>Record decisions</h3>
+<p>Write down the decision, the context at the time, the options considered, and the consequences accepted. Architecture rots because the reasoning evaporates while the structure remains, and the next team reads a constraint as an accident.</p>
+<p>Keep records short and immutable — supersede rather than edit, so the history of thinking survives.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Never</h3>
+<ul>
+<li>Design against quality attributes nobody has quantified.</li>
+<li>Split a system into services to make the diagram tidy.</li>
+<li>Present a single option as though no trade-off was made.</li>
+<li>Leave an expensive-to-reverse decision undocumented.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/technology/skills/solution-architecture/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/technology/skills/solution-architecture/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework</a> <span class="by">Amazon Web Services</span><p>What AWS itself considers a correct design on AWS, and therefore what an AWS architecture review will be graded against.</p></li>
+</ul>
+<h2>More in Technology</h2>
+<ul class="grid">
+<li class="card"><a href="../ai-workflow-architect/">AI workflow architect</a><p>Designs AI systems, automations, and agent workflows for a business — identifying which manual work is worth automating, how to structure the system, which tools fit, and what cou…</p></li>
+<li class="card"><a href="../api-design/">API design</a><p>Designs interfaces that survive their consumers — resource modeling, errors, versioning, pagination, and compatibility.</p></li>
+<li class="card"><a href="../branch-and-worktree-workflow/">Branch and worktree workflow</a><p>Isolates feature work in its own branch or worktree and integrates it cleanly when done.</p></li>
+<li class="card"><a href="../chief-technology-officer/">Chief Technology Officer / CIO</a><p>Owns architecture, engineering delivery, infrastructure, data platform, and internal systems.</p></li>
+<li class="card"><a href="../cloud-infrastructure/">Cloud infrastructure</a><p>Designs and runs cloud infrastructure — environments, infrastructure as code, networking and isolation, scaling, and cost.</p></li>
+<li class="card"><a href="../code-review/">Code review</a><p>Conducts and responds to code review — reviewing a change for correctness, design, and risk, and evaluating review feedback received on your own work.</p></li>
+<li class="card"><a href="../completion-verification/">Completion verification</a><p>Verifies that work is actually complete before it is claimed to be — running the checks, reading the output, and confirming the original request was satisfied rather than approxim…</p></li>
+<li class="card"><a href="../data-migration/">Data migration</a><p>Moves data from one system to another without losing it or corrupting it — profiling the source before mapping, deciding between big-bang and parallel-run cutover, reconciling cou…</p></li>
+<li class="card"><a href="../implementation-planning/">Implementation planning</a><p>Turns a spec or requirement into a written plan a separate session or agent can execute, then drives that plan through review checkpoints.</p></li>
+<li class="card"><a href="../observability-and-reliability/">Observability and reliability</a><p>Makes systems debuggable and reliably operable — instrumentation, alerting that is worth waking for, service objectives, and learning from failure.</p></li>
+<li class="card"><a href="../parallel-agent-delivery/">Parallel agent delivery</a><p>Splits work across multiple agents or sessions running at once, keeping their surfaces disjoint so results merge cleanly.</p></li>
+<li class="card"><a href="../prompt-optimizer/">Prompt optimizer</a><p>Turns rough intent or a weak prompt into a reliable one — diagnosing why output is inconsistent, restructuring the instruction, and adapting it across models.</p></li>
+<li class="card"><a href="../release-and-deployment/">Release and deployment</a><p>Ships changes safely and often — pipelines, deployment strategies, feature flags, rollback, and database changes.</p></li>
+<li class="card"><a href="../skill-authoring/">Skill authoring</a><p>Writes and revises agent skills so they trigger at the right moments and give usable instruction when they do.</p></li>
+<li class="card"><a href="../solution-exploration/">Solution exploration</a><p>Explores the problem and the range of possible approaches before any code is written — clarifying what is actually being asked, surfacing options with their tradeoffs, and converg…</p></li>
+<li class="card"><a href="../systematic-debugging/">Systematic debugging</a><p>Finds the root cause of a bug, test failure, or unexpected behavior before proposing any fix.</p></li>
+<li class="card"><a href="../technical-debt-management/">Technical debt management</a><p>Makes technical debt visible and decidable — distinguishing real debt from mess, quantifying its cost, and arguing for remediation in business terms.</p></li>
+<li class="card"><a href="../test-driven-development/">Test-driven development</a><p>Drives implementation by writing a failing test first, then the smallest code that passes it.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

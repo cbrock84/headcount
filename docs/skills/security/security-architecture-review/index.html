@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security architecture review: AI skill for Security | Headcount</title>
+<meta name="description" content="Reviews a design or change for security before it ships — authentication and authorization, data handling, secrets, dependencies, and the secure-development practices around it.">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/security/security-architecture-review/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Security architecture review: AI skill for Security | Headcount">
+<meta property="og:description" content="Reviews a design or change for security before it ships — authentication and authorization, data handling, secrets, dependencies, and the secure-development practices around it.">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/security/security-architecture-review/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/security/security-architecture-review/",
+   "url": "https://cbrock84.github.io/headcount/skills/security/security-architecture-review/",
+   "headline": "Security architecture review",
+   "name": "Security architecture review",
+   "description": "Reviews a design or change for security before it ships — authentication and authorization, data handling, secrets, dependencies, and the secure-development practices around it. Use this to review an architecture or pull request for security, set secure coding standards, choose or tune SAST and DAST tooling, assess a third-party integration, or decide whether a design is safe to build.",
+   "articleSection": "Security",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/security/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/security-architecture-review/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Security",
+     "item": "https://cbrock84.github.io/headcount/skills/security/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Security architecture review",
+     "item": "https://cbrock84.github.io/headcount/skills/security/security-architecture-review/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Security</a> / Security architecture review</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Security architecture review</h1>
+<p class="lede">Reviews a design or change for security before it ships — authentication and authorization, data handling, secrets, dependencies, and the secure-development practices around it.</p>
+<ul class="facts"><li><a href="../">Security</a></li><li class="mono">security-architecture-review</li><li>version 1.1.0</li><li>MIT license</li><li>6 outside sources</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Reviews a design or change for security before it ships — authentication and authorization, data handling, secrets, dependencies, and the secure-development practices around it. Use this to review an architecture or pull request for security, set secure coding standards, choose or tune SAST and DAST tooling, assess a third-party integration, or decide whether a design is safe to build.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Security department, with 7 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install security@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/security/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install security@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/security</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/security/skills/security-architecture-review</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/security-architecture-review/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<h3>Review in this order</h3>
+<p>Attention spent in this order finds the most consequential problems first.</p>
+<p><strong>1. Authentication.</strong> How identity is established, how sessions are represented, how they expire, what happens on password reset and account recovery. Recovery flows are the most commonly weakest path into an account and the least reviewed.</p>
+<p><strong>2. Authorization.</strong> The one that matters most and gets least attention. For every endpoint and every object: who is allowed, and where is that checked? The characteristic failure is checking on the way in but not on the object itself, so any authenticated user can reach any record by changing an identifier.</p>
+<p>Check multi-tenant isolation explicitly and by test, not by reading. Assume every identifier in a request is attacker-controlled, because it is.</p>
+<p><strong>3. Data.</strong> What is collected, where it goes, where it rests, and who can read it. Sensitive data in logs, in error responses, in analytics payloads, and in client bundles — all four are routine findings.</p>
+<p><strong>4. Input and output.</strong> Untrusted input reaching a query, a template, a command, a deserializer, or a URL the server fetches. Parameterize rather than escape. Validate against an allowlist rather than a denylist.</p>
+<p><strong>5. Secrets.</strong> Never in source, never in client bundles, never in build logs. Rotatable, scoped to what needs them, and with a documented rotation path that someone has actually walked.</p>
+<p><strong>6. Dependencies and supply chain.</strong> What is pulled in, how it is pinned, how updates are reviewed, and what would happen if a maintainer account were compromised. Lockfiles committed, builds reproducible.</p>
+<h3>Reviewing a change rather than a design</h3>
+<p>Look for: new endpoints without an authorization check, new external input, changed authentication or session logic, new dependencies, anything touching cryptography, and anything that widens what a role can do. Everything else is usually lower yield.</p>
+<p><strong>Never write your own cryptography.</strong> Use the vetted primitives, and be suspicious of any diff that implements a comparison, a token, or a signature by hand.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Tooling</h3>
+<ul>
+<li><strong>SAST</strong> catches classes of bug cheaply and produces false positives at volume. Tune it or the team will learn to ignore it, which is worse than not running it.</li>
+<li><strong>DAST</strong> and dependency scanning find different things; neither replaces review.</li>
+<li><strong>Secret scanning in CI and pre-commit</strong> is the highest-value automation per unit of effort.</li>
+</ul>
+<p>By name today: Semgrep, CodeQL, or SonarQube for SAST; Snyk, Dependabot, or Trivy for dependencies; Burp Suite or OWASP ZAP for DAST; gitleaks, TruffleHog, or GitHub secret scanning for secrets — and similar in each category.</p>
+<p>Automation is a floor, not a review. It finds known patterns, not design flaws — and design flaws are what actually cause the expensive incidents.</p>
+<h3>Third-party integrations</h3>
+<p>What data leaves, under what agreement, with what access, and what happens if they are breached. Scope credentials to the minimum, prefer short-lived tokens, and know how to revoke without an outage.</p>
+<h3>Never</h3>
+<ul>
+<li>Approve a design on the promise of a control with no named owner and no date.</li>
+<li>Accept &quot;it is internal&quot; as an authorization boundary.</li>
+<li>Review the diagram instead of the change. Read what is actually being built.</li>
+<li>Sign off on a third-party integration without knowing what data leaves and under what terms.</li>
+</ul>
+<h3>Return contract</h3>
+<p>Findings by severity, each with: the concrete attack, what the attacker gains, whether it blocks release, and the specific fix. A finding with no attack path stated is a preference.</p>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/security-architecture-review/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/security/skills/security-architecture-review/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 Rev. 5 — Security and Privacy Controls for Information Systems</a> <span class="by">NIST</span><p>The control catalog US federal systems are assessed against, and the control vocabulary FedRAMP and many private frameworks inherit.</p></li>
+<li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework 2.0</a> <span class="by">NIST</span><p>The outcome-based vocabulary — govern, identify, protect, detect, respond, recover — that boards and customers most often ask a security program to map to.</p></li>
+<li><a href="https://www.fedramp.gov/rev5/documents-templates/">FedRAMP baselines and automation content</a> <span class="by">GSA</span><p>Which SP 800-53 controls apply at low, moderate and high impact for a cloud service selling to the US federal government, and the evidence each requires.</p></li>
+<li><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> <span class="by">The MITRE Corporation</span><p>The shared vocabulary for adversary tactics and techniques — what to name a behavior so a detection, a threat model and an incident report refer to the same thing.</p></li>
+<li><a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a> <span class="by">OWASP Foundation</span><p>The application-security risk categories a customer questionnaire or a pen-test report will be organized around.</p></li>
+<li><a href="https://owasp.org/ASVS/">OWASP Application Security Verification Standard</a> <span class="by">OWASP Foundation</span><p>Testable application security requirements at three assurance levels — the thing to write into a spec when &#x27;make it secure&#x27; needs to become acceptance criteria.</p></li>
+</ul>
+<h2>More in Security</h2>
+<ul class="grid">
+<li class="card"><a href="../access-and-identity/">Access and identity</a><p>Designs and audits who can reach what — authentication, authorization models, privileged access, service credentials, and joiner-mover-leaver process.</p></li>
+<li class="card"><a href="../chief-information-security-officer/">Chief Information Security Officer</a><p>Owns the security posture of the organization — architecture, program strategy, risk acceptance, incident command, and the authority to stop work that creates unacceptable exposure.</p></li>
+<li class="card"><a href="../data-protection-and-encryption/">Data protection and encryption</a><p>Protects data itself rather than the systems around it — classifying what you hold, encrypting in transit and at rest and understanding what each actually defends against, managin…</p></li>
+<li class="card"><a href="../detection-and-monitoring/">Detection and monitoring</a><p>Builds the capability to notice an attack in progress — deciding what to log and retain, centralizing it somewhere tamper-resistant, writing detections that fire on attacker behav…</p></li>
+<li class="card"><a href="../incident-response/">Incident response</a><p>Runs a security incident from detection to closure — triage, containment, investigation, communication, and the review afterward.</p></li>
+<li class="card"><a href="../threat-modeling/">Threat modeling</a><p>Identifies what could go wrong in a system before it is built or changed — the assets worth attacking, the entry points, the trust boundaries, and the controls that actually addre…</p></li>
+<li class="card"><a href="../vulnerability-management/">Vulnerability management</a><p>Runs the loop from discovering a weakness to confirming it is fixed — scanning, triage, prioritization by real exploitability, remediation tracking, and patch policy.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>
