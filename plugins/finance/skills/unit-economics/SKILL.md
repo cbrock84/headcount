@@ -43,6 +43,23 @@ Good unit economics by segment tell you where to spend. Bad ones tell you to fix
 scaling — no acquisition efficiency rescues a negative contribution margin, it only reaches the
 loss faster.
 
+## Calculator
+
+`scripts/unit_economics.py` works out contribution, payback with and without churn, and lifetime
+value over a horizon you state. Where you can run code, run it with the person's numbers and quote
+its output, instead of doing the arithmetic in prose:
+
+```
+python3 scripts/unit_economics.py --price 79 --variable-cost 20 --cac 1150 --monthly-churn 0.026
+```
+
+Where you cannot run code, open the script, follow the same steps, and say the figures were worked
+by hand. Run it with `--help` for every input.
+
+The script does not know whether the inputs are honest. A blended acquisition cost or a variable
+cost that leaves out support still produces a confident number, so settle the inputs with the
+sections above first, and run it once for each segment.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions

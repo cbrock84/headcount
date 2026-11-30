@@ -71,6 +71,23 @@ Mid-period changes are occasionally necessary and always expensive in trust. Giv
 the reason, and never restate a commission already earned under the prior plan. A team that
 believes the plan can be changed retroactively stops treating it as an incentive.
 
+## Calculator
+
+`scripts/quota_capacity.py` checks whether the quotas you plan to assign can produce the target,
+given the attainment you actually see and how much of the period new hires are productive. Where you
+can run code, run it with the person's numbers and quote its output, instead of doing the arithmetic
+in prose:
+
+```
+python3 scripts/quota_capacity.py --target 6000000 --ramped-reps 6 --ramping-reps 2 --quota-per-rep 1000000 --expected-attainment 0.75 --ramp-factor 0.5
+```
+
+Where you cannot run code, open the script, follow the same steps, and say the figures were worked
+by hand. Run it with `--help` for every input.
+
+Use attainment from history, not from the plan. The script treats every territory as equal, so it
+tests the total and not the fairness of any one quota.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions

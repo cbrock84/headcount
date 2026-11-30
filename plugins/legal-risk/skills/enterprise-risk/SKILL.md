@@ -54,6 +54,14 @@ Leadership needs the few risks whose residual exposure is above appetite, what i
 what needs a decision. Not the whole register. A risk report that requires reading forty rows to
 find the three that matter will not be read.
 
+## Template
+
+`assets/risk-register-template.md` is a risk register with the columns described above, a worked
+row, and a table for accepted risks. Use it when starting a register or rebuilding one that has
+become a list of topics. Fill it in with the person's own facts and keep its headings, so the next
+person to open one knows where to look. Delete the bracketed prompts as you answer them; a template
+returned with its prompts intact has not been filled in.
+
 ## Sources
 
 `references/sources.md` in this skill lists the outside authorities that settle the questions

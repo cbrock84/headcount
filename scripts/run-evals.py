@@ -69,12 +69,23 @@ Skills:
 {listing}
 """
 
+# Both arms are told the same thing about the conversation they are in. The test gives the model
+# no tools, and a skill that says "look for the profile file" or "run the script" otherwise draws
+# an answer made of tool calls that nothing executes. The first full run had three such answers.
+NO_TOOLS = """You have no tools in this conversation: you cannot read files, run code or search. \
+Answer in plain text, from what is in the conversation."""
+
 WITH_SKILL = """You are answering with the skill below loaded. Follow it.
+
+""" + NO_TOOLS + """
 
 {skill}
 """
 
-WITHOUT_SKILL = "You are a helpful assistant."
+WITHOUT_SKILL = "You are a helpful assistant.\n\n" + NO_TOOLS
+
+# Markup a model writes when it tries to call a tool that does not exist here.
+TOOL_CALL = re.compile(r"<(?:antml:)?(?:invoke|function_calls|tool_use)\b")
 
 PROFILE_PREFIX = """A document titled "Headcount company profile" is in this conversation:
 
@@ -517,6 +528,9 @@ def cmd_outputs(args):
             row["usage"].append(usage)
             if not answer.strip():
                 raise InfraError("empty answer")
+            if TOOL_CALL.search(answer):
+                # Not an answer to grade: the model tried to act, and the test has nothing to act on.
+                raise InfraError("answered with a tool call")
             grades = []
             for criterion in criteria:
                 # The judge sees the request as the person typed it, never the profile or the skill,
@@ -532,6 +546,7 @@ def cmd_outputs(args):
                 grades.append({"criterion": criterion, "met": verdict["met"],
                                "evidence": str(verdict.get("evidence", ""))[:300]})
         except InfraError as error:
+            print(f"\n  error in {case['id']} ({test}, {arm}): {str(error)[:120]}", file=sys.stderr)
             return {**row, "outcome": "error", "detail": str(error), "answer": None, "grades": []}
         return {**row, "outcome": "graded", "detail": "", "answer": answer, "grades": grades}
 

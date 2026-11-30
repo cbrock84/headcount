@@ -51,6 +51,8 @@ run "No two skills claim the same request" \
   python3 scripts/check-overlap.py
 run "Eval cases and scorecard are current" \
   python3 scripts/run-evals.py check
+run "Skill scripts only compute, pass their self-tests, and are referenced" \
+  python3 scripts/check-skill-scripts.py
 run "Verticals emit and pass their own checks" \
   python3 scripts/build-vertical.py --all --verify
 run "Manifests parse" \
