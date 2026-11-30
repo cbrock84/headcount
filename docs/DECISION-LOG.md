@@ -58,6 +58,7 @@ recorded rather than being deleted.
 | D44 | Listing all sixteen departments, and one version for a release | ✅ Resolved |
 | D45 | Measuring the skills by running them | ✅ Resolved |
 | D46 | Skills that calculate, and what a shipped script may do | ✅ Resolved |
+| D47 | Linking the live ChatGPT listings, and stating what the skills change | ✅ Resolved |
 
 ---
 
@@ -1643,3 +1644,36 @@ What was decided against, inside (a):
 The surface guard is the one exemption, listed in the check with its reason. The scan is a floor
 and not a sandbox: it stops the ordinary ways a script reaches outside itself, and review still
 reads every new script.
+
+---
+
+## D47. Linking the live ChatGPT listings, and stating what the skills change — ✅ Resolved
+
+Two listings are live in the ChatGPT plugin directory and the README linked neither. D42 chose
+not to link a listing from the generated handoff files, because an address exists only after
+approval. That reasoning holds for files inside an upload package and does not hold for the
+README, which is not uploaded anywhere.
+
+The README also claimed that installing by department keeps context small and gave no number, and
+the eval results sat one click away in `docs/EVALS.md`.
+
+- **(a) An optional `directory_url` per listing, and a generated section of measurements.** ←
+  **chosen**
+- (b) Hand-write the links and the numbers into the README. The README is generated, and a number
+  written by hand is the one that goes stale.
+- (c) Link all sixteen listings now. Fourteen have no address yet.
+
+**Resolution: (a).** `listings/chatgpt.toml` takes `directory_url` on a listing once the directory
+has approved it. `build-readme.py` links every listing that has one from the README and from
+`docs/GETTING-STARTED.md`, and says how many do not. The key is not part of the upload package, so
+adding an address never changes a package's bytes or forces a resubmission. The handoff files
+still name a listing without linking it, as D42 decided.
+
+The README's "What it changes" section is computed on every build. Answer quality comes from the
+newest output run through `run-evals.py`, with its model and date. Context cost comes from the
+tree: the characters in every skill, in their supporting files, and in the names and descriptions
+that are loaded before any skill is used.
+
+**What the section does not claim.** Token figures are characters divided by four and are labeled
+as an estimate; no tokenizer is run. The company profile is shown to change answers, which was
+measured. That it saves tokens was not measured, and the README does not say it does.
