@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escalation management: AI skill for Customer Experience | Headcount</title>
+<meta name="description" content="Handles customer situations that have exceeded normal support — severity assessment, incident communication, executive escalation, and recovering a relationship after a failure.">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/customer-experience/escalation-management/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Escalation management: AI skill for Customer Experience | Headcount">
+<meta property="og:description" content="Handles customer situations that have exceeded normal support — severity assessment, incident communication, executive escalation, and recovering a relationship after a failure.">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/customer-experience/escalation-management/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/customer-experience/escalation-management/",
+   "url": "https://cbrock84.github.io/headcount/skills/customer-experience/escalation-management/",
+   "headline": "Escalation management",
+   "name": "Escalation management",
+   "description": "Handles customer situations that have exceeded normal support — severity assessment, incident communication, executive escalation, and recovering a relationship after a failure. Use this when a customer issue is escalating or has gone to leadership, during a customer-affecting outage, when a major account is at risk, when a relationship needs repairing after a failure, or to design the escalation path itself.",
+   "articleSection": "Customer Experience",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/customer-experience/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/customer-experience/skills/escalation-management/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Customer Experience",
+     "item": "https://cbrock84.github.io/headcount/skills/customer-experience/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Escalation management",
+     "item": "https://cbrock84.github.io/headcount/skills/customer-experience/escalation-management/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Customer Experience</a> / Escalation management</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Escalation management</h1>
+<p class="lede">Handles customer situations that have exceeded normal support — severity assessment, incident communication, executive escalation, and recovering a relationship after a failure.</p>
+<ul class="facts"><li><a href="../">Customer Experience</a></li><li class="mono">escalation-management</li><li>version 1.1.0</li><li>MIT license</li><li>1 outside source</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Handles customer situations that have exceeded normal support — severity assessment, incident communication, executive escalation, and recovering a relationship after a failure. Use this when a customer issue is escalating or has gone to leadership, during a customer-affecting outage, when a major account is at risk, when a relationship needs repairing after a failure, or to design the escalation path itself.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Customer Experience department, with 6 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install customer-experience@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/customer-experience/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install customer-experience@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/customer-experience</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/customer-experience/skills/escalation-management</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/customer-experience/skills/escalation-management/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>An escalation is a signal that the normal path failed. Handling it well matters; the more useful question afterward is why it was needed.</p>
+<h3>Assess severity from the customer&#x27;s position</h3>
+<p>Severity is what it costs <em>them</em>, not how alarming it looks internally. A cosmetic bug blocking a regulated filing is severe. A total outage of a feature nobody uses is not.</p>
+<p>Ask: what can they not do, how many people, is there a workaround, and is there a deadline attached. That last one converts a medium into a critical more often than anything technical.</p>
+<h3>Running one</h3>
+<p><strong>Own it visibly.</strong> One named person, introduced to the customer, who does not disappear. Escalations get worse when ownership is ambiguous — the customer starts re-explaining, which is its own insult.</p>
+<p><strong>Communicate on a stated cadence</strong>, and hold it even when there is nothing new. &quot;No update yet, next update at three&quot; preserves trust; silence destroys it faster than bad news does. Customers escalate again because they heard nothing, far more often than because of the underlying issue.</p>
+<p><strong>Separate acknowledgment from explanation.</strong> Acknowledge the impact immediately, in their terms. Explanation comes when you actually know. Leading with a cause you have not confirmed means retracting it later, and the retraction is what they remember.</p>
+<p><strong>Do not over-promise to end the conversation.</strong> Every commitment made under pressure to a frustrated customer is a commitment someone has to keep, and failing a recovery promise ends the relationship.</p>
+<h3>Executive escalation</h3>
+<p>When a customer reaches your leadership, the relationship is already damaged — the escalation is the symptom.</p>
+<p>Brief the executive properly before the call: what happened, what we have done, what we are committing to, and what not to promise. An executive walking in uninformed makes commitments the delivering team learns about afterward.</p>
+<h3>Recovery</h3>
+<p>Recovery is not an apology. It is: acknowledge specifically what failed, say what changed so it cannot recur, and demonstrate it over time. Credits and discounts are compensation, not recovery — they close the ledger without addressing the trust.</p>
+<p>The strongest recovery move is showing them the fix shipped.</p>
+<h3>Afterward</h3>
+<p>Every escalation gets a short review: what made the normal path fail, was severity assessed correctly, did we communicate on time, and what would have prevented it.</p>
+<p>Escalation volume is a health metric for the whole function. Rising escalations mean the normal path is failing more often, and that is the thing to fix.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Never</h3>
+<ul>
+<li>Escalate without naming an owner. An escalation with no name on it is a broadcast.</li>
+<li>Commit to a fix date on the customer&#x27;s call before engineering has said one exists.</li>
+<li>Let the executive sponsor become the case owner. Sponsors unblock; they do not run the case.</li>
+<li>Close on the technical fix. It closes when the customer says it is closed.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/customer-experience/skills/escalation-management/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/customer-experience/skills/escalation-management/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61: Incident Response Recommendations and Considerations</a> <span class="by">NIST</span><p>What an incident response capability must contain and what evidence must be captured at each stage. The current revision is a substantial rewrite that drops the older four-phase framing, so do not mix guidance across revisions.</p></li>
+</ul>
+<h2>More in Customer Experience</h2>
+<ul class="grid">
+<li class="card"><a href="../chief-customer-officer/">Chief Customer Officer</a><p>Owns the customer&#x27;s experience after the sale — support, success, escalation, and the feedback loop back into product.</p></li>
+<li class="card"><a href="../customer-onboarding-and-implementation/">Customer onboarding and implementation</a><p>Takes a new customer from signature to working — setting a definition of live that both sides agreed before the contract was signed, planning and staffing the implementation, runn…</p></li>
+<li class="card"><a href="../customer-success-management/">Customer success management</a><p>Runs the ongoing relationship with accounts after the sale — segmenting coverage against account value, building a health score that predicts rather than describes, running review…</p></li>
+<li class="card"><a href="../self-service-and-knowledge/">Self-service and knowledge</a><p>Builds the help center, in-product guidance, and knowledge base that let customers resolve problems without contacting anyone — content, findability, maintenance, and deflection m…</p></li>
+<li class="card"><a href="../support-operations/">Support operations</a><p>Designs and runs the support function — channels, queues, routing, staffing, service levels, quality, and the metrics that show whether it is working.</p></li>
+<li class="card"><a href="../voice-of-customer/">Voice of customer</a><p>Builds the loop from what customers say to what gets changed — collecting feedback, distinguishing signal from noise, routing it to owners, and closing the loop back to the custom…</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employment compliance: AI skill for People | Headcount</title>
+<meta name="description" content="Covers the employment rules that carry real penalties — exempt and non-exempt classification, overtime and hours, employee versus contractor status, work authorization and recordk…">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/people/employment-compliance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Employment compliance: AI skill for People | Headcount">
+<meta property="og:description" content="Covers the employment rules that carry real penalties — exempt and non-exempt classification, overtime and hours, employee versus contractor status, work authorization and recordk…">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/people/employment-compliance/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/people/employment-compliance/",
+   "url": "https://cbrock84.github.io/headcount/skills/people/employment-compliance/",
+   "headline": "Employment compliance",
+   "name": "Employment compliance",
+   "description": "Covers the employment rules that carry real penalties — exempt and non-exempt classification, overtime and hours, employee versus contractor status, work authorization and recordkeeping, accommodation requests, and the notices and retention obligations that go with them. Use this to classify a role, review a contractor arrangement, respond to an accommodation request, work out what records to keep and for how long, or sanity-check a practice you inherited.",
+   "articleSection": "People",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/people/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/people/skills/employment-compliance/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "People",
+     "item": "https://cbrock84.github.io/headcount/skills/people/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Employment compliance",
+     "item": "https://cbrock84.github.io/headcount/skills/people/employment-compliance/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">People</a> / Employment compliance</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Employment compliance</h1>
+<p class="lede">Covers the employment rules that carry real penalties — exempt and non-exempt classification, overtime and hours, employee versus contractor status, work authorization and recordk…</p>
+<ul class="facts"><li><a href="../">People</a></li><li class="mono">employment-compliance</li><li>version 1.1.0</li><li>MIT license</li><li>9 outside sources</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Covers the employment rules that carry real penalties — exempt and non-exempt classification, overtime and hours, employee versus contractor status, work authorization and recordkeeping, accommodation requests, and the notices and retention obligations that go with them. Use this to classify a role, review a contractor arrangement, respond to an accommodation request, work out what records to keep and for how long, or sanity-check a practice you inherited.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the People department, with 11 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install people@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/people/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install people@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/people</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/people/skills/employment-compliance</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/people/skills/employment-compliance/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>This is the area where a well-intentioned decision made quickly costs the most later, because the mistakes are cheap to make, invisible for years, and expensive per-employee once found.</p>
+<p><strong>This structures the questions and the common failure patterns. Employment law varies by country, state and locality, changes often, and turns on specific facts — get a qualified employment adviser before acting on a classification, a termination, or a policy that applies to everyone.</strong></p>
+<h3>Classification is decided by the work, not by the title or the agreement</h3>
+<p><strong>Exempt versus non-exempt</strong> determines whether someone is owed overtime. It turns on what the person actually does day to day and on a salary threshold, not on being salaried, having a senior title, or preferring it that way. A misclassified role accrues unpaid overtime quietly and for everyone in it.</p>
+<p><strong>Employee versus contractor</strong> turns on control and independence — who decides how, when and where the work is done, who supplies the tools, whether the person serves other clients, and how integrated the work is with the business. A signed contractor agreement does not settle it. The common pattern that fails is a long-term contractor who works your hours, on your equipment, under your direction, on core work.</p>
+<p>Reclassify when the facts change. A contractor who has become a de facto employee does not stay a contractor because nobody revisited it.</p>
+<h3>Hours, breaks and the records that prove them</h3>
+<p>Non-exempt time has to be recorded, including work done outside scheduled hours. Answering messages after hours is time worked, and an organization that expects it while not recording it has created an unpaid-hours exposure with an audit trail in its own chat logs.</p>
+<p>Rules on breaks, rest periods, split shifts, on-call time and travel time vary sharply by jurisdiction and are the ones most often missed by a policy written for headquarters and applied everywhere.</p>
+<h3>Work authorization and personnel records</h3>
+<p>Verify work authorization consistently for everyone, on the same timeline, using the same process. Inconsistency is itself the problem: applying extra scrutiny to some candidates is a discrimination exposure independent of the underlying check.</p>
+<p>Keep personnel records separate by type. Medical and accommodation information, immigration verification, and investigation files belong in separate confidential files rather than in the general personnel file — access to each is a different question.</p>
+<h3>Accommodation is a conversation with a record, not a decision</h3>
+<p>When someone requests an accommodation — for disability, religion, or pregnancy in most regimes — what is owed is an interactive process: understand the limitation, discuss options, and either provide something workable or document why every option was an undue burden.</p>
+<p>Most failures are procedural rather than substantive. The request was handled informally by a manager, no record was kept, and there is nothing to show that the process happened.</p>
+<h3>Retention, notices, and the boring obligations</h3>
+<p>Required postings and notices, retention periods for payroll, hiring and leave records, and mandatory reporting all have specific durations and formats. None of them is interesting and all of them are checked first in a dispute, because they are the cheapest thing to check.</p>
+<p>Set retention by the longest applicable requirement, and suspend disposal entirely when litigation or an investigation is reasonably anticipated.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Never</h3>
+<ul>
+<li>Classify a role by title, by what the person prefers, or by what the last company did.</li>
+<li>Treat a signed contractor agreement as settling contractor status.</li>
+<li>Let a manager resolve an accommodation request without a record that the process happened.</li>
+<li>Apply one jurisdiction&#x27;s rules to everyone because the policy was written there.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/people/skills/employment-compliance/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/people/skills/employment-compliance/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-C/part-825">29 CFR Part 825 — Family and Medical Leave Act regulations</a> <span class="by">US Department of Labor, Wage and Hour Division</span><p>Employer coverage and employee eligibility, what counts as a serious health condition, intermittent leave, notice and certification, and reinstatement. Ends nearly every operational leave dispute.</p></li>
+<li><a href="https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/part-541">29 CFR Part 541 — exemption regulations</a> <span class="by">US Department of Labor, Wage and Hour Division</span><p>Whether a role can lawfully be classified exempt — the salary basis, salary level and duties tests. Organization design is judgment, but which levels may be exempt and what a manager must actually do is settled law.</p></li>
+<li><a href="https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274">Handbook for Employers M-274: guidance for completing Form I-9</a> <span class="by">US Citizenship and Immigration Services</span><p>Which documents are acceptable for employment eligibility verification, how to correct an error, what triggers reverification, and the retention clock.</p></li>
+<li><a href="https://www.dol.gov/agencies/whd">Wage and Hour Division</a> <span class="by">US Department of Labor</span><p>Federal wage and hour obligation — overtime, the regular rate, exemption tests, child labor, family and medical leave — including the fact sheets and opinion letters the agency itself enforces against.</p></li>
+<li><a href="https://www.dol.gov/agencies/whd/state/contacts">State Labor Offices directory</a> <span class="by">US Department of Labor</span><p>Which state agency to ask, and its site, when an employment question turns on state rather than federal law. There is no single open source for fifty states — this is the index that gets you to the right one.</p></li>
+<li><a href="https://www.dol.gov/agencies/whd/state/minimum-wage/history">Consolidated State Minimum Wage and Overtime tables</a> <span class="by">US Department of Labor</span><p>State-by-state minimum wage and state overtime rules in one maintained table, where the binding figure is whichever of state or federal is higher.</p></li>
+<li><a href="https://www.eeoc.gov/laws-guidance">EEOC Laws, Regulations, Guidance and MOUs</a> <span class="by">US Equal Employment Opportunity Commission</span><p>Federal anti-discrimination obligation as the agency that enforces it reads it — including guidance on selection procedures, accommodation, and automated decision tools in hiring.</p></li>
+<li><a href="https://www.nlrb.gov/cases-decisions">National Labor Relations Board — decisions and guidance</a> <span class="by">NLRB</span><p>What counts as protected concerted activity and as an unfair labor practice, for represented and unrepresented workforces alike.</p></li>
+<li><a href="https://www.dol.gov/agencies/whd/fact-sheets/17f-overtime-outside-sales">Fact Sheet 17F: exemption for outside sales employees</a> <span class="by">US Department of Labor, Wage and Hour Division</span><p>Whether a sales role is exempt from overtime — the inside against outside classification question that territory design quietly creates.</p></li>
+</ul>
+<h2>More in People</h2>
+<ul class="grid">
+<li class="card"><a href="../benefits-and-leave/">Benefits and leave</a><p>Designs and runs employee benefits and leave — health and retirement plans, leave policy, cost and renewal, and the administration that keeps them compliant.</p></li>
+<li class="card"><a href="../chief-human-resources-officer/">Chief Human Resources Officer</a><p>Owns the organization itself: org design, hiring, performance, compensation, development, culture, and employee relations.</p></li>
+<li class="card"><a href="../compensation-and-leveling/">Compensation and leveling</a><p>Builds and maintains the leveling framework and pay structure — level definitions, salary bands, benchmarking, pay equity, and how raises and promotions are decided.</p></li>
+<li class="card"><a href="../employee-relations/">Employee relations</a><p>Handles the difficult human situations — grievances, complaints, investigations, conflict, and separations conducted properly.</p></li>
+<li class="card"><a href="../hiring-and-interviewing/">Hiring and interviewing</a><p>Designs and runs hiring — role definition, sourcing, interview loop design, structured evaluation, and the decision itself.</p></li>
+<li class="card"><a href="../learning-and-development/">Learning and development</a><p>Builds capability — skills gaps, career frameworks, training that transfers to the job, and internal mobility.</p></li>
+<li class="card"><a href="../onboarding-and-offboarding/">Onboarding and offboarding</a><p>Designs the joining and leaving experience — first-day readiness, ramp to productivity, knowledge capture, and clean exits.</p></li>
+<li class="card"><a href="../org-design/">Org design</a><p>Designs how an organization is structured — reporting lines, team boundaries, spans and layers, role definition, and workforce planning against the strategy.</p></li>
+<li class="card"><a href="../payroll-operations/">Payroll operations</a><p>Runs the pay cycle so it is right, on time, and provable — the calendar and cutoffs, what feeds pay from the HRIS and time systems, gross-to-net and the deductions in it, multi-ju…</p></li>
+<li class="card"><a href="../performance-management/">Performance management</a><p>Runs performance systems that change behavior — expectations, feedback, review cycles, calibration, and handling underperformance.</p></li>
+<li class="card"><a href="../workforce-planning/">Workforce planning</a><p>Plans the shape and size of the workforce — demand for roles, build-versus-buy, attrition, and sequencing hiring against budget.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

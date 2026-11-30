@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule development and analysis: AI skill for Program Management Office | Headcount</title>
+<meta name="description" content="Builds and interrogates a project schedule — logic-driven sequencing, dependency types and lags, float and the critical path, resource loading and leveling, schedule risk analysis…">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/pmo/schedule-development-and-analysis/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Schedule development and analysis: AI skill for Program Management Office | Headcount">
+<meta property="og:description" content="Builds and interrogates a project schedule — logic-driven sequencing, dependency types and lags, float and the critical path, resource loading and leveling, schedule risk analysis…">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/pmo/schedule-development-and-analysis/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/pmo/schedule-development-and-analysis/",
+   "url": "https://cbrock84.github.io/headcount/skills/pmo/schedule-development-and-analysis/",
+   "headline": "Schedule development and analysis",
+   "name": "Schedule development and analysis",
+   "description": "Builds and interrogates a project schedule — logic-driven sequencing, dependency types and lags, float and the critical path, resource loading and leveling, schedule risk analysis, and measuring progress against a baseline rather than against optimism. Use this to construct a schedule, audit one you have inherited, find out why a plan keeps slipping, work out what a date change actually costs, or judge whether a reported percentage complete means anything.",
+   "articleSection": "Program Management Office",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/pmo/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/pmo/skills/schedule-development-and-analysis/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Program Management Office",
+     "item": "https://cbrock84.github.io/headcount/skills/pmo/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Schedule development and analysis",
+     "item": "https://cbrock84.github.io/headcount/skills/pmo/schedule-development-and-analysis/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Program Management Office</a> / Schedule development and analysis</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Schedule development and analysis</h1>
+<p class="lede">Builds and interrogates a project schedule — logic-driven sequencing, dependency types and lags, float and the critical path, resource loading and leveling, schedule risk analysis…</p>
+<ul class="facts"><li><a href="../">Program Management Office</a></li><li class="mono">schedule-development-and-analysis</li><li>version 1.1.0</li><li>MIT license</li><li>1 outside source</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Builds and interrogates a project schedule — logic-driven sequencing, dependency types and lags, float and the critical path, resource loading and leveling, schedule risk analysis, and measuring progress against a baseline rather than against optimism. Use this to construct a schedule, audit one you have inherited, find out why a plan keeps slipping, work out what a date change actually costs, or judge whether a reported percentage complete means anything.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Program Management Office department, with 8 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install pmo@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/pmo/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install pmo@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/pmo</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/pmo/skills/schedule-development-and-analysis</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/pmo/skills/schedule-development-and-analysis/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>A schedule is a model of how work connects. Most schedules in circulation are a list of dates someone typed, which looks the same in a status deck and behaves completely differently when anything moves.</p>
+<h3>Build it from logic, not from dates</h3>
+<p>Every task except the first and last should be connected to something. A task with a date and no predecessor is an assertion; a task with a predecessor is a plan, because when the predecessor moves the task moves with it and the schedule tells you so.</p>
+<ul>
+<li><strong>Finish-to-start</strong> is the default and covers most real dependencies.</li>
+<li><strong>Start-to-start and finish-to-finish</strong> describe overlapping work honestly and are worth using rather than faking the overlap with an earlier date.</li>
+<li><strong>Lags</strong> should represent something real — curing time, a notice period, a review window. A lag used to make dates line up is a hidden assumption.</li>
+</ul>
+<p><strong>Hard-coded date constraints are where schedules go to die.</strong> Each one severs the logic at that point, so slippage upstream stops propagating and the schedule keeps reporting a date it can no longer support.</p>
+<h3>Float is the information, and the critical path is the consequence</h3>
+<p>Float is how long a task can slip before it moves the end date. The critical path is the chain with none. Attention belongs there and almost nowhere else — expediting work with three weeks of float buys nothing and consumes the same management capacity.</p>
+<p>Two readings worth taking regularly: <strong>near-critical chains</strong>, which become critical after one bad week and are where surprises come from, and <strong>negative float</strong>, which means the schedule is already telling you the date is impossible and someone has not looked.</p>
+<h3>Load resources before you believe the dates</h3>
+<p>A schedule that assumes the same three people work on five parallel tasks is fiction that will resolve itself as a delay. Load the named constraint — the one team, the one approver, the one environment — and level it. Leveling extends the schedule; that extension was always there, it was just unrecorded.</p>
+<h3>Analyze schedule risk rather than adding a buffer at the end</h3>
+<p>Durations are ranges. Running the schedule with ranges rather than single durations shows something a buffer cannot: paths that merge. Where several chains converge on one milestone, the milestone waits for the latest of them, so the probability of hitting the date is far lower than the probability of any single chain hitting its own — which is why plans with many parallel workstreams slip even when no individual stream looks late.</p>
+<p>A buffer at the end of the plan protects the end date. A buffer in front of each merge point protects the plan.</p>
+<h3>Measure progress against the baseline, not against effort</h3>
+<p>Keep a baseline and compare to it, or &quot;we are 70% done&quot; has nothing to be 70% of.</p>
+<p>The useful comparison is three-way: what was planned to be complete by now, what is actually complete, and what it cost to get there. Those three answer different questions — the first two give you schedule performance, the last two give you cost performance, and a project can be ahead on one and badly behind on the other.</p>
+<p><strong>Percentage complete on in-progress work is where reporting rots.</strong> A task reported at 90% for three weeks is not 90% complete. Binary reporting — not started, in progress, done — with small enough tasks that &quot;done&quot; arrives often is more honest and takes less time to maintain.</p>
+<h3>Auditing a schedule you inherited</h3>
+<p>Look for these in order, because each one invalidates everything after it: tasks with no predecessor or successor, hard date constraints, negative float, durations longer than a reporting period, tasks that have been 90% complete for more than one period, and a baseline that has been re-set so often it no longer means anything.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Never</h3>
+<ul>
+<li>Accept a date on a task with no logic behind it.</li>
+<li>Hard-code a constraint to make a date hold. It stops the schedule from telling you the truth.</li>
+<li>Report percentage complete on a task whose remaining work nobody has re-estimated.</li>
+<li>Re-baseline to make variance disappear. Re-baseline when scope genuinely changed, and say which.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/pmo/skills/schedule-development-and-analysis/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/pmo/skills/schedule-development-and-analysis/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://www.gao.gov/products/gao-16-89g">GAO Schedule Assessment Guide: best practices for project schedules</a> <span class="by">US Government Accountability Office</span><p>Whether a schedule is reliable — the ten criteria an auditor applies, covering the work breakdown, sequencing, resource loading, critical path, total float and schedule risk analysis.</p></li>
+</ul>
+<h2>More in Program Management Office</h2>
+<ul class="grid">
+<li class="card"><a href="../benefits-realization/">Benefits realization</a><p>Ensures projects deliver the value they were approved on — defining measurable benefits, baselining, tracking after delivery, and honest post-implementation review.</p></li>
+<li class="card"><a href="../change-and-adoption/">Change and adoption</a><p>Gets people to actually use what was delivered — stakeholder analysis, communication, training, resistance, and measuring adoption.</p></li>
+<li class="card"><a href="../dependency-and-risk-management/">Dependency and risk management</a><p>Manages delivery risk and cross-team dependencies — identifying, sizing, mitigating and escalating what could stop the work.</p></li>
+<li class="card"><a href="../estimating-and-contingency/">Estimating and contingency</a><p>Produces a cost or effort estimate someone can defend — decomposing the work, choosing between analogous, parametric and bottom-up methods, documenting the basis and its assumptio…</p></li>
+<li class="card"><a href="../head-of-pmo/">Head of the PMO</a><p>The EPMO lead&#x27;s remit — what the PMO governs, what it must never become, and how it earns standing rather than compliance.</p></li>
+<li class="card"><a href="../portfolio-governance/">Portfolio governance</a><p>Governs the portfolio of work — intake, prioritization, stage gates, resource contention, and stopping things.</p></li>
+<li class="card"><a href="../program-management/">Program management</a><p>Plans and drives cross-functional programs to delivery — scope, sequencing, dependencies, status, risk, and the escalations that keep work moving.</p></li>
+<li class="card"><a href="../project-delivery/">Project delivery</a><p>Plans and delivers a single project — scope, estimation, scheduling, critical path, tracking, and recovering when it slips.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

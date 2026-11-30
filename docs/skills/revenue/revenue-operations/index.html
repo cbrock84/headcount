@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue operations: AI skill for Revenue | Headcount</title>
+<meta name="description" content="Runs the mechanics of the revenue engine — lead lifecycle definitions, routing, CRM hygiene, forecasting process, pipeline reporting, and the marketing-to-sales handoff.">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/revenue/revenue-operations/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Revenue operations: AI skill for Revenue | Headcount">
+<meta property="og:description" content="Runs the mechanics of the revenue engine — lead lifecycle definitions, routing, CRM hygiene, forecasting process, pipeline reporting, and the marketing-to-sales handoff.">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/revenue/revenue-operations/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/revenue/revenue-operations/",
+   "url": "https://cbrock84.github.io/headcount/skills/revenue/revenue-operations/",
+   "headline": "Revenue operations",
+   "name": "Revenue operations",
+   "description": "Runs the mechanics of the revenue engine — lead lifecycle definitions, routing, CRM hygiene, forecasting process, pipeline reporting, and the marketing-to-sales handoff. Use this to fix a broken handoff, define lifecycle stages, improve forecast accuracy, clean up CRM data, design territory or routing rules, or diagnose why pipeline numbers are not trusted.",
+   "articleSection": "Revenue",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/revenue/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/revenue/skills/revenue-operations/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Revenue",
+     "item": "https://cbrock84.github.io/headcount/skills/revenue/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Revenue operations",
+     "item": "https://cbrock84.github.io/headcount/skills/revenue/revenue-operations/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Revenue</a> / Revenue operations</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Revenue operations</h1>
+<p class="lede">Runs the mechanics of the revenue engine — lead lifecycle definitions, routing, CRM hygiene, forecasting process, pipeline reporting, and the marketing-to-sales handoff.</p>
+<ul class="facts"><li><a href="../">Revenue</a></li><li class="mono">revenue-operations</li><li>version 1.1.0</li><li>MIT license</li><li>7 outside sources</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Runs the mechanics of the revenue engine — lead lifecycle definitions, routing, CRM hygiene, forecasting process, pipeline reporting, and the marketing-to-sales handoff. Use this to fix a broken handoff, define lifecycle stages, improve forecast accuracy, clean up CRM data, design territory or routing rules, or diagnose why pipeline numbers are not trusted.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Revenue department, with 9 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install revenue@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/revenue/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install revenue@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/revenue</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/revenue/skills/revenue-operations</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/revenue/skills/revenue-operations/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<h3>Definitions before dashboards</h3>
+<p>Most revenue reporting arguments are definitional. Write down and get agreement on, in one place:</p>
+<ul>
+<li>What each <strong>lifecycle stage</strong> means and the observable event that moves a record into it.</li>
+<li>What makes a lead <strong>qualified</strong> — and by whose judgment.</li>
+<li>When an opportunity is <strong>created</strong>, and what evidence is required.</li>
+<li>What each <strong>pipeline stage</strong> requires to be entered, stated as a buyer action rather than a seller feeling. &quot;Prospect has confirmed budget&quot; is observable; &quot;showing strong interest&quot; is not.</li>
+<li>What <strong>closed-lost</strong> means versus stalled, and when a stalled deal exits the pipeline automatically.</li>
+</ul>
+<p>Without these, every number is negotiable and forecasting is a genre of fiction.</p>
+<h3>The handoff</h3>
+<p>Where most revenue leaks. Specify: the exact criteria for passing a lead, the SLA for first contact, what context transfers with it, and the route back when it is rejected — including the reason, recorded.</p>
+<p>A rejection loop with no recorded reason means marketing keeps sending the same unqualified leads, and both sides believe the other is the problem.</p>
+<h3>Lead scoring</h3>
+<p>Scoring exists to route attention, not to produce a number. If sellers do not change what they work on because of the score, it is decoration.</p>
+<p>Score on two independent dimensions and keep them separate:</p>
+<ul>
+<li><strong>Fit</strong> — do they look like a customer? Company size, industry, geography, role and seniority, technology in use. Static, knowable before any engagement.</li>
+<li><strong>Intent</strong> — are they acting like a buyer now? Pricing page visits, repeat sessions, demo request, content depth, response to outreach. Dynamic, and it decays.</li>
+</ul>
+<p>Collapsing the two into one score is the standard mistake: a perfect-fit account with no activity and a poor-fit account browsing aggressively land on the same number and get treated identically, which is wrong in both directions.</p>
+<p>Build the model from closed-won and closed-lost history, not intuition. Look at what actually separated the two, and be prepared for the finding that a favored attribute has no predictive value.</p>
+<p>Decay intent scores over time and recalibrate on a schedule. A scoring model built once and never revisited drifts as the market and the product change, and nobody notices because it keeps producing numbers.</p>
+<h3>Forecasting</h3>
+<p>Forecast accuracy comes from process, not optimism.</p>
+<ul>
+<li>Stage-based probabilities derived from your own historical conversion, recalculated periodically — not from defaults.</li>
+<li>Commit, best case, and pipeline reported separately.</li>
+<li>Every forecasted deal has a date and a next step. A deal with neither is not in the forecast.</li>
+<li>Track forecast accuracy itself, by rep. It is the only way to know whose numbers to trust and it improves quickly once measured.</li>
+</ul>
+<h3>CRM hygiene</h3>
+<p>Data quality decays continuously. Required fields at stage gates, validation at entry, scheduled duplicate merges, and automatic aging of stale records. Rely on discipline alone and the data will be unusable within two quarters.</p>
+<p>Never require a field whose value is not used in a decision. Every unnecessary field trains sellers to enter garbage in all of them.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Tooling</h3>
+<p>CRM: Salesforce, HubSpot, Pipedrive, Zoho CRM, and similar. The CRM is the record for pipeline. Anything that disagrees with it is a report, not a number.</p>
+<p>Enrichment and routing: Clay, ZoomInfo, Apollo, Chili Piper, and similar.</p>
+<p>Forecasting and conversation data: Clari, Gong, and similar — useful once you have enough deals for a pattern to mean anything.</p>
+<h3>Never</h3>
+<ul>
+<li>Change a definition without restating history on the new one. A metric that moved because you redefined it is not a result.</li>
+<li>Report a forecast number you cannot trace back to named deals.</li>
+<li>Let two systems each keep their own version of the same field. Pick the source of truth and make the other read from it.</li>
+<li>Score leads with a model you cannot explain to the reps who have to work them.</li>
+</ul>
+<h3>Return contract</h3>
+<p>State the definitional gaps found, the process change proposed, what it costs sellers in time, and the metric that will show it worked.</p>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/revenue/skills/revenue-operations/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/revenue/skills/revenue-operations/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://asc.fasb.org/">FASB Accounting Standards Codification</a> <span class="by">Financial Accounting Standards Board</span><p>US GAAP as it actually reads — revenue recognition, leases, impairment. The Basic View is free with an account and the text is copyrighted: cite the ASC number, do not reproduce the wording.</p></li>
+<li><a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-310">16 CFR Part 310 — Telemarketing Sales Rule</a> <span class="by">US Federal Trade Commission</span><p>What an outbound seller must disclose before taking payment, which misrepresentations are prohibited, and what records the program must keep. The rule that makes a call script lawful or not.</p></li>
+<li><a href="https://www.law.cornell.edu/ucc/2">Uniform Commercial Code, Article 2 — Sales</a> <span class="by">American Law Institute and Uniform Law Commission</span><p>When a contract for goods is formed, whose terms prevail in a battle of the forms, and what warranty disclaimer language is effective. Settles a purchase-order-versus-order-form dispute as law rather than as negotiating posture.</p></li>
+<li><a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section7001&amp;num=0&amp;edition=prelim">15 U.S.C. 7001 — Electronic Signatures in Global and National Commerce Act</a> <span class="by">US Congress, via the Office of the Law Revision Counsel</span><p>Whether an electronically signed contract, a clickwrap acceptance or an emailed order form is enforceable, and what consumer consent steps must precede it.</p></li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2014/910/oj">Regulation (EU) 910/2014 — eIDAS</a> <span class="by">Publications Office of the European Union</span><p>Whether an electronic signature has legal effect in the EU and which of the three tiers a given contract requires. Settles whether an ordinary e-signature suffices for a particular European deal.</p></li>
+<li><a href="https://www.federalregister.gov/documents/2020/02/25/2020-02296/commission-guidance-on-managements-discussion-and-analysis-of-financial-condition-and-results-of">Commission Guidance on Management&#x27;s Discussion and Analysis, Release 33-10751</a> <span class="by">US Securities and Exchange Commission</span><p>What a company must do when it publishes an operating metric — define it, disclose how it is calculated, apply it consistently, and explain any change in method. It disciplines metrics like recurring revenue and net retention without defining them, which is the honest ceiling on authority here.</p></li>
+<li><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&amp;sectionNum=2751">California Labor Code 2751 — commission agreements in writing</a> <span class="by">California Legislative Counsel</span><p>Whether a commission arrangement is enforceable. California requires a signed written contract setting out how commission is computed and paid, which settles whether a plan can be changed mid-year by email.</p></li>
+</ul>
+<h2>More in Revenue</h2>
+<ul class="grid">
+<li class="card"><a href="../activation/">Activation</a><p>Gets new users from signup to first real value — signup flow, onboarding, time-to-value, and the early experience that determines whether someone becomes a user or a lapsed account.</p></li>
+<li class="card"><a href="../chief-revenue-officer/">Chief Revenue Officer</a><p>Owns the revenue engine end to end: sales, monetization, pricing, customer success, retention, and partnerships.</p></li>
+<li class="card"><a href="../deal-negotiation/">Deal negotiation</a><p>Negotiates a commercial deal without giving away the terms that matter — preparing your walk-away and theirs, trading concessions rather than conceding them, recognizing the tacti…</p></li>
+<li class="card"><a href="../outbound-prospecting/">Outbound prospecting</a><p>Finds, qualifies, and reaches prospects through cold outreach — list building, qualification criteria, cold email and multi-channel sequences, and the follow-up that actually gets…</p></li>
+<li class="card"><a href="../pricing-and-packaging/">Pricing and packaging</a><p>Sets price, structures packages and tiers, and designs the monetization surfaces that carry them — upgrade paths, paywalls, and offer construction.</p></li>
+<li class="card"><a href="../referral-programs/">Referral programs</a><p>Designs and improves referral, affiliate, and word-of-mouth programs — incentive structure, mechanics, timing, and fraud control.</p></li>
+<li class="card"><a href="../retention/">Retention</a><p>Diagnoses and reduces churn — cancellation flows, save offers, failed-payment recovery, at-risk detection, and the product and service causes underneath.</p></li>
+<li class="card"><a href="../sales-compensation-and-territory/">Sales compensation and territory</a><p>Designs quotas, territories and commission plans that produce the behavior the business needs — sizing territories against real potential, setting quotas people can hit often enou…</p></li>
+<li class="card"><a href="../sales-enablement/">Sales enablement</a><p>Builds what a sales team needs to sell — pitch decks, one-pagers, objection handling, competitive battlecards, demo scripts, and case studies.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>

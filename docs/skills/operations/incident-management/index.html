@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident management: AI skill for Operations | Headcount</title>
+<meta name="description" content="Runs an operational incident from detection to closed action — declaring it and naming a commander, separating the people restoring service from the people communicating, keeping…">
+<link rel="canonical" href="https://cbrock84.github.io/headcount/skills/operations/incident-management/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Incident management: AI skill for Operations | Headcount">
+<meta property="og:description" content="Runs an operational incident from detection to closed action — declaring it and naming a commander, separating the people restoring service from the people communicating, keeping…">
+<meta property="og:url" content="https://cbrock84.github.io/headcount/skills/operations/incident-management/">
+<meta property="og:image" content="https://cbrock84.github.io/headcount/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://cbrock84.github.io/headcount/skills/operations/incident-management/",
+   "url": "https://cbrock84.github.io/headcount/skills/operations/incident-management/",
+   "headline": "Incident management",
+   "name": "Incident management",
+   "description": "Runs an operational incident from detection to closed action — declaring it and naming a commander, separating the people restoring service from the people communicating, keeping a timeline as it happens, deciding when it is over, and running a review that produces a small number of changes someone actually completes. Use this to set up an incident process, run one, work out why the same failure keeps recurring, or fix a review practice that generates findings nobody closes.",
+   "articleSection": "Operations",
+   "inLanguage": "en-US",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Chris Brock"
+   },
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://cbrock84.github.io/headcount/skills/operations/"
+   },
+   "sameAs": "https://github.com/cbrock84/headcount/blob/main/plugins/operations/skills/incident-management/SKILL.md"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Skills",
+     "item": "https://cbrock84.github.io/headcount/skills/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Operations",
+     "item": "https://cbrock84.github.io/headcount/skills/operations/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Incident management",
+     "item": "https://cbrock84.github.io/headcount/skills/operations/incident-management/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../../skills/">Headcount</a>
+<nav>
+<a href="../../../skills/">All skills</a>
+<a href="../../../org-chart.html">Org chart</a>
+<a href="https://github.com/cbrock84/headcount">GitHub</a>
+</nav>
+</header>
+<p class="crumbs"><a href="../../">Skills</a> / <a href="../">Operations</a> / Incident management</p>
+<main>
+<p class="eyebrow">Skill</p>
+<h1>Incident management</h1>
+<p class="lede">Runs an operational incident from detection to closed action — declaring it and naming a commander, separating the people restoring service from the people communicating, keeping…</p>
+<ul class="facts"><li><a href="../">Operations</a></li><li class="mono">incident-management</li><li>version 1.1.0</li><li>MIT license</li><li>3 outside sources</li></ul>
+<h2>When it loads</h2>
+<p class="prose">Your assistant reads this description and loads the skill when a request matches it. Nothing else is in context until then.</p>
+<blockquote class="trigger prose"><p>Runs an operational incident from detection to closed action — declaring it and naming a commander, separating the people restoring service from the people communicating, keeping a timeline as it happens, deciding when it is over, and running a review that produces a small number of changes someone actually completes. Use this to set up an incident process, run one, work out why the same failure keeps recurring, or fix a review practice that generates findings nobody closes.</p></blockquote>
+<h2>Add it to your assistant</h2>
+<p class="prose">This skill ships in the Operations department, with 11 others.</p>
+<div class="panel">
+<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<pre><code>/plugin marketplace add cbrock84/headcount
+/plugin install operations@headcount</code></pre>
+<h3>ChatGPT and Codex</h3>
+<p>This department is packaged for the ChatGPT plugin directory and not listed there yet. Until it is, add this repository as a plugin marketplace, or copy <code>plugins/operations/skills/</code> into <code>.agents/skills/</code> in your own project.</p>
+<h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Copilot CLI</a></h3>
+<pre><code>copilot plugin marketplace add cbrock84/headcount
+copilot plugin install operations@headcount</code></pre>
+<h3><a href="https://cursor.com/docs/plugins">Cursor</a></h3>
+<p>The repository is a Cursor plugin marketplace. On a Teams or Enterprise plan, import it under Dashboard, Plugins &amp; MCPs, New marketplace, Import from a repository. To try this department on one machine, copy <code>plugins/operations</code> into <code>~/.cursor/plugins/local/</code> and reload the window.</p>
+<h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
+<p>Gemini CLI installs one skill at a time:</p>
+<pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/operations/skills/incident-management</code></pre>
+<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+</div>
+<h2>What the skill tells the assistant</h2>
+<p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/operations/skills/incident-management/SKILL.md">View the source on GitHub</a>.</p>
+<div class="prose">
+<p>An incident is any unplanned disruption significant enough that normal work stops until it is resolved. The discipline exists because the instincts that serve people well in ordinary work — investigate thoroughly, decide carefully, keep everyone informed — all fail under time pressure unless someone has structured them in advance.</p>
+<p>This covers operational incidents generally. For security incidents, where evidence preservation and disclosure obligations change the order of operations, see <code>security:incident-response</code>.</p>
+<h3>Declare it, and say so out loud</h3>
+<p>The most expensive minutes are the ones spent deciding whether this is an incident. Set a low threshold for declaring and accept that some declarations will be withdrawn — an incident stood down after twenty minutes costs far less than one that ran for two hours as a conversation between three people who each assumed someone else had it.</p>
+<p>Severity should be defined in advance, in terms of customer impact rather than internal inconvenience, with each level carrying a stated response: who is notified, how fast, and who can be woken.</p>
+<h3>Name a commander who does not fix anything</h3>
+<p>One person owns the incident: they decide, they sequence, they assign. <strong>They should not be the person with their hands in the system</strong> — the moment the commander starts debugging, nobody is running the incident and the timeline stops being kept.</p>
+<p>Separate three roles even in a small response: the commander, the people restoring service, and one person handling communication. Combining the first and third is survivable; combining the first and second is how incidents run long without anyone noticing they have.</p>
+<h3>Restore first, understand later</h3>
+<p>The goal during the incident is service restored, not cause understood. Roll back, fail over, disable the feature, add capacity — whatever returns the customer to working. Diagnosis is tomorrow&#x27;s work, and pursuing it while people are affected is the most common way a thirty-minute outage becomes a four-hour one.</p>
+<p><strong>Preserve what you will need to diagnose before you destroy it.</strong> Capture logs, a snapshot, the current state — then restore. This is the one step where a minute spent now saves the entire review.</p>
+<h3>Keep a timeline while it is happening</h3>
+<p>Written as it happens, not reconstructed afterward. What was observed, what was changed, at what time, by whom. Memory of an incident is unreliable within hours and the timeline is what makes the review worth anything.</p>
+<p>One channel, and everything in it. Side conversations produce a response where two people are acting on different information.</p>
+<h3>Communicate on a rhythm, including when there is nothing new</h3>
+<p>Say what is happening, what you are doing, what the impact is, and when you will next update — then send that next update on time even if it says nothing has changed. Silence is read as absence, and the update cost is trivial compared to the calls it prevents.</p>
+<p>Do not speculate on cause while the incident is open. An early theory shared externally and later withdrawn does more damage than the outage.</p>
+<h3>Declare it over deliberately</h3>
+<p>Service restored is not the same as incident closed. Confirm recovery is holding, confirm the backlog it created has been worked through, and say explicitly that it is over so people can stop.</p>
+<h3>Run the review on the system, not the person</h3>
+<p>Within a few days, while memory is fresh. The question is what about the system made this failure possible and made it take this long to resolve — not who typed the command. A review that produces blame produces less information every subsequent time, because people stop volunteering what actually happened.</p>
+<p><strong>Produce one or two changes, not fifteen.</strong> A short list that gets done beats a thorough list that does not, and an unclosed action from a previous incident is the most common finding in the next one. Track them to completion somewhere visible, with owners and dates.</p>
+<h3>Sources</h3>
+<p><code>references/sources.md</code> in this skill lists the outside authorities that settle the questions here — what each one is authoritative for, and what you may do with it. Check them before answering on anything they cover, and cite what you used. Most are free to read and not free to reproduce; the use note on each is binding.</p>
+<h3>Never</h3>
+<ul>
+<li>Debug while nobody is commanding.</li>
+<li>Destroy the state you will need to diagnose in order to restore a minute sooner.</li>
+<li>Skip a scheduled update because there is nothing new to say.</li>
+<li>Close a review with more actions than the organization will actually complete.</li>
+</ul>
+<h3>Company context</h3>
+<p>Before answering, look for the company profile: the file <code>.headcount/company.md</code> in the working folder, or a document titled &quot;Headcount company profile&quot; in the conversation, the project&#x27;s instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that <code>executive:company-onboarding</code> records them so they are not asked again.</p>
+<h3>Other departments</h3>
+<p>A skill written as <code>department:skill</code> belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. <code>references/departments.md</code> in this skill lists each department this skill names, with the install step for Claude Code and for ChatGPT.</p>
+</div>
+<h2>Files it ships with</h2>
+<p class="prose note">Loaded only when the skill calls for them.</p>
+<ul class="prose"><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/operations/skills/incident-management/references/departments.md">references/departments.md</a></li><li><a class="mono" href="https://github.com/cbrock84/headcount/blob/main/plugins/operations/skills/incident-management/references/sources.md">references/sources.md</a></li></ul>
+<h2>Sources it checks against</h2>
+<p class="prose note">Where a question has an outside authority, the skill points the assistant at it instead of answering from memory.</p>
+<ul class="sources">
+<li><a href="https://www.fema.gov/emergency-managers/nims">National Incident Management System doctrine</a> <span class="by">Federal Emergency Management Agency</span><p>Who is in charge during an incident and how command transfers — incident command structure, unified command, span of control, and the action-plan cycle. Settles the role and escalation disputes that incidents actually produce.</p></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61: Incident Response Recommendations and Considerations</a> <span class="by">NIST</span><p>What an incident response capability must contain and what evidence must be captured at each stage. The current revision is a substantial rewrite that drops the older four-phase framing, so do not mix guidance across revisions.</p></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST SP 800-34: Contingency Planning Guide for Federal Information Systems</a> <span class="by">NIST</span><p>What recovery time and recovery point objectives formally mean, what a business impact analysis must contain, and which plan covers what — contingency, disaster recovery, continuity of operations.</p></li>
+</ul>
+<h2>More in Operations</h2>
+<ul class="grid">
+<li class="card"><a href="../business-continuity-and-resilience/">Business continuity and resilience</a><p>Plans for operating through disruption — impact analysis, recovery objectives, continuity plans, and the exercises that prove they work.</p></li>
+<li class="card"><a href="../capacity-and-demand-planning/">Capacity and demand planning</a><p>Matches operational capacity to expected demand — forecasting load, sizing teams and systems, managing queues, and deciding when to add capacity.</p></li>
+<li class="card"><a href="../chief-operating-officer/">Chief Operating Officer</a><p>Owns execution: how work actually gets done across the organization, including process, program management, capacity, vendors, supply chain, and service delivery.</p></li>
+<li class="card"><a href="../facilities-and-workplace/">Facilities and workplace</a><p>Runs the physical and hybrid workplace — space planning, leases, health and safety, office services, and the operational side of where people work.</p></li>
+<li class="card"><a href="../operating-cadence/">Operating cadence</a><p>Designs the rhythm an organization runs on — which reviews happen weekly, monthly and quarterly, what each one decides, who owns the numbers presented, and how a signal at the fro…</p></li>
+<li class="card"><a href="../process-design/">Process design</a><p>Designs, documents, and fixes operational processes — mapping the current state, finding where work actually stalls, redesigning the flow, and building controls that hold.</p></li>
+<li class="card"><a href="../procurement-and-sourcing/">Procurement and sourcing</a><p>Buys well — specifying need, running competitive sourcing, negotiating, and category strategy before a contract exists.</p></li>
+<li class="card"><a href="../quality-management/">Quality management</a><p>Builds quality into operations — defining standards, catching defects at the right point, root cause analysis, and continuous improvement.</p></li>
+<li class="card"><a href="../service-level-management/">Service level management</a><p>Defines and manages service levels — setting targets that reflect what customers need, measuring honestly, and handling breaches.</p></li>
+<li class="card"><a href="../supply-chain-and-logistics/">Supply chain and logistics</a><p>Manages the flow of goods and inputs — sourcing, inventory, lead times, fulfillment, and supply risk.</p></li>
+<li class="card"><a href="../vendor-management/">Vendor management</a><p>Selects, contracts, and manages suppliers and vendors — requirements, evaluation, negotiation support, onboarding, performance management, and exit.</p></li>
+</ul>
+</main>
+<footer>
+Headcount is open source under the MIT license. This page is generated from
+<a href="https://github.com/cbrock84/headcount">cbrock84/headcount</a> and checked on every change, so it matches the skill
+that installs.
+</footer>
+</div>
+</body>
+</html>
