@@ -85,6 +85,13 @@ fails for you, [open an issue](https://github.com/cbrock84/headcount/issues).
 Install as many departments as the project needs. Skills are addressed as `department:skill` —
 `security:threat-modeling`, `finance:unit-economics` — so names never collide.
 
+## Industry packs
+
+The same organization made specific to one industry. Each pack is its own repository, generated from this one on every release, and installs in place of the core.
+
+- **[headcount-education](https://github.com/cbrock84/headcount-education)** — An agent organization for people who make learning materials — the full cross-industry core, plus standards alignment, materials design and assessment.
+- **[headcount-industrial](https://github.com/cbrock84/headcount-industrial)** — An agent organization for companies that make and ship physical things — the full cross-industry core, plus the plant floor.
+
 ## Use
 
 Skills load themselves when a request matches. Ask a question in the department's territory and the
