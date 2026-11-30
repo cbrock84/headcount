@@ -1761,3 +1761,41 @@ changes its page. That is the same trade the README and the org chart already ma
   arrives is not known from this change.
 - The install steps repeat the README's. They are written in two places, and D48's caveat that
   the Copilot, Cursor and Gemini steps were not run end to end is printed on every page.
+
+---
+
+## D50. Publishing the industry packs — ✅ Resolved
+
+Two verticals have emitted cleanly in CI since D36 and existed nowhere a person could install
+from. `cbrock84/headcount-industrial` and `cbrock84/headcount-education` now exist, public and
+empty.
+
+- **(a) A script that emits, checks and pushes each vertical, run by a workflow when a release
+  is published here.** ← **chosen**
+- (b) Push `dist/` by hand when someone remembers. The packs then trail the core by however long
+  that is, and nothing records which core commit a pack came from.
+- (c) Publish on every push to `main`. A pack would move with every merge, including ones between
+  releases that the core itself has not tagged.
+- (d) A git subtree or submodule. Both make the pack repository something a person merges into,
+  which is the hand-editable copy D8 rules out.
+
+**Resolution: (a).** `scripts/publish-vertical.py` replaces the pack repository's tree with the
+emit and pushes one commit named for the core commit. The `publish packs` workflow runs it on a
+published release and passes the release tag, so `headcount-industrial` at `v1.2.0` is the core at
+`v1.2.0` plus the plant floor. It can also be started by hand, with a dry run.
+
+**Opt-in, not discovered.** Everything else about a vertical is found on disk so nothing has to be
+listed twice. Publishing is the exception on purpose: `publish = true` under `[repo]` is required,
+because the cost of forgetting it is a pack that does not ship, and the cost of the opposite
+default is a paid or unfinished pack pushed to a public repository.
+
+**The token.** The workflow's own token is read-only. The push uses `PACKS_PUBLISH_TOKEN`, a
+fine-grained token limited to the pack repositories, sent as a request header so it is never in a
+URL, a remote, or a log line.
+
+**What is not verified.** The script was run against local repositories: first publish into an
+empty one, a repeat with no changes, a changed skill, a tag, and a tag that already exists. It has
+not pushed to GitHub and the workflow has not run, because the secret does not exist yet. The
+README does not link the packs until a first publish has put something in them, and ChatGPT
+upload packages for the packs are not built by this change.
+
