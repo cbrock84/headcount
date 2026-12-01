@@ -60,6 +60,9 @@ recorded rather than being deleted.
 | D46 | Skills that calculate, and what a shipped script may do | ✅ Resolved |
 | D47 | Linking the live ChatGPT listings, and stating what the skills change | ✅ Resolved |
 | D48 | Installing in Cursor, GitHub Copilot CLI and Gemini CLI | ✅ Resolved |
+| D49 | A page for every skill | ✅ Resolved |
+| D50 | Publishing the industry packs | ✅ Resolved |
+| D51 | A hosted connector, now that ChatGPT refuses skills-only plugins | ✅ Resolved |
 
 ---
 
@@ -1798,4 +1801,42 @@ empty one, a repeat with no changes, a changed skill, a tag, and a tag that alre
 not pushed to GitHub and the workflow has not run, because the secret does not exist yet. The
 README does not link the packs until a first publish has put something in them, and ChatGPT
 upload packages for the packs are not built by this change.
+
+---
+
+## D51. A hosted connector, now that ChatGPT refuses skills-only plugins — ✅ Resolved
+
+On December 1, 2026 the OpenAI plugin portal rejected the Executive 1.1.0 update with "We are not
+accepting more skills-only submissions at this time." The rule covers updates, so the 1.0.1
+Executive and Technology listings are frozen and the other fourteen departments cannot be listed at
+all. A plugin is accepted when it carries an MCP server, and an MCP server cannot be added to an
+existing skills-only plugin, so the connector version is a new listing.
+
+- **(a) One new "Headcount" plugin holding all sixteen departments' skills and one connector on a
+  Cloudflare Worker, with read-only tools built from the calculators the skills already ship.**
+  ← **chosen**
+- (b) Sixteen plugins, one connector each. OpenAI allows one connector per plugin, so this is
+  sixteen endpoints, sixteen domain checks and sixteen reviews for the same seven tools.
+- (c) A connector that only wraps the skill text: a "get skill" tool. OpenAI's guidelines require
+  tools to add something ChatGPT cannot do natively and forbid a generic executor, so it would not
+  pass review, and it would be a second copy of the tree D8 rules out.
+- (d) Wait for OpenAI to reopen skills-only submissions. Nothing published says it will.
+
+**Resolution: (a).** `connector/` serves seven tools: the six D46 calculators and a department
+finder built from the manifests and skill descriptions D42 already reads. `connector/build.py` copies
+each calculator byte for byte under a banner, and `--check` fails on a stale copy, so the skill's
+script stays the one place the arithmetic is edited. The tests rerun every script's self-test cases
+through `tools/call`, and CI runs both. No sign-in and no storage, which keeps the review's privacy
+and security questions short and leaves nothing to breach.
+
+**Why Python on a Worker.** The calculators are standard-library Python. Cloudflare runs Python
+Workers on Pyodide, so the same files run in production, and porting them to TypeScript would make
+a second implementation to keep in step. The protocol code depends on nothing Cloudflare provides,
+so `serve.py` runs it locally and the tests run it without the Worker runtime.
+
+**What is not verified.** The Worker has not been deployed or run in Cloudflare's runtime, and no
+MCP client other than the tests has connected to it. The department finder ranks by shared words,
+weighted by how rare each word is; it is a pointer to the right department, not a classifier, and
+it was checked on a handful of questions only. Deploying, the domain route, the domain-check file,
+the privacy and terms pages, the plugin package and the submission are later changes.
 
