@@ -1,0 +1,6 @@
+# The Headcount MCP server as a Cloudflare Worker. Deploying, the domain route and the domain-check
+# file are the next change; this file only names the Worker and its entry point.
+name = "headcount-mcp"
+main = "src/entry.py"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["python_workers"]

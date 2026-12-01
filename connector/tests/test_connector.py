@@ -1,0 +1,279 @@
+"""Tests for the Headcount MCP server.
+
+The calculator cases are the skills' own `--self-test` cases, run again through `tools/call`, so the
+tool interface is checked against answers the scripts already prove. The last class starts the
+local server and talks to it over HTTP, the way a client would.
+
+    python3 connector/tests/test_connector.py
+"""
+import json
+import os
+import sys
+import threading
+import unittest
+import urllib.error
+import urllib.request
+
+CONNECTOR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(CONNECTOR, "src"))
+sys.path.insert(0, CONNECTOR)
+
+import headcount_mcp as mcp  # noqa: E402
+
+EXPECTED_TOOLS = {
+    "calculate_unit_economics", "calculate_runway", "calculate_test_sample_size", "estimate_three_point",
+    "calculate_quota_capacity", "calculate_queue_staffing", "find_headcount_department",
+}
+
+
+def call(name, arguments, identifier=1):
+    reply = mcp.handle({"jsonrpc": "2.0", "id": identifier, "method": "tools/call",
+                        "params": {"name": name, "arguments": arguments}})
+    return reply["result"]
+
+
+def ok(name, arguments):
+    outcome = call(name, arguments)
+    assert outcome["isError"] is False, outcome
+    assert json.loads(outcome["content"][0]["text"]) == outcome["structuredContent"]
+    return outcome["structuredContent"]
+
+
+class Protocol(unittest.TestCase):
+    def test_initialize_echoes_a_supported_version(self):
+        reply = mcp.handle({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                            "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                                       "clientInfo": {"name": "test", "version": "0"}}})
+        self.assertEqual(reply["result"]["protocolVersion"], "2025-06-18")
+        self.assertEqual(reply["result"]["serverInfo"]["name"], "headcount")
+        self.assertIn("tools", reply["result"]["capabilities"])
+
+    def test_initialize_offers_the_newest_for_an_unknown_version(self):
+        reply = mcp.handle({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                            "params": {"protocolVersion": "1999-01-01"}})
+        self.assertEqual(reply["result"]["protocolVersion"], mcp.PROTOCOL_VERSIONS[0])
+
+    def test_notification_gets_no_reply(self):
+        self.assertIsNone(mcp.handle({"jsonrpc": "2.0", "method": "notifications/initialized"}))
+
+    def test_ping(self):
+        self.assertEqual(mcp.handle({"jsonrpc": "2.0", "id": 7, "method": "ping"}),
+                         {"jsonrpc": "2.0", "id": 7, "result": {}})
+
+    def test_unknown_method(self):
+        self.assertEqual(mcp.handle({"jsonrpc": "2.0", "id": 2, "method": "resources/list"})["error"]["code"],
+                         -32601)
+
+    def test_unknown_tool(self):
+        reply = mcp.handle({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                            "params": {"name": "run_shell", "arguments": {}}})
+        self.assertEqual(reply["error"]["code"], -32602)
+
+    def test_bad_bodies(self):
+        self.assertEqual(mcp.handle_body("{not json")[1]["error"]["code"], -32700)
+        self.assertEqual(mcp.handle_body("[]")[1]["error"]["code"], -32600)
+        self.assertEqual(mcp.handle({"id": 1, "method": "ping"})["error"]["code"], -32600)
+
+
+class ToolList(unittest.TestCase):
+    def setUp(self):
+        self.tools = mcp.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]
+
+    def test_exactly_the_seven_tools(self):
+        self.assertEqual({t["name"] for t in self.tools}, EXPECTED_TOOLS)
+
+    def test_every_tool_declares_it_only_reads(self):
+        # OpenAI's review requires all three hints on every tool, set to what the tool does.
+        for t in self.tools:
+            hints = t["annotations"]
+            self.assertIs(hints["readOnlyHint"], True, t["name"])
+            self.assertIs(hints["destructiveHint"], False, t["name"])
+            self.assertIs(hints["openWorldHint"], False, t["name"])
+
+    def test_schemas_are_closed_and_described(self):
+        for t in self.tools:
+            schema = t["inputSchema"]
+            self.assertFalse(schema["additionalProperties"], t["name"])
+            self.assertTrue(set(schema["required"]) <= set(schema["properties"]), t["name"])
+            self.assertTrue(t["description"] and t["title"], t["name"])
+            for name, prop in schema["properties"].items():
+                self.assertIn("description", prop, f"{t['name']}.{name}")
+
+
+class Calculators(unittest.TestCase):
+    """Each case is one from the script's own self-test."""
+
+    def test_unit_economics(self):
+        r = ok("calculate_unit_economics", {"price": 100, "variable_cost": 20, "cac": 400,
+                                            "monthly_churn": 0.0, "horizon_months": 12})
+        self.assertEqual(r["contribution_per_month"], 80)
+        self.assertEqual(r["payback_months_ignoring_churn"], 5.0)
+        self.assertEqual(r["payback_months_with_churn"], 5)
+        self.assertEqual(r["lifetime_value_within_horizon"], 960)
+        self.assertEqual(r["ltv_to_cac"], 2.4)
+        r = ok("calculate_unit_economics", {"price": 100, "variable_cost": 0, "cac": 150,
+                                            "monthly_churn": 0.5, "horizon_months": 3})
+        self.assertEqual(r["expected_paying_months_within_horizon"], 1.8)
+        self.assertEqual(r["lifetime_value_within_horizon"], 175)
+        self.assertEqual(r["payback_months_with_churn"], 2)
+        r = ok("calculate_unit_economics", {"price": 100, "variable_cost": 0, "cac": 250, "monthly_churn": 0.5})
+        self.assertIsNone(r["payback_months_with_churn"])
+        self.assertEqual(r["horizon_months"], 36)
+
+    def test_runway(self):
+        r = ok("calculate_runway", {"cash": 1000, "monthly_revenue": 100, "monthly_costs": 200,
+                                    "downside_revenue_cut": 0.5})
+        self.assertEqual((r["runway_months_plan"], r["runway_months_downside"]), (10, 6))
+        self.assertIsNone(ok("calculate_runway", {"cash": 1000, "monthly_revenue": 200, "monthly_costs": 100,
+                                                  "downside_revenue_cut": 0})["runway_months_plan"])
+        self.assertEqual(ok("calculate_runway", {"cash": 1000, "monthly_revenue": 0, "monthly_costs": 100,
+                                                 "cost_growth": 1.0, "downside_revenue_cut": 0})
+                         ["runway_months_plan"], 3)
+
+    def test_sample_size(self):
+        r = ok("calculate_test_sample_size", {"baseline": 0.10, "relative_lift": 0.10, "daily_visitors": 4000})
+        self.assertEqual(r["visitors_per_variant"], 14751)
+        self.assertEqual((r["visitors_total"], r["weeks_to_run"], r["days_to_run"]), (29502, 2, 14))
+        r = ok("calculate_test_sample_size", {"baseline": 0.10, "relative_lift": 0.10, "variants": 3})
+        self.assertEqual(r["visitors_total"], 3 * 14751)
+        self.assertNotIn("weeks_to_run", r)
+        self.assertIn("note", r)
+
+    def test_three_point(self):
+        r = ok("estimate_three_point", {"items": [
+            {"name": "a", "optimistic": 1, "most_likely": 2, "pessimistic": 3},
+            {"name": "b, with a comma", "optimistic": 4, "most_likely": 5, "pessimistic": 12}]})
+        self.assertEqual(r["items"][0], {"item": "a", "expected": 2.0, "deviation": 0.33})
+        self.assertEqual(r["items"][1]["item"], "b, with a comma")
+        self.assertEqual(r["expected_total"], 8.0)
+        self.assertEqual(r["if_overruns_are_unrelated"]["p80"], 9.16)
+        self.assertEqual(r["if_overruns_move_together"]["p80"], 9.4)
+
+    def test_quota_capacity(self):
+        r = ok("calculate_quota_capacity", {"target": 6_000_000, "ramped_reps": 6, "ramping_reps": 2,
+                                            "quota_per_rep": 1_000_000, "expected_attainment": 0.75})
+        self.assertEqual(r["expected_bookings"], 5_250_000)
+        self.assertEqual(r["gap_to_target"], 750_000)
+        self.assertEqual(r["ramped_reps_needed_at_this_quota"], 8)
+        self.assertEqual(r["attainment_needed_from_this_team"], 0.86)
+
+    def test_queue_staffing(self):
+        r = ok("calculate_queue_staffing", {"contacts_per_hour": 200, "handle_seconds": 180,
+                                            "answer_within_seconds": 20, "service_level": 0.8,
+                                            "shrinkage": 0.3, "max_occupancy": 1.0})
+        self.assertEqual((r["workload_erlangs"], r["people_working_at_once"], r["people_to_schedule"]),
+                         (10.0, 14, 20))
+        self.assertEqual(ok("calculate_queue_staffing", {"contacts_per_hour": 200, "handle_seconds": 180,
+                                                         "answer_within_seconds": 20, "service_level": 0.8,
+                                                         "shrinkage": 0.0, "max_occupancy": 0.5})
+                         ["people_working_at_once"], 20)
+
+
+class BadInput(unittest.TestCase):
+    """Bad input comes back as a tool error the model can read, never as a crash."""
+
+    def error_text(self, name, arguments):
+        outcome = call(name, arguments)
+        self.assertTrue(outcome["isError"], outcome)
+        return outcome["content"][0]["text"]
+
+    def test_missing_argument(self):
+        self.assertIn("monthly_churn", self.error_text("calculate_unit_economics",
+                                                       {"price": 1, "variable_cost": 0, "cac": 1}))
+
+    def test_unknown_argument(self):
+        self.assertIn("unknown", self.error_text("calculate_runway", {
+            "cash": 1, "monthly_revenue": 1, "monthly_costs": 1, "downside_revenue_cut": 0, "command": "x"}))
+
+    def test_wrong_types(self):
+        self.assertIn("number", self.error_text("calculate_test_sample_size", {"baseline": "ten", "relative_lift": 1}))
+        self.assertIn("number", self.error_text("calculate_test_sample_size", {"baseline": True, "relative_lift": 1}))
+        self.assertIn("whole", self.error_text("calculate_test_sample_size",
+                                               {"baseline": 0.1, "relative_lift": 0.1, "variants": 2.5}))
+
+    def test_out_of_range_and_calculator_rules(self):
+        self.assertIn("at most", self.error_text("calculate_runway", {
+            "cash": 1, "monthly_revenue": 1, "monthly_costs": 1, "downside_revenue_cut": 2}))
+        # 1.0 passes the schema; the calculator's own rule rejects it.
+        self.assertIn("churn", self.error_text("calculate_unit_economics",
+                                               {"price": 1, "variable_cost": 0, "cac": 1, "monthly_churn": 1.0}))
+        self.assertIn("pessimistic", self.error_text("estimate_three_point", {"items": [
+            {"name": "x", "optimistic": 3, "most_likely": 2, "pessimistic": 1}]}))
+        self.assertIn("finite", self.error_text("calculate_runway", {
+            "cash": float("inf"), "monthly_revenue": 1, "monthly_costs": 1, "downside_revenue_cut": 0}))
+
+    def test_empty_question(self):
+        self.assertIn("words", self.error_text("find_headcount_department", {"question": "the and of"}))
+
+
+class Finder(unittest.TestCase):
+    def top(self, question):
+        return ok("find_headcount_department", {"question": question})["matches"][0]
+
+    def test_routes_common_questions(self):
+        self.assertEqual(self.top("set sales quotas and territories for next year")["department"], "revenue")
+        self.assertEqual(self.top("how many months of cash runway do we have")["department"], "finance")
+        self.assertEqual(self.top("plan an A/B test for the signup page")["department"], "demand-generation")
+
+    def test_match_shape(self):
+        match = self.top("unit economics and customer lifetime value")
+        self.assertTrue(match["claude_code_install"].startswith("/plugin install "))
+        self.assertTrue(match["page"].startswith(mcp.DIRECTORY))
+        self.assertTrue(all(s["skill"].startswith(match["department"] + ":") for s in match["skills"]))
+
+    def test_limit_and_no_match(self):
+        self.assertLessEqual(len(ok("find_headcount_department",
+                                    {"question": "budget forecast hiring", "limit": 1})["matches"]), 1)
+        self.assertEqual(ok("find_headcount_department", {"question": "zxqv plorb"})["matches"], [])
+
+    def test_every_department_is_present(self):
+        self.assertEqual(len(mcp.departments()["departments"]), 16)
+
+
+class OverHttp(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import serve
+        cls.server = serve.make_server(0, quiet=True)
+        cls.url = f"http://127.0.0.1:{cls.server.server_address[1]}"
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def request(self, method, path, body=None):
+        data = None if body is None else json.dumps(body).encode()
+        req = urllib.request.Request(self.url + path, data=data, method=method,
+                                     headers={"Content-Type": "application/json",
+                                              "Accept": "application/json, text/event-stream"})
+        try:
+            with urllib.request.urlopen(req, timeout=10) as response:
+                return response.status, response.headers, response.read().decode()
+        except urllib.error.HTTPError as failure:
+            return failure.code, failure.headers, failure.read().decode()
+
+    def test_a_client_session(self):
+        status, headers, text = self.request("POST", "/mcp", {
+            "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}})
+        self.assertEqual(status, 200)
+        self.assertEqual(headers["Content-Type"], "application/json")
+        self.assertEqual(json.loads(text)["result"]["protocolVersion"], "2025-06-18")
+        status, _, text = self.request("POST", "/mcp", {"jsonrpc": "2.0", "method": "notifications/initialized"})
+        self.assertEqual((status, text), (202, ""))
+        status, _, text = self.request("POST", "/mcp", {
+            "jsonrpc": "2.0", "id": 2, "method": "tools/call",
+            "params": {"name": "calculate_runway", "arguments": {
+                "cash": 1000, "monthly_revenue": 0, "monthly_costs": 100, "downside_revenue_cut": 0}}})
+        self.assertEqual(json.loads(text)["result"]["structuredContent"]["runway_months_plan"], 10)
+
+    def test_other_routes(self):
+        self.assertEqual(self.request("GET", "/mcp")[0], 405)
+        self.assertEqual(self.request("GET", "/")[0], 200)
+        self.assertEqual(self.request("GET", "/elsewhere")[0], 404)
+        self.assertEqual(self.request("POST", "/mcp", None)[0], 400)
+
+
+if __name__ == "__main__":
+    unittest.main()
