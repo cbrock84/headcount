@@ -168,6 +168,7 @@ scripts/**
 .claude-plugin/**
 .cursor-plugin/**
 README.md
+claude-directory/**
 ```
 
 Reviewers declare no surface. That is structural rather than a promise: `check` fails if a reviewer
