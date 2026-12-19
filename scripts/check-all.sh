@@ -49,6 +49,8 @@ run "Company context block is current" \
   python3 scripts/build-context.py --check
 run "Department handoffs are current" \
   python3 scripts/build-handoff.py --check
+run "Claude directory plugin is current" \
+  python3 scripts/build-claude-directory.py --check
 run "No two skills claim the same request" \
   python3 scripts/check-overlap.py
 run "Eval cases and scorecard are current" \
