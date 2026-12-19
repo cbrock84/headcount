@@ -16,8 +16,8 @@ cost in tokens.
 
 | Model | Right skill loaded | Exact | Date | Commit | Note |
 |---|---|---|---|---|---|
-| `claude-opus-5-5` | **100.0%** (179 of 179) | 179 | 2026-11-30 | `a281e43` |  |
-| `claude-sonnet-5-5` | **100.0%** (179 of 179) | 177 | 2026-11-30 | `a281e43` |  |
+| `claude-opus-5-5` | **100.0%** (179 of 179) | 179 | 2026-11-30 | `a281e43` | cases or descriptions changed since |
+| `claude-sonnet-5-5` | **100.0%** (179 of 179) | 177 | 2026-11-30 | `a281e43` | cases or descriptions changed since |
 
 "Right skill loaded" counts the expected skill and any alternative the case lists as
 equally correct. "Exact" counts the expected skill only.

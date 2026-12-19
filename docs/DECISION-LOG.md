@@ -1799,3 +1799,53 @@ not pushed to GitHub and the workflow has not run, because the secret does not e
 README does not link the packs until a first publish has put something in them, and ChatGPT
 upload packages for the packs are not built by this change.
 
+
+## D52. One combined plugin for the Claude plugin directory — ✅ Resolved
+
+The Claude plugin directory at claude.ai lists plugins for Claude, Cowork and Claude Code, and
+unlike the ChatGPT directory it accepts a plugin made only of skills. It takes one plugin folder
+per submission, at most ten submissions a day.
+
+- **(a) One combined plugin, `headcount`, holding every department's skills, generated into a
+  committed folder.** ← **chosen**
+- (b) Sixteen submissions, one per department. Two days of submissions, sixteen listings to keep
+  current, and a person browsing the directory meets a fragment of the organization.
+- (c) Point the directory at the repository root with no manifest. The directory then lists the
+  skills for Claude Code only, without a name, description or icon of our choosing.
+- (d) Publish the combined folder to its own repository, the way D50 publishes the packs. It
+  works, but adds a token, a workflow and a second repository for something the directory can
+  read from a subfolder of this one.
+
+**Resolution: (a).** `scripts/build-claude-directory.py` emits `claude-directory/headcount/` from
+the department plugins: the skills side by side under `skills/`, a manifest, the README the listing
+shows, the license and the listing icon. The directory reads the folder from the tracked branch
+and republishes on each merge, so the folder has to be committed. That is the copy D8 warns
+against, and it is kept honest the same way the site in D49 is: it is generated, never edited, and
+`--check` in `check-all.sh` fails the build when it drifts from the departments.
+
+**What changes in the copy.** Only the department handoff. In a department plugin a skill tells the
+person to install the department a question belongs to. In the combined plugin every department is
+installed, so the handoff block and `references/departments.md` say to use that department's
+skills, and list them as `headcount:<skill>`. Everything else is byte-for-byte the department copy.
+
+**Limits.** The folder holds 505 files against the directory's 512. Past 512 a version is not
+blocked but is held for a human reviewer, so `--check` warns within ten files of the limit. Skill
+names must be unique across departments for the combined folder to exist at all, and the script
+fails if two departments ever claim the same one. Every non-image file is far under the 256 KiB
+per-file limit.
+
+**Five descriptions were not valid YAML.** The department heads for Finance, Operations, People,
+Product and Revenue had a description like `Owns the financial position: planning, ...`. Claude
+Code reads that leniently; a strict YAML parser rejects a `: ` inside an unquoted value, and the
+directory blocks a skill whose front matter does not parse. Quoting the values would have leaked
+the quotes into every generator that reads the line with a regex, so the five are reworded
+(`..., covering planning, ...`) and `validate-skills.py` now fails on `: ` or ` #` in a plain
+description. The eval scorecard marks both models' runs as predating a description change; the
+wording change is small, and a re-run is a paid model run left for a separate yes.
+
+**What is not verified.** `claude plugin validate` passes, with one piece of advice: the README has
+no marketplace install line, because the combined plugin is deliberately not in this repository's
+marketplace (that marketplace lists departments, and the handoff scripts read it as the list of
+departments). The portal's own Validate, the name check, and the security scan run only when the
+plugin is submitted from claude.ai/directory/manage. The listing icon is set from the first
+submission and cannot be changed later.
