@@ -1883,6 +1883,10 @@ saying to work the calculation by its described method and that the script is on
 
 **The icon.** The shared icon carries C2PA provenance metadata whose bytes spell `curl`, which the
 directory's scan reported as a download-and-run command. `listings/assets/icon-claude-directory.png`
-is the same pixels with the metadata stripped.
+is the icon redrawn at 1024 px as a 256-color PNG, without that metadata. A plain re-save at full
+size still drew the warning, presumably from byte runs in the compressed image; this version
+validated clean.
 
-**Names** are tested in the portal before submission; the slugs above are the first choice.
+**Verified in the portal.** All four folders passed the portal's Validate on this branch, names
+and publisher checks included, with one warning each: `icon` is a field only the directory reads,
+which needs no action.
