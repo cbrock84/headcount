@@ -1,0 +1,20 @@
+{
+  "name": "headcount-operations",
+  "displayName": "Headcount: Finance, People & Ops",
+  "description": "Part of Headcount, an agent organization structured as a company. 44 skills for finance, operations, people, and data and analytics, each doing that function's work and handing off to the rest.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Chris Brock"
+  },
+  "homepage": "https://cbrock84.github.io/headcount/skills/",
+  "repository": "https://github.com/cbrock84/headcount",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "finance",
+    "operations",
+    "people",
+    "hr",
+    "analytics"
+  ]
+}

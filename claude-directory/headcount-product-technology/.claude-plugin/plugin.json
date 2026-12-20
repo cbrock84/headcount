@@ -1,0 +1,20 @@
+{
+  "name": "headcount-product-technology",
+  "displayName": "Headcount: Product & Technology",
+  "description": "Part of Headcount, an agent organization structured as a company. 42 skills for product, technology, and IT operations, each doing that function's work and handing off to the rest.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Chris Brock"
+  },
+  "homepage": "https://cbrock84.github.io/headcount/skills/",
+  "repository": "https://github.com/cbrock84/headcount",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "product",
+    "engineering",
+    "architecture",
+    "it",
+    "infrastructure"
+  ]
+}
