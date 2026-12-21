@@ -1849,3 +1849,44 @@ marketplace (that marketplace lists departments, and the handoff scripts read it
 departments). The portal's own Validate, the name check, and the security scan run only when the
 plugin is submitted from claude.ai/directory/manage. The listing icon is set from the first
 submission and cannot be changed later.
+
+## D53. Four Claude directory plugins, not one — ✅ Resolved
+
+D52's single plugin passed `claude plugin validate` and failed the portal's own Validate. From an
+organization the directory has not Verified, it accepts at most 500 KiB of text per plugin and no
+scripts. Verified is granted by Anthropic during review, not applied for. The combined folder held
+about 1,500 KiB of text and seven scripts. The portal also reported that `headcount` would be
+refused as too close to an existing connector, `headcount-labs`.
+
+- **(a) Four plugins by area of the company, without scripts.** ← **chosen** (Chris, by card)
+- (b) Sixteen, one per department. Matches the other tools, but two days of submissions at ten a
+  day and sixteen listings to maintain.
+- (c) Hold the single plugin and ask Anthropic about Verified status. Nothing listed meanwhile.
+
+**Resolution: (a).** `build-claude-directory.py` now emits four folders under `claude-directory/`:
+
+| Plugin | Departments | Text |
+|---|---|---|
+| `headcount-leadership` | executive, corporate-strategy, pmo, legal-risk, security | ~401 KiB |
+| `headcount-go-to-market` | marketing, demand-generation, revenue, customer-experience | ~425 KiB |
+| `headcount-operations` | finance, operations, people, data-analytics | ~413 KiB |
+| `headcount-product-technology` | product, technology, it-operations | ~358 KiB |
+
+Product sits with technology rather than leadership because leadership with product came to
+499 KiB, too close to the limit to survive one new skill. `--check` fails a bundle over the limit
+and warns within 25 KiB of it, so moving a department is a one-line change to `BUNDLES`.
+
+**The handoff** now has three cases: a department in the same plugin (use its skills), a
+department in another Headcount plugin (name the plugin to add from the directory), and nothing
+else. **The scripts** are left out; each of the seven skills that has one gets a generated note
+saying to work the calculation by its described method and that the script is on GitHub.
+
+**The icon.** The shared icon carries C2PA provenance metadata whose bytes spell `curl`, which the
+directory's scan reported as a download-and-run command. `listings/assets/icon-claude-directory.png`
+is the icon redrawn at 1024 px as a 256-color PNG, without that metadata. A plain re-save at full
+size still drew the warning, presumably from byte runs in the compressed image; this version
+validated clean.
+
+**Verified in the portal.** All four folders passed the portal's Validate on this branch, names
+and publisher checks included, with one warning each: `icon` is a field only the directory reads,
+which needs no action.

@@ -1,0 +1,20 @@
+{
+  "name": "headcount-go-to-market",
+  "displayName": "Headcount: Go-to-Market",
+  "description": "Part of Headcount, an agent organization structured as a company. 48 skills for marketing, demand generation, revenue, and customer experience, each doing that function's work and handing off to the rest.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Chris Brock"
+  },
+  "homepage": "https://cbrock84.github.io/headcount/skills/",
+  "repository": "https://github.com/cbrock84/headcount",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "marketing",
+    "sales",
+    "revenue",
+    "demand-generation",
+    "customer-success"
+  ]
+}

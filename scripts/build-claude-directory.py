@@ -1,51 +1,90 @@
 #!/usr/bin/env python3
-"""Build the single combined plugin that the Claude plugin directory lists.
+"""Build the plugins that the Claude plugin directory lists: four bundles of departments.
 
-Everywhere else, Headcount is sixteen plugins, one per department, so a person loads only the
-function they need. The Claude plugin directory at claude.ai takes one plugin folder per
-submission, and a combined listing is easier to find than sixteen. So this emits one folder,
-`claude-directory/headcount/`, that holds every department's skills side by side:
+Everywhere else, Headcount is sixteen plugins, one per department. The Claude plugin directory at
+claude.ai takes one plugin folder per submission, and from an organization it has not Verified it
+accepts at most 500 KiB of text per plugin and no scripts. All sixteen departments together are
+about three times that, so this emits four plugins, each a coherent area of the company and each
+under the limit (D52, D53):
 
-    claude-directory/headcount/
-      .claude-plugin/plugin.json   the manifest, name `headcount`
-      .claude-plugin/icon.png      the listing icon, the same file the ChatGPT listings use
-      README.md                    the listing's description, including what the plugin runs
+    claude-directory/<bundle>/
+      .claude-plugin/plugin.json   the manifest
+      .claude-plugin/icon.png      the listing icon, with its metadata stripped (see ICON)
+      README.md                    the listing's description, including what the plugin does not run
       LICENSE                      copied from the repository root
-      skills/<skill>/...           every skill from every department, unchanged except below
+      skills/<skill>/...           every skill of the bundle's departments
 
-Two things differ from the department plugins, both because every department is now installed:
+Three things differ from the department plugins:
 
-- The handoff block at the end of a `SKILL.md`, and the skill's `references/departments.md`,
-  tell the reader to *install* another department. In the combined plugin that department is
-  already present, so both say to use its skills instead and list them.
-- Nothing else. Prose, references, sources and scripts are byte-for-byte the department copies.
+- The handoff. A skill's handoff block and `references/departments.md` tell the reader to install
+  the department a question belongs to. Here a department is either in the same plugin, so its
+  skills are named to use directly, or in another Headcount plugin in the directory, so that plugin
+  is named to add.
+- No scripts. A skill's `scripts/` folder is left out, and a short generated note at the end of its
+  `SKILL.md` says to work the calculation by the method the skill describes instead.
+- Nothing else. Prose, references and sources are byte-for-byte the department copies.
 
-The folder is committed because the directory reads it from the repository, and every merge to
-the tracked branch republishes the listing. It is generated, never hand-edited: `--check` fails
-the build when the folder is out of date with the departments it was built from (D52).
-
-The directory holds a plugin for a reviewer when it has more than 512 files. `--check` warns when
-the folder comes within ten files of that, so the limit is a decision rather than a surprise.
+The folders are committed because the directory reads them from the repository, and every merge to
+the tracked branch republishes the listings. They are generated, never hand-edited: `--check` fails
+the build when they drift from the departments, or when a bundle reaches a directory limit.
 """
 import argparse
 import json
 import os
 import re
-import shutil
 import sys
 
-NAME = "headcount"
-OUT = os.path.join("claude-directory", NAME)
+ROOT = "claude-directory"
+BUNDLES = {
+    "headcount-leadership": {
+        "title": "Headcount: Leadership & Risk",
+        "summary": "the Office of the CEO, corporate strategy, the program office, legal and risk, and security",
+        "departments": ["executive", "corporate-strategy", "pmo", "legal-risk", "security"],
+        "keywords": ["strategy", "executive", "governance", "risk", "security", "compliance"],
+    },
+    "headcount-go-to-market": {
+        "title": "Headcount: Go-to-Market",
+        "summary": "marketing, demand generation, revenue, and customer experience",
+        "departments": ["marketing", "demand-generation", "revenue", "customer-experience"],
+        "keywords": ["marketing", "sales", "revenue", "demand-generation", "customer-success"],
+    },
+    "headcount-operations": {
+        "title": "Headcount: Finance, People & Ops",
+        "summary": "finance, operations, people, and data and analytics",
+        "departments": ["finance", "operations", "people", "data-analytics"],
+        "keywords": ["finance", "operations", "people", "hr", "analytics"],
+    },
+    "headcount-product-technology": {
+        "title": "Headcount: Product & Technology",
+        "summary": "product, technology, and IT operations",
+        "departments": ["product", "technology", "it-operations"],
+        "keywords": ["product", "engineering", "architecture", "it", "infrastructure"],
+    },
+}
+# The shared icon carries C2PA provenance metadata whose bytes include the text "curl", which the
+# directory's scan reports as a download-and-run command. This copy holds the same pixels without it.
+ICON = os.path.join("listings", "assets", "icon-claude-directory.png")
+TEXT_LIMIT = 500 * 1024   # total of everything but images, for an organization that is not Verified
 FILE_LIMIT = 512
-SIZE_LIMIT = 256 * 1024
-ICON = os.path.join("listings", "assets", "icon.png")
-SKIP_DIRS = {"__pycache__"}
+SKIP_DIRS = {"__pycache__", "scripts"}
 SKIP_FILES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 
 BEGIN = "<!-- BEGIN GENERATED: handoff -->"
 END = "<!-- END GENERATED: handoff -->"
 HANDOFF = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END), re.S)
 LISTED = re.compile(r"^## .*\(`([a-z][a-z0-9-]*)`\)\s*$", re.M)
+NO_SCRIPTS = "\n".join([
+    "",
+    "<!-- BEGIN GENERATED: claude-directory-scripts -->",
+    "## Calculator not included",
+    "",
+    "This edition of the skill, from the Claude plugin directory, does not ship the script that the "
+    "steps above mention. Work the same calculation by the method this skill describes, show the "
+    "inputs and each step, and say that the figures were computed by hand. The script is in the "
+    "skill's folder at <https://github.com/cbrock84/headcount> for anyone who wants to run it.",
+    "<!-- END GENERATED: claude-directory-scripts -->",
+    "",
+])
 
 
 def load():
@@ -57,71 +96,77 @@ def load():
         claude = json.load(open(os.path.join(root, ".claude-plugin", "plugin.json"), encoding="utf-8"))
         codex = json.load(open(os.path.join(root, ".codex-plugin", "plugin.json"), encoding="utf-8"))
         skills_dir = os.path.join(root, "skills")
-        skills = sorted(
-            name for name in os.listdir(skills_dir)
-            if os.path.isfile(os.path.join(skills_dir, name, "SKILL.md"))
-        )
         departments[slug] = {
             "title": codex["interface"]["displayName"],
             "description": claude["description"],
-            "keywords": claude.get("keywords", []),
-            "skills": skills,
+            "skills": sorted(n for n in os.listdir(skills_dir)
+                             if os.path.isfile(os.path.join(skills_dir, n, "SKILL.md"))),
         }
-    return marketplace, departments
+    placed = [slug for bundle in BUNDLES.values() for slug in bundle["departments"]]
+    missing = sorted(set(departments) - set(placed))
+    doubled = sorted({slug for slug in placed if placed.count(slug) > 1})
+    unknown = sorted(set(placed) - set(departments))
+    if missing or doubled or unknown:
+        raise SystemExit(f"BUNDLES must place every department once: missing {missing}, "
+                         f"doubled {doubled}, unknown {unknown}")
+    home = {slug: name for name, bundle in BUNDLES.items() for slug in bundle["departments"]}
+    return marketplace, departments, home
 
 
-def handoff_block():
+def handoff_block(bundle):
     return "\n".join([
         BEGIN,
         "## Other departments",
         "",
-        "A skill written as `department:skill` belongs to another department. Every department is "
-        f"part of this plugin, so that skill is already installed here as `{NAME}:skill`: use it "
-        "rather than improvising that department's work. `references/departments.md` in this "
-        "skill lists the departments it hands off to and their skills.",
+        "A skill written as `department:skill` belongs to another department. Departments in this "
+        f"plugin are installed already, as `{bundle}:skill`: use that skill rather than improvising "
+        "its work. A department in another Headcount plugin is one the person can add from the "
+        "Claude plugin directory. `references/departments.md` in this skill says which is which.",
         END,
     ])
 
 
-def departments_reference(named, departments):
+def departments_reference(bundle, named, departments, home):
     lines = [
         "# Other departments",
         "",
         "<!-- Generated by scripts/build-claude-directory.py. Do not edit. -->",
         "",
-        "The departments this skill hands off to. All of them are part of this plugin, so their "
-        "skills are installed already. When a question belongs to one of these departments, use "
-        "its skill rather than improvising its work.",
+        "The departments this skill hands off to. When a question belongs to one of them, use its "
+        "skill if it is in this plugin. If it is in another Headcount plugin and that plugin is "
+        "not installed, say which department owns the question and which plugin to add from the "
+        "Claude plugin directory. Do not improvise that department's work.",
         "",
     ]
     for slug in named:
         department = departments[slug]
-        lines += [
-            f"## {department['title']} (`{slug}`)",
-            "",
-            department["description"],
-            "",
-            "Skills: " + ", ".join(f"`{NAME}:{skill}`" for skill in department["skills"]),
-            "",
-        ]
+        where = home[slug]
+        lines += [f"## {department['title']} (`{slug}`)", "", department["description"], ""]
+        skills = ", ".join(f"`{where}:{skill}`" for skill in department["skills"])
+        if where == bundle:
+            lines += [f"In this plugin. Skills: {skills}", ""]
+        else:
+            lines += [f"In **{BUNDLES[where]['title']}** (`{where}`) from the Claude plugin "
+                      f"directory. Skills: {skills}", ""]
     lines += [
         "---",
         "",
-        "This file is generated for the combined Claude directory plugin. An edit here is lost on "
-        "the next regenerate.",
+        "This file is generated for the Claude directory plugins. An edit here is lost on the next "
+        "regenerate.",
         "",
     ]
     return "\n".join(lines)
 
 
-def manifest(marketplace):
+def manifest(bundle, marketplace, departments):
+    spec = BUNDLES[bundle]
+    count = sum(len(departments[d]["skills"]) for d in spec["departments"])
     return json.dumps({
-        "name": NAME,
-        "displayName": "Headcount",
+        "name": bundle,
+        "displayName": spec["title"],
         "description": (
-            "An agent organization structured as a company: 16 departments, from the Office of "
-            "the CEO to Security, each a set of skills that do that function's work and hand off "
-            "to the others."
+            f"Part of Headcount, an agent organization structured as a company. {count} skills "
+            f"for {spec['summary']}, each doing that function's work and handing off to the rest."
         ),
         "version": marketplace["metadata"]["version"],
         "author": marketplace["owner"],
@@ -129,67 +174,68 @@ def manifest(marketplace):
         "repository": "https://github.com/cbrock84/headcount",
         "license": "MIT",
         "icon": ".claude-plugin/icon.png",
-        "keywords": ["business", "operations", "strategy", "finance", "security", "departments"],
+        "keywords": spec["keywords"],
     }, indent=2) + "\n"
 
 
-def readme(departments, scripts):
-    total = sum(len(d["skills"]) for d in departments.values())
+def readme(bundle, departments, calculators):
+    spec = BUNDLES[bundle]
+    mine = spec["departments"]
+    count = sum(len(departments[d]["skills"]) for d in mine)
     lines = [
-        "# Headcount",
+        f"# {spec['title']}",
         "",
         "<!-- Generated by scripts/build-claude-directory.py. Do not edit. -->",
         "",
-        f"Add a department, not a prompt. Headcount is an agent organization structured as a "
-        f"company: {len(departments)} departments and {total} skills, from the Office of the CEO "
-        "to Security. Each skill describes how a function actually does a piece of work: the "
-        "questions to settle first, the method, the outputs, and the authoritative sources to "
-        "check against. Skills load only when a request matches them, so installing every "
-        "department costs nothing until a question needs one. When a question belongs to another "
-        "department, a skill hands it to that department's skill instead of improvising.",
+        "Add a department, not a prompt. Headcount is an agent organization structured as a "
+        f"company, published in the Claude plugin directory as {len(BUNDLES)} plugins. This one "
+        f"holds {count} skills for {spec['summary']}. Each skill describes how a function actually "
+        "does a piece of work: the questions to settle first, the method, the outputs, and the "
+        "authoritative sources to check against. Skills load only when a request matches them. "
+        "When a question belongs to another department, a skill hands it to that department "
+        "instead of improvising.",
         "",
-        "## Install",
-        "",
-        "Add **Headcount** from the Claude plugin directory in Claude, Cowork or Claude Code. "
-        "Claude Code users who want one department at a time can add the repository below as a "
-        "marketplace and install departments individually.",
-        "",
-        "## Departments",
+        "## Departments in this plugin",
         "",
         "| Department | Skills | Covers |",
         "|---|---|---|",
     ]
-    for slug, department in departments.items():
-        lines.append(f"| {department['title']} | {len(department['skills'])} | {department['description']} |")
+    for slug in mine:
+        d = departments[slug]
+        lines.append(f"| {d['title']} | {len(d['skills'])} | {d['description']} |")
+    lines += ["", "## The other Headcount plugins", ""]
+    for name, other in BUNDLES.items():
+        if name != bundle:
+            lines.append(f"- **{other['title']}** (`{name}`): {other['summary']}")
     lines += [
         "",
         "## What this plugin runs and sends",
         "",
-        "The plugin is skills only: no hooks, no MCP servers, no connectors, and no network "
-        "access. It sends no data anywhere and reads no credentials.",
-        "",
-        f"{len(scripts)} skills include a small script that Claude may run on your machine when "
-        "the skill calls for a calculation or a check. Each one reads only the arguments it is "
-        "given, prints its result, and makes no network calls:",
+        "Nothing. It is skills only: Markdown instructions and references, with no scripts, hooks, "
+        "MCP servers or connectors. It makes no network requests, sends no data anywhere and reads "
+        "no credentials.",
         "",
     ]
-    for skill, script in scripts:
-        lines.append(f"- `{skill}`: `skills/{skill}/scripts/{script}`")
+    if calculators:
+        lines += [
+            "The edition on GitHub includes small calculator scripts for "
+            + ", ".join(f"`{skill}`" for skill in calculators)
+            + ". They are left out here; those skills work the calculation step by step instead.",
+            "",
+        ]
     lines += [
-        "",
-        "Python scripts need Python 3; the `.mjs` script needs Node 18 or later. None of them "
-        "installs a package.",
-        "",
         "## Company profile",
         "",
-        "The `company-onboarding` skill interviews you once and writes a one-page company "
-        "profile in your project. Other skills read that file, when it exists, instead of asking "
-        "the same questions again. It stays in your project and is not sent anywhere.",
+        "The `company-onboarding` skill, in Headcount: Leadership & Risk, interviews you once and "
+        "writes a one-page company profile to `.headcount/company.md` in your working folder. "
+        "Skills in every Headcount plugin read that file, when it exists, instead of asking the "
+        "same questions again. It stays on your machine and is not sent anywhere.",
         "",
         "## More",
         "",
         "- Skill directory, a page for every skill: <https://cbrock84.github.io/headcount/skills/>",
-        "- Source, issues and the per-department plugins: <https://github.com/cbrock84/headcount>",
+        "- Source, issues, and the per-department plugins for Claude Code, ChatGPT and Cursor: "
+        "<https://github.com/cbrock84/headcount>",
         "",
         "This folder is generated from the department plugins in that repository. MIT licensed; "
         "see `LICENSE`.",
@@ -198,9 +244,9 @@ def readme(departments, scripts):
     return "\n".join(lines)
 
 
-def walk(root):
+def walk(root, skip_dirs=SKIP_DIRS):
     for directory, dirs, files in os.walk(root):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
+        dirs[:] = sorted(d for d in dirs if d not in skip_dirs)
         for name in sorted(files):
             if name in SKIP_FILES or name.endswith(".pyc"):
                 continue
@@ -208,68 +254,72 @@ def walk(root):
 
 
 def targets():
-    """Every file the folder should hold, as path -> bytes."""
-    marketplace, departments = load()
-    wanted = {}
-    scripts = []
-    seen = {}
-    for slug, department in departments.items():
-        for skill in department["skills"]:
-            if skill in seen:
-                raise SystemExit(f"skill `{skill}` is in both {seen[skill]} and {slug}: "
-                                 "the combined plugin needs unique skill names")
-            seen[skill] = slug
-            source = os.path.join("plugins", slug, "skills", skill)
-            dest = os.path.join(OUT, "skills", skill)
-            for path in walk(source):
-                rel = os.path.relpath(path, source)
-                data = open(path, "rb").read()
-                if rel == "SKILL.md":
-                    data = HANDOFF.sub(handoff_block(), data.decode("utf-8")).encode("utf-8")
-                elif rel == os.path.join("references", "departments.md"):
-                    named = LISTED.findall(data.decode("utf-8"))
-                    data = departments_reference(named, departments).encode("utf-8")
-                elif rel.startswith("scripts" + os.sep):
-                    scripts.append((skill, os.path.basename(rel)))
-                wanted[os.path.join(dest, rel)] = data
-    wanted[os.path.join(OUT, ".claude-plugin", "plugin.json")] = manifest(marketplace).encode("utf-8")
-    wanted[os.path.join(OUT, "README.md")] = readme(departments, sorted(scripts)).encode("utf-8")
-    wanted[os.path.join(OUT, "LICENSE")] = open("LICENSE", "rb").read()
-    wanted[os.path.join(OUT, ".claude-plugin", "icon.png")] = open(ICON, "rb").read()
-    return wanted
+    """Every file each bundle should hold, as bundle -> {path: bytes}."""
+    marketplace, departments, home = load()
+    out = {}
+    for bundle, spec in BUNDLES.items():
+        wanted, calculators = {}, []
+        base = os.path.join(ROOT, bundle)
+        for slug in spec["departments"]:
+            for skill in departments[slug]["skills"]:
+                source = os.path.join("plugins", slug, "skills", skill)
+                dest = os.path.join(base, "skills", skill)
+                has_scripts = os.path.isdir(os.path.join(source, "scripts"))
+                if has_scripts:
+                    calculators.append(skill)
+                for path in walk(source):
+                    rel = os.path.relpath(path, source)
+                    data = open(path, "rb").read()
+                    if rel == "SKILL.md":
+                        text = HANDOFF.sub(handoff_block(bundle), data.decode("utf-8"))
+                        if has_scripts:
+                            text = text.rstrip("\n") + "\n" + NO_SCRIPTS
+                        data = text.encode("utf-8")
+                    elif rel == os.path.join("references", "departments.md"):
+                        named = LISTED.findall(data.decode("utf-8"))
+                        data = departments_reference(bundle, named, departments, home).encode("utf-8")
+                    wanted[os.path.join(dest, rel)] = data
+        wanted[os.path.join(base, ".claude-plugin", "plugin.json")] = \
+            manifest(bundle, marketplace, departments).encode("utf-8")
+        wanted[os.path.join(base, "README.md")] = readme(bundle, departments, sorted(calculators)).encode("utf-8")
+        wanted[os.path.join(base, "LICENSE")] = open("LICENSE", "rb").read()
+        wanted[os.path.join(base, ".claude-plugin", "icon.png")] = open(ICON, "rb").read()
+        out[bundle] = wanted
+    return out
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true", help="fail if the folder is out of date")
+    parser.add_argument("--check", action="store_true", help="fail if the folders are out of date")
     args = parser.parse_args()
 
-    wanted = targets()
-    existing = set(walk(OUT)) if os.path.isdir(OUT) else set()
+    bundles = targets()
+    wanted = {p: d for files in bundles.values() for p, d in files.items()}
+    existing = set(walk(ROOT, {"__pycache__"})) if os.path.isdir(ROOT) else set()
     stale = sorted(p for p, data in wanted.items()
                    if not os.path.exists(p) or open(p, "rb").read() != data)
     extra = sorted(existing - set(wanted))
-    # Images are exempt from the per-file limit; the directory caps the icon at 2 MB instead.
-    large = sorted(p for p, data in wanted.items()
-                   if len(data) >= (2 * 1024 * 1024 if p.endswith(".png") else SIZE_LIMIT))
 
-    problems = len(stale) + len(extra) + len(large)
-    for path in large:
-        print(f"  {path}: {len(wanted[path])} bytes, at or over the directory's size limit")
-    if len(wanted) > FILE_LIMIT:
-        problems += 1
-        print(f"  {len(wanted)} files, over the directory's {FILE_LIMIT}-file limit: every version "
-              "would be held for a reviewer")
-    elif len(wanted) > FILE_LIMIT - 10:
-        print(f"  warning: {len(wanted)} of {FILE_LIMIT} files; past {FILE_LIMIT} each version is "
-              "held for a reviewer")
+    problems = 0
+    for bundle, files in bundles.items():
+        text = sum(len(d) for p, d in files.items() if not p.endswith(".png"))
+        note = f"{bundle}: {len(files)} files, {text / 1024:.0f} KiB of text"
+        if text > TEXT_LIMIT or len(files) > FILE_LIMIT:
+            problems += 1
+            print(f"  {note}, over the directory's limit of {TEXT_LIMIT // 1024} KiB and "
+                  f"{FILE_LIMIT} files — move a department to another bundle")
+        elif text > TEXT_LIMIT - 25 * 1024:
+            print(f"  warning: {note}, within 25 KiB of the {TEXT_LIMIT // 1024} KiB limit")
+        else:
+            print(f"  {note}")
 
     if args.check:
         for path in stale:
             print(f"  {path}: out of date — run scripts/build-claude-directory.py")
         for path in extra:
             print(f"  {path}: not generated — run scripts/build-claude-directory.py")
-        print(f"claude directory plugin: {len(wanted)} files, {problems} problems")
+        problems += len(stale) + len(extra)
+        print(f"claude directory plugins: {len(bundles)} bundles, {problems} problems")
         return 1 if problems else 0
 
     for path in stale:
@@ -278,11 +328,11 @@ def main():
             handle.write(wanted[path])
     for path in extra:
         os.remove(path)
-    for directory, dirs, files in sorted(os.walk(OUT, topdown=False)):
+    for directory, _, _ in os.walk(ROOT, topdown=False):
         if not os.listdir(directory):
             os.rmdir(directory)
-    print(f"claude directory plugin: {len(wanted)} files, {len(stale)} written, {len(extra)} removed")
-    return 1 if large or len(wanted) > FILE_LIMIT else 0
+    print(f"claude directory plugins: {len(bundles)} bundles, {len(stale)} written, {len(extra)} removed")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":

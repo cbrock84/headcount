@@ -1,0 +1,21 @@
+{
+  "name": "headcount-leadership",
+  "displayName": "Headcount: Leadership & Risk",
+  "description": "Part of Headcount, an agent organization structured as a company. 39 skills for the Office of the CEO, corporate strategy, the program office, legal and risk, and security, each doing that function's work and handing off to the rest.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Chris Brock"
+  },
+  "homepage": "https://cbrock84.github.io/headcount/skills/",
+  "repository": "https://github.com/cbrock84/headcount",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "strategy",
+    "executive",
+    "governance",
+    "risk",
+    "security",
+    "compliance"
+  ]
+}
