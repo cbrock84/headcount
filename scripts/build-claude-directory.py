@@ -39,24 +39,28 @@ BUNDLES = {
     "headcount-leadership": {
         "title": "Headcount: Leadership & Risk",
         "summary": "the Office of the CEO, corporate strategy, the program office, legal and risk, and security",
+        "short": "the CEO's office, strategy, program office, legal and risk, and security",
         "departments": ["executive", "corporate-strategy", "pmo", "legal-risk", "security"],
         "keywords": ["strategy", "executive", "governance", "risk", "security", "compliance"],
     },
     "headcount-go-to-market": {
         "title": "Headcount: Go-to-Market",
         "summary": "marketing, demand generation, revenue, and customer experience",
+        "short": "marketing, demand generation, revenue, and customer experience",
         "departments": ["marketing", "demand-generation", "revenue", "customer-experience"],
         "keywords": ["marketing", "sales", "revenue", "demand-generation", "customer-success"],
     },
     "headcount-operations": {
         "title": "Headcount: Finance, People & Ops",
         "summary": "finance, operations, people, and data and analytics",
+        "short": "finance, operations, people, and data and analytics",
         "departments": ["finance", "operations", "people", "data-analytics"],
         "keywords": ["finance", "operations", "people", "hr", "analytics"],
     },
     "headcount-product-technology": {
         "title": "Headcount: Product & Technology",
         "summary": "product, technology, and IT operations",
+        "short": "product, technology, and IT operations",
         "departments": ["product", "technology", "it-operations"],
         "keywords": ["product", "engineering", "architecture", "it", "infrastructure"],
     },
@@ -66,6 +70,7 @@ BUNDLES = {
 ICON = os.path.join("listings", "assets", "icon-claude-directory.png")
 TEXT_LIMIT = 500 * 1024   # total of everything but images, for an organization that is not Verified
 FILE_LIMIT = 512
+DESCRIPTION_LIMIT = 100  # characters of plugin.json's description the listing shows
 SKIP_DIRS = {"__pycache__", "scripts"}
 SKIP_FILES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 
@@ -164,15 +169,14 @@ def manifest(bundle, marketplace, departments):
     return json.dumps({
         "name": bundle,
         "displayName": spec["title"],
-        "description": (
-            f"Part of Headcount, an agent organization structured as a company. {count} skills "
-            f"for {spec['summary']}, each doing that function's work and handing off to the rest."
-        ),
+        # The directory shows at most 100 characters of the description, so it is kept within that.
+        "description": f"{count} Headcount skills for {spec['short']}.",
         "version": marketplace["metadata"]["version"],
         "author": marketplace["owner"],
         "homepage": "https://cbrock84.github.io/headcount/skills/",
         "repository": "https://github.com/cbrock84/headcount",
         "license": "MIT",
+        "privacyPolicyUrl": "https://github.com/cbrock84/headcount/blob/main/PRIVACY.md",
         "icon": ".claude-plugin/icon.png",
         "keywords": spec["keywords"],
     }, indent=2) + "\n"
@@ -312,6 +316,11 @@ def main():
             print(f"  warning: {note}, within 25 KiB of the {TEXT_LIMIT // 1024} KiB limit")
         else:
             print(f"  {note}")
+        description = json.loads(files[f"{ROOT}/{bundle}/.claude-plugin/plugin.json"])["description"]
+        if len(description) > DESCRIPTION_LIMIT:
+            problems += 1
+            print(f"  {bundle}: description is {len(description)} characters; the directory "
+                  f"shows {DESCRIPTION_LIMIT} — shorten its \"short\" summary")
 
     if args.check:
         for path in stale:

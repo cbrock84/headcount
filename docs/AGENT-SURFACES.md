@@ -158,6 +158,7 @@ LICENSE
 AGENTS.md
 .agents/**
 CONTRIBUTING.md
+PRIVACY.md
 SECURITY.md
 .gitattributes
 docs/**
