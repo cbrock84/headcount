@@ -1890,3 +1890,10 @@ validated clean.
 **Verified in the portal.** All four folders passed the portal's Validate on this branch, names
 and publisher checks included, with one warning each: `icon` is a field only the directory reads,
 which needs no action.
+
+## D54: Directory listing fixes before submission (2026-12-21)
+
+The portal's listing step shows only the first 100 characters of a plugin's description and asks
+the submitter to confirm a privacy policy. Each plugin's description is now one sentence under 100
+characters (checked by `build-claude-directory.py --check`), and `PRIVACY.md` states that Headcount
+collects and sends nothing; every plugin links it as `privacyPolicyUrl`.
