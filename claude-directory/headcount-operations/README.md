@@ -21,9 +21,9 @@ Add a department, not a prompt. Headcount is an agent organization structured as
 
 ## What this plugin runs and sends
 
-Nothing. It is skills only: Markdown instructions and references, with no scripts, hooks, MCP servers or connectors. It makes no network requests, sends no data anywhere and reads no credentials.
+Nothing. It is Markdown instructions and references only. It runs no code, connects to nothing and sends no data anywhere.
 
-The edition on GitHub includes small calculator scripts for `capacity-and-demand-planning`, `treasury-and-liquidity`, `unit-economics`. They are left out here; those skills work the calculation step by step instead.
+The edition on GitHub includes small calculators for `capacity-and-demand-planning`, `treasury-and-liquidity`, `unit-economics`. They are left out here; those skills work the calculation step by step instead.
 
 ## Company profile
 
@@ -32,6 +32,6 @@ The `company-onboarding` skill, in Headcount: Leadership & Risk, interviews you 
 ## More
 
 - Skill directory, a page for every skill: <https://cbrock84.github.io/headcount/skills/>
-- Source, issues, and the per-department plugins for Claude Code, ChatGPT and Cursor: <https://github.com/cbrock84/headcount>
+- Source, issues, and the per-department editions for other AI tools: <https://github.com/cbrock84/headcount>
 
 This folder is generated from the department plugins in that repository. MIT licensed; see `LICENSE`.

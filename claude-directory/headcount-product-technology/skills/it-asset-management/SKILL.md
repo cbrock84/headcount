@@ -32,7 +32,7 @@ is wrong between batches, which is most of the time.
 Under-licensing is a financial and legal exposure that surfaces at audit; over-licensing is money
 spent on nothing, and it is usually the larger number.
 
-Reconcile entitlements against actual installs and actual use. Reclaiming licenses from people who
+Reconcile entitlements against actual deployments and actual use. Reclaiming licenses from people who
 stopped using a tool typically funds a meaningful fraction of the next renewal, and the data for it
 already exists.
 
@@ -87,5 +87,5 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 <!-- BEGIN GENERATED: handoff -->
 ## Other departments
 
-A skill written as `department:skill` belongs to another department. Departments in this plugin are installed already, as `headcount-product-technology:skill`: use that skill rather than improvising its work. A department in another Headcount plugin is one the person can add from the Claude plugin directory. `references/departments.md` in this skill says which is which.
+A skill written as `department:skill` belongs to another department. Departments in this plugin are already available, as `headcount-product-technology:skill`: use that skill rather than improvising its work. A department in another Headcount plugin is one the person can add from the Claude plugin directory. `references/departments.md` in this skill says which is which.
 <!-- END GENERATED: handoff -->

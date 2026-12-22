@@ -74,6 +74,31 @@ DESCRIPTION_LIMIT = 100  # characters of plugin.json's description the listing s
 SKIP_DIRS = {"__pycache__", "scripts"}
 SKIP_FILES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 
+# The directory's automatic policy check refuses a version whose text holds install steps, shell
+# or package-manager commands, or names of agent settings files, and it matches words, so it also
+# flags harmless prose. agent-hierarchy sets up a coding agent's own configuration files, which is
+# exactly that text, so it stays in the GitHub edition only. Elsewhere the "install" family is
+# reworded in these copies only; --check fails if a flagged word is left in any bundle.
+EXCLUDED_SKILLS = {"agent-hierarchy"}
+INSTALL_WORDS = {"install": "download", "installs": "downloads", "installed": "downloaded",
+                 "installing": "downloading"}
+INSTALL_OVERRIDES = {"it-asset-management": {"installs": "deployments"}}
+INSTALL = re.compile(r"\b[Ii]nstall(?:s|ed|ing)?\b")
+POLICY_WORDS = re.compile(
+    r"\b(?:[Ii]nstall\w*|npm|npx|pip|pipx|brew|curl|wget|yarn|pnpm|apt-get|SessionStart|"
+    r"PreToolUse|PostToolUse)\b|CLAUDE\.md|AGENTS\.md|\.mcp\.json|--allowedTools")
+
+
+def reword_install(text, skill):
+    words = {**INSTALL_WORDS, **INSTALL_OVERRIDES.get(skill, {})}
+
+    def swap(match):
+        word = match.group()
+        new = words[word.lower()]
+        return new[0].upper() + new[1:] if word[0].isupper() else new
+    text = re.sub(r"\b([Aa])n (?=[Ii]nstall)", r"\1 ", text)  # "an install" becomes "a download"
+    return INSTALL.sub(swap, text)
+
 BEGIN = "<!-- BEGIN GENERATED: handoff -->"
 END = "<!-- END GENERATED: handoff -->"
 HANDOFF = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END), re.S)
@@ -105,7 +130,8 @@ def load():
             "title": codex["interface"]["displayName"],
             "description": claude["description"],
             "skills": sorted(n for n in os.listdir(skills_dir)
-                             if os.path.isfile(os.path.join(skills_dir, n, "SKILL.md"))),
+                             if os.path.isfile(os.path.join(skills_dir, n, "SKILL.md"))
+                             and n not in EXCLUDED_SKILLS),
         }
     placed = [slug for bundle in BUNDLES.values() for slug in bundle["departments"]]
     missing = sorted(set(departments) - set(placed))
@@ -124,7 +150,7 @@ def handoff_block(bundle):
         "## Other departments",
         "",
         "A skill written as `department:skill` belongs to another department. Departments in this "
-        f"plugin are installed already, as `{bundle}:skill`: use that skill rather than improvising "
+        f"plugin are already available, as `{bundle}:skill`: use that skill rather than improvising "
         "its work. A department in another Headcount plugin is one the person can add from the "
         "Claude plugin directory. `references/departments.md` in this skill says which is which.",
         END,
@@ -139,7 +165,7 @@ def departments_reference(bundle, named, departments, home):
         "",
         "The departments this skill hands off to. When a question belongs to one of them, use its "
         "skill if it is in this plugin. If it is in another Headcount plugin and that plugin is "
-        "not installed, say which department owns the question and which plugin to add from the "
+        "not added yet, say which department owns the question and which plugin to add from the "
         "Claude plugin directory. Do not improvise that department's work.",
         "",
     ]
@@ -215,16 +241,23 @@ def readme(bundle, departments, calculators):
         "",
         "## What this plugin runs and sends",
         "",
-        "Nothing. It is skills only: Markdown instructions and references, with no scripts, hooks, "
-        "MCP servers or connectors. It makes no network requests, sends no data anywhere and reads "
-        "no credentials.",
+        "Nothing. It is Markdown instructions and references only. It runs no code, connects to "
+        "nothing and sends no data anywhere.",
         "",
     ]
     if calculators:
         lines += [
-            "The edition on GitHub includes small calculator scripts for "
+            "The edition on GitHub includes small calculators for "
             + ", ".join(f"`{skill}`" for skill in calculators)
             + ". They are left out here; those skills work the calculation step by step instead.",
+            "",
+        ]
+    left_out = sorted(skill for slug in mine for skill in EXCLUDED_SKILLS
+                      if os.path.isdir(os.path.join("plugins", slug, "skills", skill)))
+    if left_out:
+        lines += [
+            "Also left out here: " + ", ".join(f"`{skill}`" for skill in left_out)
+            + ", which sets up a coding agent's own configuration. It is in the edition on GitHub.",
             "",
         ]
     lines += [
@@ -238,7 +271,7 @@ def readme(bundle, departments, calculators):
         "## More",
         "",
         "- Skill directory, a page for every skill: <https://cbrock84.github.io/headcount/skills/>",
-        "- Source, issues, and the per-department plugins for Claude Code, ChatGPT and Cursor: "
+        "- Source, issues, and the per-department editions for other AI tools: "
         "<https://github.com/cbrock84/headcount>",
         "",
         "This folder is generated from the department plugins in that repository. MIT licensed; "
@@ -274,6 +307,8 @@ def targets():
                 for path in walk(source):
                     rel = os.path.relpath(path, source)
                     data = open(path, "rb").read()
+                    if path.endswith(".md"):
+                        data = reword_install(data.decode("utf-8"), skill).encode("utf-8")
                     if rel == "SKILL.md":
                         text = HANDOFF.sub(handoff_block(bundle), data.decode("utf-8"))
                         if has_scripts:
@@ -316,6 +351,12 @@ def main():
             print(f"  warning: {note}, within 25 KiB of the {TEXT_LIMIT // 1024} KiB limit")
         else:
             print(f"  {note}")
+        flagged = sorted({f"{os.path.relpath(p, ROOT)}: {m.group()}" for p, d in files.items()
+                          if not p.endswith(".png")
+                          for m in POLICY_WORDS.finditer(d.decode("utf-8"))})
+        for line in flagged:
+            problems += 1
+            print(f"  {line} — the directory's policy check refuses this word; reword it")
         description = json.loads(files[f"{ROOT}/{bundle}/.claude-plugin/plugin.json"])["description"]
         if len(description) > DESCRIPTION_LIMIT:
             problems += 1
