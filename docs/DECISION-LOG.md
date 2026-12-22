@@ -1925,3 +1925,14 @@ in the directory, or its skills. Go-to-Market was also refused as "too much text
 `references/departments.md` (a quarter of each bundle's text) and name no other plugin anywhere:
 the handoff uses a department in the same plugin and otherwise names the owning department only.
 `--check` fails on a bundle over 360 KiB. The department plugins keep the full handoff.
+
+## D58: Directory copies are checked against every category the policy check has named (2026-12-22)
+
+Reading every finding from all three rounds, not only the first one shown, turned up two more
+causes: the check reads a dot-name inside a web address as a settings folder (`docs.aws.amazon.com`
+as `.aws`), and the six calculator sections show a shell command line with options. A local scan
+for every named category also found `$X`-style text that the check treats as a variable. The
+directory copies now swap those web addresses for equivalent official pages, replace each
+calculator section with the same calculation done by hand, and reword the `$X` text and the
+remaining download words. `--check` covers every category the portal has named, ignores the
+generated-file comments, and fails when a wording change stops matching its source.

@@ -5,7 +5,7 @@ To: Board of Directors · From: [name, title] · Date: YYYY-MM-DD · For: [Decis
 ## What we are asking the board to do
 
 [One or two sentences. If it is a decision, write the resolution as you would want it recorded:
-"Approve a lease of up to $X for Y years at Z."]
+"Approve a lease of up to a stated amount for a stated term at a stated rate."]
 
 ## Why now
 

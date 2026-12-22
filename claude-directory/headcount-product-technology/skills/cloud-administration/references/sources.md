@@ -8,7 +8,7 @@ Check these before answering on anything they cover, and cite what you used. The
 
 Amazon Web Services · global · **read and cite only — copyrighted, do not reproduce**
 
-<https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html>
+<https://aws.amazon.com/architecture/well-architected/>
 
 **Authoritative for:** What AWS itself considers a correct design on AWS, and therefore what an AWS architecture review will be graded against.
 

@@ -23,7 +23,7 @@ The best ones are things people *use* rather than read: a template that saves an
 calculator that answers a specific question, a checklist for a process they are mid-way through.
 An ebook that restates blog posts is not one.
 
-Match the magnet to a stage. Someone downloading a beginner's guide is not ready for a sales call,
+Match the magnet to a stage. Someone requesting a beginner's guide is not ready for a sales call,
 and treating them as if they are burns the list.
 
 ## Free tools

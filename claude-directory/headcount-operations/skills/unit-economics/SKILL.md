@@ -43,22 +43,14 @@ Good unit economics by segment tell you where to spend. Bad ones tell you to fix
 scaling — no acquisition efficiency rescues a negative contribution margin, it only reaches the
 loss faster.
 
-## Calculator
+## Calculation
 
-`scripts/unit_economics.py` works out contribution, payback with and without churn, and lifetime
-value over a horizon you state. Where you can run code, run it with the person's numbers and quote
-its output, instead of doing the arithmetic in prose:
+Work out contribution, payback with and without churn, and lifetime value over a horizon you state.
+Show the inputs and each step, and say the figures were worked by hand.
 
-```
-python3 scripts/unit_economics.py --price 79 --variable-cost 20 --cac 1150 --monthly-churn 0.026
-```
-
-Where you cannot run code, open the script, follow the same steps, and say the figures were worked
-by hand. Run it with `--help` for every input.
-
-The script does not know whether the inputs are honest. A blended acquisition cost or a variable
+The arithmetic does not know whether the inputs are honest. A blended acquisition cost or a variable
 cost that leaves out support still produces a confident number, so settle the inputs with the
-sections above first, and run it once for each segment.
+sections above first, and work it once for each segment.
 
 ## Sources
 
@@ -84,9 +76,3 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 
 A skill written as `department:skill` belongs to another department. Where that department is in this plugin, use its skill, as `headcount-operations:skill`. Where it is not, say which department owns the question. Do not improvise that department's work.
 <!-- END GENERATED: handoff -->
-
-<!-- BEGIN GENERATED: claude-directory-scripts -->
-## Calculator not included
-
-This edition of the skill does not ship the script that the steps above mention. Work the same calculation by the method this skill describes, show the inputs and each step, and say that the figures were computed by hand. The script is in the skill's folder at <https://github.com/cbrock84/headcount> for anyone who wants it.
-<!-- END GENERATED: claude-directory-scripts -->

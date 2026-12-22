@@ -51,18 +51,11 @@ Before adding capacity, establish which it is:
 
 The tell: if work spends most of its life waiting rather than being worked, it is a flow problem.
 
-## Calculator
+## Calculation
 
-`scripts/queue_staffing.py` finds the people needed to answer a queue within a target time, by the
-Erlang C formula, and adds cover for breaks, meetings and leave. Where you can run code, run it with
-the person's numbers and quote its output, instead of doing the arithmetic in prose:
-
-```
-python3 scripts/queue_staffing.py --contacts-per-hour 120 --handle-seconds 300 --answer-within-seconds 60 --service-level 0.8 --shrinkage 0.3
-```
-
-Where you cannot run code, open the script, follow the same steps, and say the figures were worked
-by hand. Run it with `--help` for every input.
+Find the people needed to answer a queue within a target time by the Erlang C formula, then add
+cover for breaks, meetings and leave. Show the inputs and each step, and say the figures were worked
+by hand.
 
 It fits work that arrives at random and is handled live: calls, chats, a walk-up desk. It does not
 fit email or back-office work handled in batches. Staff each interval of the day from its own
@@ -93,9 +86,3 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 
 A skill written as `department:skill` belongs to another department. Where that department is in this plugin, use its skill, as `headcount-operations:skill`. Where it is not, say which department owns the question. Do not improvise that department's work.
 <!-- END GENERATED: handoff -->
-
-<!-- BEGIN GENERATED: claude-directory-scripts -->
-## Calculator not included
-
-This edition of the skill does not ship the script that the steps above mention. Work the same calculation by the method this skill describes, show the inputs and each step, and say that the figures were computed by hand. The script is in the skill's folder at <https://github.com/cbrock84/headcount> for anyone who wants it.
-<!-- END GENERATED: claude-directory-scripts -->

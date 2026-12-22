@@ -70,22 +70,14 @@ than it punishes overruns, so nobody revises.
 Fix the incentive before fixing the arithmetic. An organization that treats a re-estimate as a
 failure will get accurate estimates from no one.
 
-## Calculator
+## Calculation
 
-`scripts/three_point.py` rolls optimistic, most likely and pessimistic figures for each item into a
-total with a range, once assuming overruns are unrelated and once assuming they move together. Where
-you can run code, run it with the person's numbers and quote its output, instead of doing the
-arithmetic in prose:
-
-```
-python3 scripts/three_point.py --item "integrations,40,60,120" --item "data migration,30,50,110"
-```
-
-Where you cannot run code, open the script, follow the same steps, and say the figures were worked
-by hand. Run it with `--help` for every input.
+Roll the optimistic, most likely and pessimistic figures for each item into a total with a range,
+once assuming overruns are unrelated and once assuming they move together. Show the inputs and each
+step, and say the figures were worked by hand.
 
 The two ranges bracket the answer. Quote the wider one when the items share a team, a vendor or an
-unproven technology. The script covers variation inside the scope listed and says nothing about
+unproven technology. The calculation covers variation inside the scope listed and says nothing about
 scope nobody listed, which is what management reserve is for.
 
 ## Sources
@@ -114,9 +106,3 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 
 A skill written as `department:skill` belongs to another department. Where that department is in this plugin, use its skill, as `headcount-leadership:skill`. Where it is not, say which department owns the question. Do not improvise that department's work.
 <!-- END GENERATED: handoff -->
-
-<!-- BEGIN GENERATED: claude-directory-scripts -->
-## Calculator not included
-
-This edition of the skill does not ship the script that the steps above mention. Work the same calculation by the method this skill describes, show the inputs and each step, and say that the figures were computed by hand. The script is in the skill's folder at <https://github.com/cbrock84/headcount> for anyone who wants it.
-<!-- END GENERATED: claude-directory-scripts -->

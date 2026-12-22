@@ -1,11 +1,11 @@
 ---
 name: app-store-optimization
-description: Improves visibility and conversion in the App Store and Google Play — metadata, keywords, screenshots, ratings, and the listing experience that turns an impression into a download. Use this to audit or optimize an app listing, plan a launch listing, diagnose poor download conversion, or improve store search visibility.
+description: Improves visibility and conversion in the App Store and Google Play — metadata, keywords, screenshots, ratings, and the listing experience that turns an impression into a new user. Use this to audit or optimize an app listing, plan a launch listing, diagnose poor store conversion, or improve store search visibility.
 ---
 
 # App store optimization
 
-Two levers, and they are separate problems: being **found**, and being **downloaded** once found.
+Two levers, and they are separate problems: being **found**, and being **chosen** once found.
 Diagnose which is failing before changing anything.
 
 ## Being found
@@ -22,7 +22,7 @@ The stores index different fields, so the same metadata does not work on both.
 
 Target terms with real intent. Ranking first for a term nobody searches is a vanity result.
 
-## Being downloaded
+## Being chosen
 
 Most visitors decide from the first screenshot and the rating, without scrolling or reading.
 
@@ -32,7 +32,7 @@ Most visitors decide from the first screenshot and the rating, without scrolling
   a device.
 - **Rating** — the strongest single conversion factor. Prompt for review after a success moment,
   never on launch or mid-task.
-- **Video** — only if it demonstrates something a screenshot cannot. A weak one costs downloads.
+- **Video** — only if it demonstrates something a screenshot cannot. A weak one costs conversions.
 
 ## Reviews
 
@@ -68,7 +68,7 @@ the part most teams skip.
 
 ## Never
 
-- Chase a keyword the app does not deliver on. Downloads from a mismatched query become one-star reviews and a worse ranking than you started with.
+- Chase a keyword the app does not deliver on. New users from a mismatched query become one-star reviews and a worse ranking than you started with.
 - Change metadata, screenshots, and the icon in the same release. Nothing that moves afterward can be attributed.
 - Solicit ratings from a user mid-task. The prompt lands where frustration is highest and the score reflects that.
 - Ignore reviews on the version you just shipped. They are the fastest signal you will get that a release broke something.

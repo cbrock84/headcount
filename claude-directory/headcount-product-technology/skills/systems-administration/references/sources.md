@@ -26,8 +26,6 @@ Defense Information Systems Agency, US Department of Defense · US · public dom
 
 <https://public.cyber.mil/stigs/>
 
-Machine-readable: <https://public.cyber.mil/stigs/downloads/>
-
 **Authoritative for:** The exact required configuration of a given operating system, hypervisor or appliance, setting by setting with severity. When two administrators disagree about a hardening value, this states the required one.
 
 ---

@@ -71,22 +71,14 @@ Mid-period changes are occasionally necessary and always expensive in trust. Giv
 the reason, and never restate a commission already earned under the prior plan. A team that
 believes the plan can be changed retroactively stops treating it as an incentive.
 
-## Calculator
+## Calculation
 
-`scripts/quota_capacity.py` checks whether the quotas you plan to assign can produce the target,
-given the attainment you actually see and how much of the period new hires are productive. Where you
-can run code, run it with the person's numbers and quote its output, instead of doing the arithmetic
-in prose:
+Check whether the quotas you plan to assign can produce the target, given the attainment you
+actually see and how much of the period new hires are productive. Show the inputs and each step, and
+say the figures were worked by hand.
 
-```
-python3 scripts/quota_capacity.py --target 6000000 --ramped-reps 6 --ramping-reps 2 --quota-per-rep 1000000 --expected-attainment 0.75 --ramp-factor 0.5
-```
-
-Where you cannot run code, open the script, follow the same steps, and say the figures were worked
-by hand. Run it with `--help` for every input.
-
-Use attainment from history, not from the plan. The script treats every territory as equal, so it
-tests the total and not the fairness of any one quota.
+Use attainment from history, not from the plan. This calculation treats every territory as equal, so
+it tests the total and not the fairness of any one quota.
 
 ## Sources
 
@@ -125,9 +117,3 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 
 A skill written as `department:skill` belongs to another department. Where that department is in this plugin, use its skill, as `headcount-go-to-market:skill`. Where it is not, say which department owns the question. Do not improvise that department's work.
 <!-- END GENERATED: handoff -->
-
-<!-- BEGIN GENERATED: claude-directory-scripts -->
-## Calculator not included
-
-This edition of the skill does not ship the script that the steps above mention. Work the same calculation by the method this skill describes, show the inputs and each step, and say that the figures were computed by hand. The script is in the skill's folder at <https://github.com/cbrock84/headcount> for anyone who wants it.
-<!-- END GENERATED: claude-directory-scripts -->

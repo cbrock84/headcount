@@ -23,6 +23,6 @@ Headcount keeps a one-page company profile at `.headcount/company.md` in your wo
 ## More
 
 - Skill directory, a page for every skill: <https://cbrock84.github.io/headcount/skills/>
-- Source, issues, and the per-department editions for other AI tools: <https://github.com/cbrock84/headcount>
+- Source and issues: <https://github.com/cbrock84/headcount>
 
 This folder is generated from the department plugins in that repository. MIT licensed; see `LICENSE`.

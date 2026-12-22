@@ -36,7 +36,7 @@ it.
 
 A single event is almost never an incident. What distinguishes an attacker is a sequence:
 authentication from a new location, followed by a mailbox rule creation, followed by a bulk
-download.
+export.
 
 - **Start from the techniques that actually apply to you.** Coverage is a property of your own
   estate, not of a vendor's rule count.

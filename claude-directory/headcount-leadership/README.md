@@ -20,8 +20,6 @@ Nothing. It is Markdown instructions and references only. It runs no code, conne
 
 The edition on GitHub includes small calculators for `estimating-and-contingency`. They are left out here; those skills work the calculation step by step instead.
 
-Also left out here: `agent-hierarchy`, which sets up a coding agent's own configuration. It is in the edition on GitHub.
-
 ## Company profile
 
 The `company-onboarding` skill interviews you once and writes a one-page company profile to `.headcount/company.md` in your working folder. Skills read that file, when it exists, instead of asking the same questions again. It stays on your machine and is not sent anywhere.
@@ -29,6 +27,6 @@ The `company-onboarding` skill interviews you once and writes a one-page company
 ## More
 
 - Skill directory, a page for every skill: <https://cbrock84.github.io/headcount/skills/>
-- Source, issues, and the per-department editions for other AI tools: <https://github.com/cbrock84/headcount>
+- Source and issues: <https://github.com/cbrock84/headcount>
 
 This folder is generated from the department plugins in that repository. MIT licensed; see `LICENSE`.
