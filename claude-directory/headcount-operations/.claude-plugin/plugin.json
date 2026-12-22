@@ -10,7 +10,6 @@
   "repository": "https://github.com/cbrock84/headcount",
   "license": "MIT",
   "privacyPolicyUrl": "https://github.com/cbrock84/headcount/blob/main/PRIVACY.md",
-  "icon": ".claude-plugin/icon.png",
   "keywords": [
     "finance",
     "operations",
