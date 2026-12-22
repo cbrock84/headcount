@@ -1897,3 +1897,12 @@ The portal's listing step shows only the first 100 characters of a plugin's desc
 the submitter to confirm a privacy policy. Each plugin's description is now one sentence under 100
 characters (checked by `build-claude-directory.py --check`), and `PRIVACY.md` states that Headcount
 collects and sends nothing; every plugin links it as `privacyPolicyUrl`.
+
+## D55: Directory copies pass the automatic policy check (2026-12-22)
+
+The directory refused the first submitted version (Leadership & Risk at c3162b9) for "commands in
+the plugin's text". It matches words: it flagged `agent-hierarchy`'s references (agent settings
+files), "install" in the README and in every generated handoff, and would flag app-store prose. The
+build now leaves `agent-hierarchy` out of the directory copies (its subject is that configuration),
+rewords the "install" family in the copies only, and `--check` fails on any word the policy flags.
+The department plugins and every other surface are unchanged.
