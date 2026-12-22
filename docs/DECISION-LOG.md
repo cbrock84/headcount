@@ -1915,3 +1915,13 @@ Go-to-Market for its icon, because app-store and design skills mention icons in 
 and README now name the other plugin without telling the reader to add it, and the bundles carry no
 images: `--check` fails on any file that is not Markdown, JSON or the license. The cleaned icon
 stays in `listings/assets/` for uploading as the listing icon by hand.
+
+## D57: Directory copies drop the cross-plugin department list and stay under 360 KiB (2026-12-22)
+
+The third policy round, on 1c74e5b, still flagged "install" in the README and in every skill's
+handoff and `references/departments.md`: text that names another Headcount plugin, its listing
+in the directory, or its skills. Go-to-Market was also refused as "too much text to check" at
+421 KiB, while Leadership & Risk at 363 KiB was read in full. The directory copies now leave out
+`references/departments.md` (a quarter of each bundle's text) and name no other plugin anywhere:
+the handoff uses a department in the same plugin and otherwise names the owning department only.
+`--check` fails on a bundle over 360 KiB. The department plugins keep the full handoff.

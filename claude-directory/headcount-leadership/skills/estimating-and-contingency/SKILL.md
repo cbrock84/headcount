@@ -112,11 +112,11 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 <!-- BEGIN GENERATED: handoff -->
 ## Other departments
 
-A skill written as `department:skill` belongs to another department. Departments in this plugin are already available, as `headcount-leadership:skill`: use that skill rather than improvising its work. A department in another Headcount plugin has its own listing in the Claude plugin directory. `references/departments.md` in this skill says which is which.
+A skill written as `department:skill` belongs to another department. Where that department is in this plugin, use its skill, as `headcount-leadership:skill`. Where it is not, say which department owns the question. Do not improvise that department's work.
 <!-- END GENERATED: handoff -->
 
 <!-- BEGIN GENERATED: claude-directory-scripts -->
 ## Calculator not included
 
-This edition of the skill, from the Claude plugin directory, does not ship the script that the steps above mention. Work the same calculation by the method this skill describes, show the inputs and each step, and say that the figures were computed by hand. The script is in the skill's folder at <https://github.com/cbrock84/headcount> for anyone who wants it.
+This edition of the skill does not ship the script that the steps above mention. Work the same calculation by the method this skill describes, show the inputs and each step, and say that the figures were computed by hand. The script is in the skill's folder at <https://github.com/cbrock84/headcount> for anyone who wants it.
 <!-- END GENERATED: claude-directory-scripts -->
