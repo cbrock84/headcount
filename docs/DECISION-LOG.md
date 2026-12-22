@@ -1906,3 +1906,12 @@ files), "install" in the README and in every generated handoff, and would flag a
 build now leaves `agent-hierarchy` out of the directory copies (its subject is that configuration),
 rewords the "install" family in the copies only, and `--check` fails on any word the policy flags.
 The department plugins and every other surface are unchanged.
+
+## D56: Directory copies ship no images and never tell the reader to add a plugin (2026-12-22)
+
+The second round of policy checks refused Leadership & Risk for "install" text, which turned out to
+be the handoff telling the reader to "add" another Headcount plugin from the directory, and refused
+Go-to-Market for its icon, because app-store and design skills mention icons in prose. The handoff
+and README now name the other plugin without telling the reader to add it, and the bundles carry no
+images: `--check` fails on any file that is not Markdown, JSON or the license. The cleaned icon
+stays in `listings/assets/` for uploading as the listing icon by hand.
