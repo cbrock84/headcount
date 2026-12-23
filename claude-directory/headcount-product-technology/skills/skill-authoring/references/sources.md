@@ -8,7 +8,7 @@ Check these before answering on anything they cover, and cite what you used. The
 
 Anthropic · global · **read and cite only — copyrighted, do not reproduce**
 
-<https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview>
+<https://claude.com/docs/skills/how-to>
 
 **Authoritative for:** The SKILL.md format and its loading semantics — required frontmatter, body, and how bundled resources are surfaced. The format, not what makes a skill good.
 

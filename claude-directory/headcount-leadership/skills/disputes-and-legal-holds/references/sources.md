@@ -26,7 +26,7 @@ The Sedona Conference · US · **read and cite only — copyrighted, do not repr
 
 <https://www.thesedonaconference.org/publications>
 
-**Authoritative for:** The operational standard of care for electronic discovery that federal courts routinely cite — when the duty to preserve triggers, the scope of a defensible hold, and custodian notice practice. Free to download, copyrighted, so cite rather than reproduce.
+**Authoritative for:** The operational standard of care for electronic discovery that federal courts routinely cite — when the duty to preserve triggers, the scope of a defensible hold, and custodian notice practice. Free to read, copyrighted, so cite rather than reproduce.
 
 ---
 

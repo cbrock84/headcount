@@ -52,22 +52,14 @@ Do not reach for yield with money you have a date for. The return on operating c
 liquidity risk, and treasury losses of this kind are always described afterwards as conservative
 investments.
 
-## Calculator
+## Calculation
 
-`scripts/runway.py` walks the cash balance forward month by month and reports runway under the plan
-and under a downside you choose. Where you can run code, run it with the person's numbers and quote
-its output, instead of doing the arithmetic in prose:
+Walk the cash balance forward month by month and report runway under the plan and under a downside
+case, and always work the downside case. Show the inputs and each step, and say the figures were
+worked by hand.
 
-```
-python3 scripts/runway.py --cash 1200000 --monthly-revenue 270000 --monthly-costs 420000 --downside-revenue-cut 0.2
-```
-
-Where you cannot run code, open the script, follow the same steps, and say the figures were worked
-by hand. Run it with `--help` for every input.
-
-It requires a downside case and will not run without one. It models steady monthly flows, so it does
-not replace the direct cash forecast: a quarter-end tax payment or one late customer moves the real
-date.
+This models steady monthly flows, so it does not replace the direct cash forecast: a quarter-end tax
+payment or one late customer moves the real date.
 
 ## Sources
 
@@ -102,11 +94,5 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 <!-- BEGIN GENERATED: handoff -->
 ## Other departments
 
-A skill written as `department:skill` belongs to another department. Departments in this plugin are already available, as `headcount-operations:skill`: use that skill rather than improvising its work. A department in another Headcount plugin has its own listing in the Claude plugin directory. `references/departments.md` in this skill says which is which.
+A skill written as `department:skill` belongs to another department. Where that department is in this plugin, use its skill, as `headcount-operations:skill`. Where it is not, say which department owns the question. Do not improvise that department's work.
 <!-- END GENERATED: handoff -->
-
-<!-- BEGIN GENERATED: claude-directory-scripts -->
-## Calculator not included
-
-This edition of the skill, from the Claude plugin directory, does not ship the script that the steps above mention. Work the same calculation by the method this skill describes, show the inputs and each step, and say that the figures were computed by hand. The script is in the skill's folder at <https://github.com/cbrock84/headcount> for anyone who wants it.
-<!-- END GENERATED: claude-directory-scripts -->

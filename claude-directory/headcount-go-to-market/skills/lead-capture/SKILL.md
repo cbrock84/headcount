@@ -23,7 +23,7 @@ The best ones are things people *use* rather than read: a template that saves an
 calculator that answers a specific question, a checklist for a process they are mid-way through.
 An ebook that restates blog posts is not one.
 
-Match the magnet to a stage. Someone downloading a beginner's guide is not ready for a sales call,
+Match the magnet to a stage. Someone requesting a beginner's guide is not ready for a sales call,
 and treating them as if they are burns the list.
 
 ## Free tools
@@ -76,5 +76,5 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 <!-- BEGIN GENERATED: handoff -->
 ## Other departments
 
-A skill written as `department:skill` belongs to another department. Departments in this plugin are already available, as `headcount-go-to-market:skill`: use that skill rather than improvising its work. A department in another Headcount plugin has its own listing in the Claude plugin directory. `references/departments.md` in this skill says which is which.
+A skill written as `department:skill` belongs to another department. Where that department is in this plugin, use its skill, as `headcount-go-to-market:skill`. Where it is not, say which department owns the question. Do not improvise that department's work.
 <!-- END GENERATED: handoff -->

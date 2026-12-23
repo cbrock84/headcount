@@ -55,5 +55,5 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 <!-- BEGIN GENERATED: handoff -->
 ## Other departments
 
-A skill written as `department:skill` belongs to another department. Departments in this plugin are already available, as `headcount-product-technology:skill`: use that skill rather than improvising its work. A department in another Headcount plugin has its own listing in the Claude plugin directory. `references/departments.md` in this skill says which is which.
+A skill written as `department:skill` belongs to another department. Where that department is in this plugin, use its skill, as `headcount-product-technology:skill`. Where it is not, say which department owns the question. Do not improvise that department's work.
 <!-- END GENERATED: handoff -->

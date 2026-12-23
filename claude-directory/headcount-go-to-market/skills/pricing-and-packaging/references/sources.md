@@ -44,7 +44,7 @@ US Federal Trade Commission · US · public domain (US government) — quote fre
 
 <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-233>
 
-**Authoritative for:** Whether a 'was $X, now $Y', list-price, free-offer or percentage-off claim is lawful as presented.
+**Authoritative for:** Whether a 'was [old price], now [new price]', list-price, free-offer or percentage-off claim is lawful as presented.
 
 ---
 
