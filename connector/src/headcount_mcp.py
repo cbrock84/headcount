@@ -85,9 +85,11 @@ def run_three_point(a):
             raise ValueError("each item has name, optimistic, most_likely and pessimistic")
         try:
             figures = [item[k] for k in ("optimistic", "most_likely", "pessimistic")]
-            name = str(item["name"])
+            name = item["name"]
         except KeyError as missing:
             raise ValueError(f"an item is missing {missing.args[0]}") from None
+        if not isinstance(name, str):
+            raise ValueError("an item's name must be text")
         if not all(is_number(f) and math.isfinite(f) for f in figures):
             raise ValueError(f"the three figures for {name!r} must be finite numbers")
         # The script's own parser holds the rule for a valid item, so it is used rather than repeated.
@@ -367,21 +369,29 @@ def tool_error(message):
     return {"content": [{"type": "text", "text": message}], "isError": True}
 
 
+OUT_OF_RANGE = "a number is too large or too small to compute with; check the inputs"
+
+
 def call_tool(params):
     name = params.get("name")
-    definition = DEFINITIONS.get(name)
+    definition = DEFINITIONS.get(name) if isinstance(name, str) else None
     if definition is None:
         return None
     arguments = params.get("arguments") or {}
-    problem = arguments_problem(definition, arguments)
-    if problem:
-        return tool_error(problem)
     try:
+        problem = arguments_problem(definition, arguments)
+        if problem:
+            return tool_error(problem)
         value = HANDLERS[name](coerce(definition, arguments))
     except ValueError as reason:
         return tool_error(str(reason))
-    return {"content": [{"type": "text", "text": json.dumps(value, indent=1)}], "structuredContent": value,
-            "isError": False}
+    except ArithmeticError:  # Overflow, or a divisor that rounded to zero.
+        return tool_error(OUT_OF_RANGE)
+    try:
+        text = json.dumps(value, indent=1, allow_nan=False)
+    except ValueError:  # Infinity or NaN, which JSON has no way to write.
+        return tool_error(OUT_OF_RANGE)
+    return {"content": [{"type": "text", "text": text}], "structuredContent": value, "isError": False}
 
 
 def handle(message):
@@ -414,7 +424,9 @@ def handle(message):
     if method == "tools/call":
         reply = call_tool(params)
         if reply is None:
-            return error(identifier, -32602, f"unknown tool: {params.get('name')}")
+            name = params.get("name")
+            return error(identifier, -32602,
+                         f"unknown tool: {name}" if isinstance(name, str) else "the tool name must be text")
         return result(identifier, reply)
     return error(identifier, -32601, f"method not found: {method}")
 

@@ -69,6 +69,11 @@ class Protocol(unittest.TestCase):
                             "params": {"name": "run_shell", "arguments": {}}})
         self.assertEqual(reply["error"]["code"], -32602)
 
+    def test_tool_name_must_be_text(self):
+        for name in (None, 7, ["calculate_runway"], {"name": "calculate_runway"}):
+            reply = mcp.handle({"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": name}})
+            self.assertEqual(reply["error"]["code"], -32602, name)
+
     def test_bad_bodies(self):
         self.assertEqual(mcp.handle_body("{not json")[1]["error"]["code"], -32700)
         self.assertEqual(mcp.handle_body("[]")[1]["error"]["code"], -32600)
@@ -243,6 +248,27 @@ class BadInput(unittest.TestCase):
         self.assertIn("at least -1", self.error_text("calculate_runway", dict(flat, cost_growth=-3)))
         self.assertIn("at least -1", self.error_text("calculate_runway", dict(flat, revenue_growth=-1.5)))
         self.assertIsNone(ok("calculate_runway", dict(flat, cost_growth=-1))["runway_months_plan"])
+
+    def test_numbers_past_what_can_be_computed(self):
+        runway = {"cash": 10 ** 400, "monthly_revenue": 1, "monthly_costs": 1, "downside_revenue_cut": 0}
+        item = {"name": "x", "optimistic": 0, "most_likely": 0}
+        queue = {"handle_seconds": 3600, "answer_within_seconds": 20, "service_level": 0.8, "shrinkage": 0.3}
+        for name, arguments in (
+                ("calculate_queue_staffing", dict(queue, contacts_per_hour=1e308)),
+                ("calculate_runway", runway),
+                ("calculate_test_sample_size", {"baseline": 0.1, "relative_lift": 1e-17}),
+                ("calculate_quota_capacity", {"target": 1e308, "quota_per_rep": 1e-300, "expected_attainment": 1,
+                                              "ramped_reps": 1}),
+                ("calculate_unit_economics", {"price": 1e308, "variable_cost": 0, "cac": 1, "monthly_churn": 0}),
+                ("estimate_three_point", {"items": [dict(item, pessimistic=1e300)]}),
+                ("estimate_three_point", {"items": [dict(item, pessimistic=1e308), dict(item, pessimistic=1e308)]})):
+            self.assertIn("too large or too small", self.error_text(name, arguments))
+        self.assertIn("no staffing level", self.error_text(
+            "calculate_queue_staffing", dict(queue, contacts_per_hour=1e12)))
+
+    def test_item_name_must_be_text(self):
+        self.assertIn("name", self.error_text("estimate_three_point", {"items": [
+            {"name": ["x"], "optimistic": 1, "most_likely": 2, "pessimistic": 3}]}))
 
     def test_empty_question(self):
         self.assertIn("words", self.error_text("find_headcount_department", {"question": "the and of"}))
