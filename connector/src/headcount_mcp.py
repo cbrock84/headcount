@@ -431,14 +431,48 @@ def handle(message):
     return error(identifier, -32601, f"method not found: {method}")
 
 
-def handle_body(body):
-    """Reply to a raw HTTP body. Returns (status, reply dict or None)."""
+# The most bytes, and the most levels of lists and objects, in one body. No tool comes near either.
+LIMIT = 1_000_000
+MOST_LEVELS = 50
+# Only this version of the protocol has batches, and it is the one a request without a version means.
+BATCH_VERSION = "2025-03-26"
+MOST_BATCHED = 20
+
+
+def too_deep(body):
+    """Whether a JSON text nests past MOST_LEVELS, told without parsing it."""
+    # A bracket inside quotes is text. With escapes gone, every quote left opens or closes a string.
+    outside = "".join(body.replace("\\\\", "").replace('\\"', "").split('"')[::2])
+    level = 0
+    for mark in re.findall(r"[][{}]", outside):
+        level += 1 if mark in "[{" else -1
+        if level > MOST_LEVELS:
+            return True
+    return False
+
+
+def handle_body(body, version=None):
+    """Reply to a raw HTTP body. `version` is the MCP-Protocol-Version header, if there was one.
+
+    Returns (status, reply or None)."""
+    if too_deep(body):
+        return 400, error(None, -32600, f"the message nests more than {MOST_LEVELS} levels")
     try:
         message = json.loads(body)
     except (ValueError, TypeError):
         return 400, error(None, -32700, "the body is not valid JSON")
+    # A client agrees on a version through `initialize`, so that request may name any version.
+    starting = isinstance(message, dict) and message.get("method") == "initialize"
+    if version is not None and version not in PROTOCOL_VERSIONS and not starting:
+        return 400, error(None, -32600, "unsupported MCP-Protocol-Version; this server speaks "
+                          + ", ".join(PROTOCOL_VERSIONS))
     if isinstance(message, list):
-        return 400, error(None, -32600, "batched messages are not supported")
+        if (version or BATCH_VERSION) != BATCH_VERSION:
+            return 400, error(None, -32600, f"protocol version {version} has no batches")
+        if not 1 <= len(message) <= MOST_BATCHED:
+            return 400, error(None, -32600, f"a batch holds from 1 to {MOST_BATCHED} messages")
+        replies = [reply for reply in map(handle, message) if reply is not None]
+        return (200, replies) if replies else (202, None)
     reply = handle(message)
     return (202, None) if reply is None else (200, reply)
 
@@ -458,8 +492,10 @@ HOME = (
 )
 
 
-def respond(method, path, body):
-    """Answer one HTTP request. Returns (status, headers, body text)."""
+def respond(method, path, body, version=None):
+    """Answer one HTTP request. `version` is its MCP-Protocol-Version header.
+
+    Returns (status, headers, body text)."""
     path = path.rstrip("/") or "/"
     if path == MCP_PATH:
         if method == "OPTIONS":
@@ -467,7 +503,9 @@ def respond(method, path, body):
         if method != "POST":
             # Stateless: no server-to-client stream to open with GET, no session to end with DELETE.
             return 405, dict(CORS, Allow="POST, OPTIONS"), ""
-        status, reply = handle_body(body)
+        if len(body) > LIMIT:
+            return 413, dict(CORS), ""
+        status, reply = handle_body(body, version)
         if reply is None:
             return status, dict(CORS), ""
         return status, dict(CORS, **{"Content-Type": "application/json"}), json.dumps(reply)

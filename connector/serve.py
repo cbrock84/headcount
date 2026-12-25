@@ -12,9 +12,7 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
-from headcount_mcp import respond  # noqa: E402
-
-LIMIT = 1_000_000
+from headcount_mcp import LIMIT, respond  # noqa: E402
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -24,7 +22,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(413)
             return
         body = self.rfile.read(length).decode("utf-8", "replace") if length else ""
-        status, headers, text = respond(self.command, self.path.split("?")[0], body)
+        status, headers, text = respond(self.command, self.path.split("?")[0], body,
+                                        self.headers.get("MCP-Protocol-Version"))
         data = text.encode("utf-8")
         self.send_response(status)
         for key, value in headers.items():

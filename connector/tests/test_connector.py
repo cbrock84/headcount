@@ -6,11 +6,15 @@ local server and talks to it over HTTP, the way a client would.
 
     python3 connector/tests/test_connector.py
 """
+import asyncio
+import importlib
 import json
 import os
 import sys
 import threading
+import types
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.request
 
@@ -78,6 +82,32 @@ class Protocol(unittest.TestCase):
         self.assertEqual(mcp.handle_body("{not json")[1]["error"]["code"], -32700)
         self.assertEqual(mcp.handle_body("[]")[1]["error"]["code"], -32600)
         self.assertEqual(mcp.handle({"id": 1, "method": "ping"})["error"]["code"], -32600)
+
+    def test_a_body_too_large_to_be_a_message_is_refused(self):
+        self.assertEqual(mcp.respond("POST", "/mcp", " " * 1_000_001)[0], 413)
+        self.assertTrue(mcp.too_deep("[" * 51))
+        self.assertFalse(mcp.too_deep("[" * 50 + "]" * 50 + "[]" * 100))
+        # Brackets inside text do not count, whatever is escaped around them.
+        self.assertFalse(mcp.too_deep(json.dumps(['"' + "[" * 60, "\\" + "{" * 60, '\\"[' * 60])))
+        self.assertTrue(mcp.too_deep(json.dumps("\\") + "[" * 51))
+        self.assertEqual(mcp.handle_body('{"a":' * 51)[1]["error"]["code"], -32600)
+        # The largest message the tools accept is well inside both limits.
+        items = [{"name": '[phase "' + "x" * 100, "optimistic": 1, "most_likely": 2, "pessimistic": 3}] * 500
+        status, reply = mcp.handle_body(json.dumps({
+            "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+            "params": {"name": "estimate_three_point", "arguments": {"items": items}}}))
+        self.assertEqual((status, reply["result"]["isError"]), (200, False))
+
+    def test_batches_only_in_the_version_that_has_them(self):
+        # 2025-03-26 requires a server to accept them, and its clients send no version header.
+        ping = {"jsonrpc": "2.0", "id": 1, "method": "ping"}
+        note = {"jsonrpc": "2.0", "method": "notifications/initialized"}
+        for version in (None, "2025-03-26"):
+            status, reply = mcp.handle_body(json.dumps([ping, note, dict(ping, id=2)]), version)
+            self.assertEqual((status, [r["id"] for r in reply]), (200, [1, 2]))
+            self.assertEqual(mcp.handle_body(json.dumps([note]), version), (202, None))
+        self.assertEqual(mcp.handle_body(json.dumps([ping]), "2025-11-25")[0], 400)
+        self.assertEqual(mcp.handle_body(json.dumps([ping] * 21))[0], 400)
 
 
 class ToolList(unittest.TestCase):
@@ -311,11 +341,11 @@ class OverHttp(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
 
-    def request(self, method, path, body=None):
+    def request(self, method, path, body=None, **headers):
         data = None if body is None else json.dumps(body).encode()
         req = urllib.request.Request(self.url + path, data=data, method=method,
                                      headers={"Content-Type": "application/json",
-                                              "Accept": "application/json, text/event-stream"})
+                                              "Accept": "application/json, text/event-stream", **headers})
         try:
             with urllib.request.urlopen(req, timeout=10) as response:
                 return response.status, response.headers, response.read().decode()
@@ -336,11 +366,54 @@ class OverHttp(unittest.TestCase):
                 "cash": 1000, "monthly_revenue": 0, "monthly_costs": 100, "downside_revenue_cut": 0}}})
         self.assertEqual(json.loads(text)["result"]["structuredContent"]["runway_months_plan"], 10)
 
+    def test_protocol_version_header(self):
+        # The specification: 400 for a version the server does not speak. A client that starts with a
+        # newer version reads that as "fall back to initialize", which carries its own version.
+        ping = {"jsonrpc": "2.0", "id": 1, "method": "ping"}
+        self.assertEqual(self.request("POST", "/mcp", ping, **{"MCP-Protocol-Version": "2025-11-25"})[0], 200)
+        status, _, text = self.request("POST", "/mcp", ping, **{"MCP-Protocol-Version": "2026-07-28"})
+        self.assertEqual((status, json.loads(text)["error"]["code"]), (400, -32600))
+        status, _, text = self.request("POST", "/mcp", {
+            "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2026-07-28"}},
+            **{"MCP-Protocol-Version": "2026-07-28"})
+        self.assertEqual((status, json.loads(text)["result"]["protocolVersion"]), (200, mcp.PROTOCOL_VERSIONS[0]))
+
     def test_other_routes(self):
         self.assertEqual(self.request("GET", "/mcp")[0], 405)
         self.assertEqual(self.request("GET", "/")[0], 200)
         self.assertEqual(self.request("GET", "/elsewhere")[0], 404)
         self.assertEqual(self.request("POST", "/mcp", None)[0], 400)
+
+
+class Worker(unittest.TestCase):
+    """The Cloudflare side, checked without its runtime."""
+
+    def fetch(self, body, size=None, **headers):
+        """What entry.py answers, with stand-ins for the `workers` module and its request."""
+        read = []
+
+        async def text():
+            read.append(True)
+            return body
+
+        class Response:
+            def __init__(self, body=None, status=200, headers=None):
+                self.body, self.status = body, status
+        workers = types.SimpleNamespace(Response=Response, WorkerEntrypoint=object)
+        request = types.SimpleNamespace(
+            method="POST", url="https://example.com/mcp?x=1", text=text,
+            headers={"Content-Length": str(len(body) if size is None else size), **headers})
+        with mock.patch.dict(sys.modules, workers=workers):
+            sys.modules.pop("entry", None)
+            response = asyncio.run(importlib.import_module("entry").Default().fetch(request))
+        return response.status, response.body, bool(read)
+
+    def test_entry_point(self):
+        ping = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "ping"})
+        self.assertEqual(self.fetch(ping), (200, '{"jsonrpc": "2.0", "id": 1, "result": {}}', True))
+        self.assertEqual(self.fetch(ping, **{"MCP-Protocol-Version": "2026-07-28"})[0], 400)
+        # A body over the limit is refused by its stated size, without being read.
+        self.assertEqual(self.fetch(ping, size=1_000_001), (413, None, False))
 
 
 if __name__ == "__main__":
