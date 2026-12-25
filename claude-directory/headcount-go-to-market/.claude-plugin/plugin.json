@@ -1,0 +1,20 @@
+{
+  "name": "headcount-go-to-market",
+  "displayName": "Headcount: Go-to-Market",
+  "description": "48 Headcount skills for marketing, demand generation, revenue, and customer experience.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Chris Brock"
+  },
+  "homepage": "https://cbrock84.github.io/headcount/skills/",
+  "repository": "https://github.com/cbrock84/headcount",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/cbrock84/headcount/blob/main/PRIVACY.md",
+  "keywords": [
+    "marketing",
+    "sales",
+    "revenue",
+    "demand-generation",
+    "customer-success"
+  ]
+}

@@ -58,6 +58,8 @@ LICENSE_FAMILY_MENTION_GLOBS = (
     ".claude/agents/sources.md",
     "docs/SOURCES.md",
     "plugins/*/skills/*/references/sources.md",
+    # The combined Claude directory plugin carries the same generated files (D52).
+    "claude-directory/*/skills/*/references/sources.md",
     # A skill's page lists its cataloged sources by title, the same text as the files above.
     "docs/skills/*/*/index.html",
 )
@@ -94,6 +96,11 @@ for path in glob.glob("**/*", recursive=True):
     # A vertical that carries its own terms keeps them at `overlay/LICENSE`, which the generator
     # lays over the emitted root. That file is the vertical's own license, not somebody else's.
     if path == OWN_LICENSE or path.endswith("/overlay/LICENSE"):
+        continue
+    # The combined Claude directory plugin ships our license beside its skills (D52). It is exempt
+    # only while it is byte-for-byte our own, so anything else placed there is still caught.
+    if (path.startswith("claude-directory/") and os.path.basename(path) == OWN_LICENSE
+            and open(path, "rb").read() == open(OWN_LICENSE, "rb").read()):
         continue
 
     name = os.path.basename(path)

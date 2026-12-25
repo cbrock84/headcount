@@ -130,9 +130,9 @@ only for that skill.
 
 | What | Characters | Tokens, about |
 |---|---|---|
-| Every skill's full instructions | 925,122 | 231,300 |
+| Every skill's full instructions | 925,166 | 231,300 |
 | Their references, templates and calculators | 558,702 | 139,700 |
-| What is loaded up front with all 16 departments installed | 70,194 | 17,500 |
+| What is loaded up front with all 16 departments installed | 70,238 | 17,600 |
 | What is loaded up front with one department installed | 2,631 to 7,630 | 700 to 1,900 |
 
 Character counts are exact and recomputed on every change. Token figures are characters
@@ -226,7 +226,7 @@ the up-front cost at the bottom row.
 | Skill | What it does |
 |---|---|
 | `brand-identity` | Defines and applies visual brand — logo usage, palette, typography, imagery direction, and the guidelines that keep expression consistent across product and marketi…. |
-| `chief-product-officer` | Owns what gets built and why: product strategy, roadmap, discovery, user experience, and the definition of success for each release. |
+| `chief-product-officer` | Owns what gets built and why, covering product strategy, roadmap, discovery, user experience, and the definition of success for each release. |
 | `design-styles` | Applies a deliberate visual direction to an interface — minimalist editorial, industrial utilitarian, or high-polish commercial — each with its own type scale, pale…. |
 | `design-system` | Builds and maintains the design system a product is assembled from — tokens for color, type, spacing and elevation, component contracts, and the rules that keep the…. |
 | `interface-craft` | Raises the visual and interaction quality of an interface — layout, hierarchy, type, spacing, density, and the details that separate a considered product from a gen…. |
@@ -292,7 +292,7 @@ the up-front cost at the bottom row.
 | Skill | What it does |
 |---|---|
 | `activation` | Gets new users from signup to first real value — signup flow, onboarding, time-to-value, and the early experience that determines whether someone becomes a user or…. |
-| `chief-revenue-officer` | Owns the revenue engine end to end: sales, monetization, pricing, customer success, retention, and partnerships. |
+| `chief-revenue-officer` | Owns the revenue engine end to end, covering sales, monetization, pricing, customer success, retention, and partnerships. |
 | `deal-negotiation` | Negotiates a commercial deal without giving away the terms that matter — preparing your walk-away and theirs, trading concessions rather than conceding them, recogn…. |
 | `outbound-prospecting` | Finds, qualifies, and reaches prospects through cold outreach — list building, qualification criteria, cold email and multi-channel sequences, and the follow-up tha…. |
 | `pricing-and-packaging` | Sets price, structures packages and tiers, and designs the monetization surfaces that carry them — upgrade paths, paywalls, and offer construction. |
@@ -312,7 +312,7 @@ the up-front cost at the bottom row.
 | `budgeting-and-forecasting` | Runs the planning cycle — annual budget, rolling forecast, consolidation of business unit inputs, and the variance analysis that explains actuals against plan. |
 | `capital-allocation` | Evaluates where to spend limited capital — investment appraisal, hurdle rates, payback, and comparing proposals that are not alike. |
 | `capital-structure-and-covenants` | Decides how the business is financed and what that financing then requires of it — debt versus equity, weighted average cost of capital as a hurdle rate, how much l…. |
-| `chief-financial-officer` | Owns the financial position: planning, budgeting, forecasting, unit economics, cash, and the numbers the business is run and reported on. |
+| `chief-financial-officer` | Owns the financial position, covering planning, budgeting, forecasting, unit economics, cash, and the numbers the business is run and reported on. |
 | `cost-accounting` | Establishes what something actually costs — fixed, variable and mixed cost behavior, absorption versus variable costing, job-order, process and activity-based metho…. |
 | `financial-modeling` | Builds and stress-tests financial models for forecasting, scenario planning, and decision support — revenue build, cost structure, driver logic, and the sensitiviti…. |
 | `financial-reporting-and-close` | Runs the period-end close and produces reporting — close calendar, reconciliations, accruals, variance analysis, and reporting that gets read. |
@@ -332,7 +332,7 @@ the up-front cost at the bottom row.
 |---|---|
 | `business-continuity-and-resilience` | Plans for operating through disruption — impact analysis, recovery objectives, continuity plans, and the exercises that prove they work. |
 | `capacity-and-demand-planning` | Matches operational capacity to expected demand — forecasting load, sizing teams and systems, managing queues, and deciding when to add capacity. |
-| `chief-operating-officer` | Owns execution: how work actually gets done across the organization, including process, program management, capacity, vendors, supply chain, and service delivery. |
+| `chief-operating-officer` | Owns execution, meaning how work actually gets done across the organization, including process, program management, capacity, vendors, supply chain, and service del…. |
 | `facilities-and-workplace` | Runs the physical and hybrid workplace — space planning, leases, health and safety, office services, and the operational side of where people work. |
 | `incident-management` | Runs an operational incident from detection to closed action — declaring it and naming a commander, separating the people restoring service from the people communic…. |
 | `operating-cadence` | Designs the rhythm an organization runs on — which reviews happen weekly, monthly and quarterly, what each one decides, who owns the numbers presented, and how a si…. |
@@ -412,7 +412,7 @@ the up-front cost at the bottom row.
 | Skill | What it does |
 |---|---|
 | `benefits-and-leave` | Designs and runs employee benefits and leave — health and retirement plans, leave policy, cost and renewal, and the administration that keeps them compliant. |
-| `chief-human-resources-officer` | Owns the organization itself: org design, hiring, performance, compensation, development, culture, and employee relations. |
+| `chief-human-resources-officer` | Owns the organization itself, covering org design, hiring, performance, compensation, development, culture, and employee relations. |
 | `compensation-and-leveling` | Builds and maintains the leveling framework and pay structure — level definitions, salary bands, benchmarking, pay equity, and how raises and promotions are decided. |
 | `employee-relations` | Handles the difficult human situations — grievances, complaints, investigations, conflict, and separations conducted properly. |
 | `employment-compliance` | Covers the employment rules that carry real penalties — exempt and non-exempt classification, overtime and hours, employee versus contractor status, work authorizat…. |

@@ -159,6 +159,8 @@ connector/**
 AGENTS.md
 .agents/**
 CONTRIBUTING.md
+PRIVACY.md
+SECURITY.md
 .gitattributes
 docs/**
 evals/**
@@ -169,6 +171,7 @@ scripts/**
 .claude-plugin/**
 .cursor-plugin/**
 README.md
+claude-directory/**
 ```
 
 Reviewers declare no surface. That is structural rather than a promise: `check` fails if a reviewer

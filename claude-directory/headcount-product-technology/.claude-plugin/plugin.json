@@ -1,0 +1,20 @@
+{
+  "name": "headcount-product-technology",
+  "displayName": "Headcount: Product & Technology",
+  "description": "42 Headcount skills for product, technology, and IT operations.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Chris Brock"
+  },
+  "homepage": "https://cbrock84.github.io/headcount/skills/",
+  "repository": "https://github.com/cbrock84/headcount",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/cbrock84/headcount/blob/main/PRIVACY.md",
+  "keywords": [
+    "product",
+    "engineering",
+    "architecture",
+    "it",
+    "infrastructure"
+  ]
+}
