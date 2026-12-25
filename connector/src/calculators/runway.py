@@ -20,9 +20,11 @@ LIMIT = 120
 
 def months_left(cash, revenue, costs, revenue_growth, cost_growth):
     """Whole months the balance stays at or above zero, or None if it lasts past the limit."""
+    # Float error can leave a balance that is exactly zero just below it.
+    zero = -1e-9 * max(cash, revenue, costs)
     for month in range(1, LIMIT + 1):
         cash += revenue - costs
-        if cash < 0:
+        if cash < zero:
             return month - 1
         revenue *= 1 + revenue_growth
         costs *= 1 + cost_growth
@@ -53,6 +55,8 @@ def self_test():
     assert compute(1000, 200, 100, 0, 0, 0)["runway_months_plan"] is None
     # Costs double each month: 100, 200, 400 spend 700 by month three; month four needs 800 more.
     assert compute(1000, 0, 100, 0, 1.0, 0)["runway_months_plan"] == 3
+    # 175,000 less 30% is 122,500, so 27,500 a month goes out and 1,100,000 lasts exactly 40 months.
+    assert compute(1_100_000, 175_000, 150_000, 0, 0, 0.3)["runway_months_downside"] == 40
     print("runway: self-test passed")
 
 

@@ -31,14 +31,16 @@ def compute(price, variable_cost, cac, monthly_churn, horizon_months):
     lifetime_value = contribution * survival_months
 
     simple_payback = cac / contribution if contribution > 0 else None
-    # Payback allowing for the customers who leave before paying it back.
+    # Payback allowing for the customers who leave before paying it back. One customer pays
+    # contribution / churn in the long run, so a cost of that or more is never paid back. The small
+    # margin on both comparisons keeps float error from moving the answer.
     payback = None
-    if contribution > 0:
+    if contribution * (1 - 1e-9) > cac * monthly_churn:
         earned, alive = 0.0, 1.0
         for month in range(1, 1201):
             earned += contribution * alive
             alive *= keep
-            if earned >= cac:
+            if earned >= cac * (1 - 1e-9):
                 payback = month
                 break
     return {
@@ -65,6 +67,10 @@ def self_test():
     # Earnings converge on 200, so a 250 acquisition cost is never paid back.
     assert compute(100, 0, 250, 0.5, 36)["payback_months_with_churn"] is None
     assert compute(50, 60, 100, 0.02, 24)["payback_months_ignoring_churn"] is None
+    # 4.90 a month pays back 39.20 in exactly 8 months.
+    assert compute(9.90, 5.00, 39.20, 0.0, 36)["payback_months_with_churn"] == 8
+    # 10 a month at 20% churn adds up to 50 and never reaches it.
+    assert compute(10, 0, 50, 0.2, 36)["payback_months_with_churn"] is None
     assert math.isclose(compute(79, 20.54, 1150, 0.026, 36)["contribution_margin"], 0.74, abs_tol=1e-4)
     print("unit_economics: self-test passed")
 

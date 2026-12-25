@@ -169,6 +169,42 @@ class Calculators(unittest.TestCase):
                          ["people_working_at_once"], 20)
 
 
+class WholeNumbers(unittest.TestCase):
+    """Float error must not push an answer that is exactly a whole number to the next one."""
+
+    def test_people(self):
+        # 15.3 erlangs at 85% busy is 18 people. 21 people with 30% shrinkage is 30 to schedule.
+        base = {"handle_seconds": 180, "answer_within_seconds": 60, "service_level": 0.5}
+        r = ok("calculate_queue_staffing", dict(base, contacts_per_hour=306, shrinkage=0, max_occupancy=0.85))
+        self.assertEqual(r["people_working_at_once"], 18)
+        r = ok("calculate_queue_staffing", dict(base, contacts_per_hour=336, shrinkage=0.3, max_occupancy=0.8))
+        self.assertEqual((r["people_working_at_once"], r["people_to_schedule"]), (21, 30))
+
+    def test_reps(self):
+        # 700,000 at 70% is 490,000 a rep, and 25 of them make 12,250,000.
+        r = ok("calculate_quota_capacity", {"target": 12_250_000, "quota_per_rep": 700_000,
+                                            "expected_attainment": 0.7, "ramped_reps": 20})
+        self.assertEqual(r["ramped_reps_needed_at_this_quota"], 25)
+
+    def test_weeks_of_a_test(self):
+        # 17,136 visitors at 163.2 a day is 105 days.
+        r = ok("calculate_test_sample_size", {"baseline": 0.08, "relative_lift": 0.15, "daily_visitors": 163.2})
+        self.assertEqual((r["visitors_total"], r["weeks_to_run"]), (17136, 15))
+
+    def test_months_of_runway(self):
+        # 175,000 less 30% is 122,500, so 27,500 a month goes out and 1,100,000 lasts 40 months.
+        r = ok("calculate_runway", {"cash": 1_100_000, "monthly_revenue": 175_000, "monthly_costs": 150_000,
+                                    "downside_revenue_cut": 0.3})
+        self.assertEqual(r["runway_months_downside"], 40)
+
+    def test_months_to_payback(self):
+        r = ok("calculate_unit_economics", {"price": 9.90, "variable_cost": 5.00, "cac": 39.20, "monthly_churn": 0})
+        self.assertEqual((r["payback_months_ignoring_churn"], r["payback_months_with_churn"]), (8.0, 8))
+        # 50 a month at 5% churn adds up to 1,000 but never reaches it.
+        r = ok("calculate_unit_economics", {"price": 50, "variable_cost": 0, "cac": 1000, "monthly_churn": 0.05})
+        self.assertIsNone(r["payback_months_with_churn"])
+
+
 class BadInput(unittest.TestCase):
     """Bad input comes back as a tool error the model can read, never as a crash."""
 

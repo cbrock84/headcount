@@ -45,7 +45,8 @@ def compute(baseline, relative_lift, daily_visitors, alpha, power, variants):
     if daily_visitors:
         if daily_visitors <= 0:
             raise ValueError("daily visitors must be positive")
-        weeks = max(1, math.ceil(total / daily_visitors / 7))
+        # Rounded before the ceiling, so float error cannot turn exactly 15 weeks into 16.
+        weeks = max(1, math.ceil(round(total / daily_visitors / 7, 9)))
         result["weeks_to_run"] = weeks
         result["days_to_run"] = weeks * 7
     return result
@@ -62,6 +63,9 @@ def self_test():
     ratio = compute(0.10, 0.05, 0, 0.05, 0.80, 2)["visitors_per_variant"] / r["visitors_per_variant"]
     assert 3.8 < ratio < 4.2, ratio
     assert compute(0.10, 0.10, 0, 0.05, 0.80, 3)["visitors_total"] == 3 * 14751
+    # 17,136 visitors at 163.2 a day is 105 days, exactly 15 weeks.
+    r = compute(0.08, 0.15, 163.2, 0.05, 0.80, 2)
+    assert (r["visitors_total"], r["weeks_to_run"]) == (17136, 15), r
     print("sample_size: self-test passed")
 
 

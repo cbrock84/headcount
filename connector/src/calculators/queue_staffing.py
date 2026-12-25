@@ -20,20 +20,29 @@ import json
 import math
 import sys
 
+MOST_PEOPLE = 100000
+
+
+def wait_probabilities(load, fewest):
+    """The number of people, and the chance an arrival has to wait, from `fewest` people upward."""
+    # Erlang B by its stable recursion, then converted. Avoids factorials of large numbers.
+    blocked = 1.0
+    for people in range(1, MOST_PEOPLE + 1):
+        blocked = load * blocked / (people + load * blocked)
+        if people >= fewest:
+            yield people, blocked / (1 - (load / people) * (1 - blocked))
+
 
 def wait_probability(load, people):
     """Chance an arrival has to wait, for `load` erlangs offered to `people` servers."""
-    # Erlang B by its stable recursion, then converted. Avoids factorials of large numbers.
-    blocked = 1.0
-    for n in range(1, people + 1):
-        blocked = load * blocked / (n + load * blocked)
-    return blocked / (1 - (load / people) * (1 - blocked))
+    return next(wait_probabilities(load, people))[1]
 
 
-def service_level(load, people, handle_seconds, within_seconds):
+def service_level(load, people, handle_seconds, within_seconds, waiting=None):
     if people <= load:
         return 0.0
-    waiting = wait_probability(load, people)
+    if waiting is None:
+        waiting = wait_probability(load, people)
     return 1 - waiting * math.exp(-(people - load) * within_seconds / handle_seconds)
 
 
@@ -43,18 +52,20 @@ def compute(per_hour, handle_seconds, within_seconds, target, shrinkage, max_occ
     if not 0 < target < 1 or not 0 <= shrinkage < 1 or not 0 < max_occupancy <= 1:
         raise ValueError("service level, shrinkage and occupancy are fractions, e.g. 0.8, 0.3, 0.85")
     load = per_hour * handle_seconds / 3600
-    people = math.floor(load) + 1
-    while (service_level(load, people, handle_seconds, within_seconds) < target
-           or load / people > max_occupancy):
-        people += 1
-        if people > 100000:
-            raise ValueError("no staffing level meets the target; check the inputs")
-    waiting = wait_probability(load, people)
+    # Enough people to keep up with the work and stay under the occupancy cap. Rounding comes before
+    # each ceiling, and the target has the same margin, so float error cannot add a person.
+    fewest = max(math.floor(load) + 1, math.ceil(round(load / max_occupancy, 9)))
+    for people, waiting in wait_probabilities(load, fewest):
+        achieved = service_level(load, people, handle_seconds, within_seconds, waiting)
+        if achieved >= target - 1e-9:
+            break
+    else:
+        raise ValueError("no staffing level meets the target; check the inputs")
     return {
         "workload_erlangs": round(load, 2),
         "people_working_at_once": people,
-        "people_to_schedule": math.ceil(people / (1 - shrinkage)),
-        "service_level_achieved": round(service_level(load, people, handle_seconds, within_seconds), 3),
+        "people_to_schedule": math.ceil(round(people / (1 - shrinkage), 9)),
+        "service_level_achieved": round(achieved, 3),
         "occupancy": round(load / people, 3),
         "share_who_wait": round(waiting, 3),
         "average_wait_seconds": round(waiting * handle_seconds / (people - load), 1),
@@ -72,6 +83,12 @@ def self_test():
     assert r["people_to_schedule"] == 20
     # A tight occupancy cap binds before the service level does.
     assert compute(200, 180, 20, 0.8, 0.0, 0.5)["people_working_at_once"] == 20
+    # Whole answers stay whole: 15.3 / 0.85 is 18, and 21 / 0.7 is 30.
+    assert compute(306, 180, 60, 0.5, 0.0, 0.85)["people_working_at_once"] == 18
+    r = compute(336, 180, 60, 0.5, 0.3, 0.8)
+    assert (r["people_working_at_once"], r["people_to_schedule"]) == (21, 30), r
+    # One person busy 32% of the time answers 68% at once.
+    assert compute(6.4, 180, 0, 0.68, 0.0, 1.0)["people_working_at_once"] == 1
     print("queue_staffing: self-test passed")
 
 
