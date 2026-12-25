@@ -34,6 +34,8 @@ def compute(cash, revenue, costs, revenue_growth, cost_growth, downside_cut):
         raise ValueError("cash, revenue and costs cannot be negative")
     if not 0 <= downside_cut <= 1:
         raise ValueError("the downside revenue cut is a fraction from 0 to 1")
+    if revenue_growth < -1 or cost_growth < -1:
+        raise ValueError("a growth rate cannot be below -1, which is a fall to nothing")
     burn = costs - revenue
     return {
         "net_burn_first_month": round(burn, 2),
@@ -55,6 +57,12 @@ def self_test():
     assert compute(1000, 0, 100, 0, 1.0, 0)["runway_months_plan"] == 3
     # 175,000 less 30% is 122,500, so 27,500 a month goes out and 1,100,000 lasts exactly 40 months.
     assert compute(1_100_000, 175_000, 150_000, 0, 0, 0.3)["runway_months_downside"] == 40
+    for growth in ((-1.5, 0), (0, -3)):
+        try:
+            compute(1000, 0, 100, *growth, 0)
+        except ValueError:
+            continue
+        raise AssertionError(growth)
     print("runway: self-test passed")
 
 

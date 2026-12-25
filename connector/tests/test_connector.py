@@ -238,6 +238,12 @@ class BadInput(unittest.TestCase):
         self.assertIn("finite", self.error_text("calculate_runway", {
             "cash": float("inf"), "monthly_revenue": 1, "monthly_costs": 1, "downside_revenue_cut": 0}))
 
+    def test_growth_cannot_take_away_more_than_everything(self):
+        flat = {"cash": 1000, "monthly_revenue": 0, "monthly_costs": 100, "downside_revenue_cut": 0}
+        self.assertIn("at least -1", self.error_text("calculate_runway", dict(flat, cost_growth=-3)))
+        self.assertIn("at least -1", self.error_text("calculate_runway", dict(flat, revenue_growth=-1.5)))
+        self.assertIsNone(ok("calculate_runway", dict(flat, cost_growth=-1))["runway_months_plan"])
+
     def test_empty_question(self):
         self.assertIn("words", self.error_text("find_headcount_department", {"question": "the and of"}))
 

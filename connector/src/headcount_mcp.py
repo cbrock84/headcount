@@ -233,8 +233,8 @@ TOOLS = [
            "monthly_revenue": number("Cash collected per month.", 0),
            "monthly_costs": number("Cash paid out per month.", 0),
            "downside_revenue_cut": number("Share of revenue lost in the downside case, e.g. 0.2.", 0, 1),
-           "revenue_growth": number("Monthly revenue growth rate, e.g. 0.03. Default 0."),
-           "cost_growth": number("Monthly cost growth rate, e.g. 0.01. Default 0.")},
+           "revenue_growth": number("Monthly revenue growth rate, e.g. 0.03. Default 0.", -1),
+           "cost_growth": number("Monthly cost growth rate, e.g. 0.01. Default 0.", -1)},
           ["cash", "monthly_revenue", "monthly_costs", "downside_revenue_cut"]), run_runway),
     (tool("calculate_test_sample_size", "A/B test sample size",
           "Visitors needed per variant for an A/B test on a conversion rate, by the two-proportion "
