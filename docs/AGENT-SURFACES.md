@@ -61,9 +61,9 @@ security-review      reviewer   installed  autonomous
 ```
 
 `repo-meta` is the exception because of what it owns: the CI workflows, the check scripts, the
-generators every document is built from, and this map. A change inside `plugins/finance/**` is
-wrong in one department. A change to `scripts/check-all.sh` can make every other check stop
-reporting, and nothing downstream would fail to say so.
+generators every document is built from, the hosted connector, and this map. A change inside
+`plugins/finance/**` is wrong in one department. A change to `scripts/check-all.sh` can make every
+other check stop reporting, and nothing downstream would fail to say so.
 
 `verticals` is the second, for the same reason in a different direction. It owns the per-vertical
 configs and content that `scripts/build-vertical.py` emits standalone repositories from, so a change
@@ -154,6 +154,7 @@ sources/**
 
 ```surface:repo-meta
 LICENSE
+connector/**
 .gitignore
 AGENTS.md
 .agents/**

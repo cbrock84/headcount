@@ -26,6 +26,8 @@ def compute(target, ramped, ramping, quota, attainment, ramp_factor):
     effective = ramped + ramping * ramp_factor
     assigned = (ramped + ramping) * quota
     capacity = effective * quota * attainment
+    # Rounded before the ceiling, so float error cannot turn exactly 25 reps into 26.
+    needed = max(1, math.ceil(round(target / (quota * attainment), 9)))
     return {
         "effective_reps": round(effective, 2),
         "quota_assigned": round(assigned, 2),
@@ -33,7 +35,7 @@ def compute(target, ramped, ramping, quota, attainment, ramp_factor):
         "expected_bookings": round(capacity, 2),
         "coverage_of_target": round(capacity / target, 2),
         "gap_to_target": round(max(0.0, target - capacity), 2),
-        "ramped_reps_needed_at_this_quota": math.ceil(target / (quota * attainment)),
+        "ramped_reps_needed_at_this_quota": needed,
         "attainment_needed_from_this_team": round(target / (effective * quota), 2) if effective else None,
     }
 
@@ -45,6 +47,8 @@ def self_test():
     assert r["coverage_of_target"] == 0.88 and r["gap_to_target"] == 750_000
     assert r["ramped_reps_needed_at_this_quota"] == 8 and r["attainment_needed_from_this_team"] == 0.86
     assert compute(1_000_000, 2, 0, 1_000_000, 1.0, 0)["gap_to_target"] == 0
+    # 25 reps at 70% of 700,000 make exactly 12,250,000.
+    assert compute(12_250_000, 20, 0, 700_000, 0.7, 0)["ramped_reps_needed_at_this_quota"] == 25
     print("quota_capacity: self-test passed")
 
 
