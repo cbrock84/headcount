@@ -313,6 +313,20 @@ class Finder(unittest.TestCase):
         self.assertEqual(self.top("how many months of cash runway do we have")["department"], "finance")
         self.assertEqual(self.top("plan an A/B test for the signup page")["department"], "demand-generation")
 
+    def test_plurals_find_what_the_singular_finds(self):
+        for one, many in (("database", "databases"), ("purchase", "purchases"), ("employee", "employees"),
+                          ("warehouse", "warehouses"), ("service", "services"), ("process", "processes"),
+                          ("analysis", "analyses"), ("tax", "taxes"), ("policy", "policies"), ("quota", "quotas")):
+            self.assertEqual(self.top(one)["department"], self.top(many)["department"], many)
+
+    def test_short_names(self):
+        for question, department in (("HR", "people"), ("hr policy", "people"), ("PR", "marketing"),
+                                     ("UX", "product"), ("I need help with IT", "it-operations")):
+            self.assertEqual(self.top(question)["department"], department, question)
+        self.assertTrue(self.top("AI")["skills"])
+        # In lower case "it" is the pronoun, so it decides nothing.
+        self.assertEqual(mcp.terms("is it a good quota"), mcp.terms("a good quota"))
+
     def test_match_shape(self):
         match = self.top("unit economics and customer lifetime value")
         self.assertTrue(match["claude_code_install"].startswith("/plugin install "))

@@ -113,7 +113,10 @@ STOP = set("""a about an and any are as at be been but by can could do does for 
 i if in into is it its me my no not of on or our should so than that the their them then there these
 they this to us was we what when where which who why will with would you your also more most want
 need help make use using""".split())
-WORD = re.compile(r"[a-z0-9]+")
+# Two-letter names people use for a department or field; other words that short are skipped. "IT"
+# counts only in capitals, since in lower case it is the pronoun.
+SHORT = {"AI": "ai", "HR": "people hiring", "IT": "it", "ML": "ml", "PR": "pr", "UX": "ux"}
+WORD = re.compile(r"[A-Za-z0-9]+")
 _DEPARTMENTS = None
 
 
@@ -127,14 +130,30 @@ def departments():
 
 
 def stem(word):
-    for suffix in ("ings", "ing", "ies", "es", "ed", "s"):
-        if len(word) - len(suffix) >= 4 and word.endswith(suffix):
-            return word[: -len(suffix)] + ("y" if suffix == "ies" else "")
-    return word
+    """The word without a plural, -ing or -ed ending, so that "leases" and "leasing" match "lease"."""
+    if word.endswith("ies") and len(word) > 4:
+        word = word[:-3] + "y"
+    elif word.endswith(("sis", "sses", "xes", "ches", "shes", "uses")):
+        word = word[:-2]  # analysis (as in analyses), processes, taxes, statuses
+    elif word.endswith("s") and not word.endswith(("ss", "us")) and len(word) > 3:
+        word = word[:-1]
+    for suffix in ("ing", "ed"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            word = word[: -len(suffix)]
+            break
+    # Dropped from every word, since -ing and -ed have already taken it from some.
+    return word.rstrip("e") if len(word.rstrip("e")) > 2 else word
 
 
 def terms(text):
-    return {stem(w) for w in WORD.findall(text.lower()) if len(w) > 2 and w not in STOP}
+    found = set()
+    for word in WORD.findall(text):
+        lower = word.lower()
+        if word == "IT" or (lower != "it" and word.upper() in SHORT):
+            found.update(stem(w) for w in SHORT[word.upper()].split())
+        elif len(word) > 2 and lower not in STOP:
+            found.add(stem(lower))
+    return found
 
 
 _INDEX = None
