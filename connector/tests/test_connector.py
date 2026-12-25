@@ -12,6 +12,7 @@ import json
 import os
 import sys
 import threading
+import tomllib
 import types
 import unittest
 from unittest import mock
@@ -428,6 +429,14 @@ class Worker(unittest.TestCase):
         self.assertEqual(self.fetch(ping, **{"MCP-Protocol-Version": "2026-07-28"})[0], 400)
         # A body over the limit is refused by its stated size, without being read.
         self.assertEqual(self.fetch(ping, size=1_000_001), (413, None, False))
+
+    def test_every_data_file_is_uploaded(self):
+        # Wrangler uploads the Python files by itself, and any other file only when a rule names it.
+        with open(os.path.join(CONNECTOR, "wrangler.toml"), "rb") as handle:
+            named = {glob for rule in tomllib.load(handle).get("rules", []) for glob in rule["globs"]}
+        source = os.path.join(CONNECTOR, "src")
+        data = {f for f in os.listdir(source) if os.path.isfile(os.path.join(source, f)) and not f.endswith(".py")}
+        self.assertEqual(data, named)
 
 
 if __name__ == "__main__":
