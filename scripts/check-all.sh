@@ -43,6 +43,8 @@ run "ChatGPT directory listings are valid" \
   python3 scripts/build-listing.py --check
 run "Source catalog is valid" \
   python3 scripts/check-sources.py
+run "Weekly link check still fails on a dead link" \
+  python3 scripts/check-sources.py --self-test
 run "Skill source files are current" \
   python3 scripts/build-sources.py --check
 run "Company context block is current" \

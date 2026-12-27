@@ -63,6 +63,7 @@ Every check CI runs, in one script — the workflow calls this same file, so the
 | `## Never` blocks | Bullets inside one block agree on terminal punctuation |
 | Tool manifests | The ChatGPT, Codex and Cursor manifests match the Claude ones, and the Claude ones stay inside what Copilot reads |
 | Source catalog | Structure, license vocabulary, and every skill it names resolves |
+| Weekly link check | A page that is gone or does not answer fails it; a bot filter, a rate limit or a browser check is a warning |
 | Skill source files | Each skill's `references/sources.md` matches the catalog |
 | Trigger overlap | No two skills share a trigger phrase unless the pair is in `evals/overlap-allow.toml` with a reason |
 | Evals | Every skill has a trigger case, the cases are well formed, and `docs/EVALS.md` matches the recorded results |

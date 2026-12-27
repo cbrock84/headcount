@@ -27,6 +27,11 @@ REQUIRED = ("id", "title", "publisher", "url", "license", "jurisdiction",
             "authoritative_for", "skills", "checked")
 ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SKILL_REF = re.compile(r"^([a-z][a-z0-9-]*):([a-z][a-z0-9-]*)$")
+# Answers from something in front of the page, which cannot say whether the page is still there: a
+# bot filter (403), a rate limit (429), a browser check (511, which RFC 6585 defines for whatever
+# controls access, not for the site behind it). `--online` prints these as warnings. Every other
+# error is a problem, 404 and 410 above all.
+CANNOT_TELL = (403, 429, 511)
 
 
 def skill_path(department, skill):
@@ -111,14 +116,47 @@ def reachable(entries):
                     if response.status >= 400:
                         problems.append(f"{entry['id']}: {field} returned {response.status}")
             except urllib.error.HTTPError as error:
-                # 403 is routinely a bot filter rather than a dead link; report it as a warning.
-                label = "warning" if error.code in (403, 429) else "problem"
+                label = "warning" if error.code in CANNOT_TELL else "problem"
                 line = f"{entry['id']}: {field} returned {error.code} ({url})"
                 print(f"  {label}: {line}")
                 if label == "problem":
                     problems.append(line)
             except Exception as error:  # noqa: BLE001 — any transport failure is the same finding
                 problems.append(f"{entry['id']}: {field} unreachable — {type(error).__name__} ({url})")
+    return problems
+
+
+def self_test():
+    """Which answers fail the weekly link check, proved without the network.
+
+    CANNOT_TELL is the easy place to loosen that check by accident: one status too many, and a
+    page that is gone is only ever a warning.
+    """
+    import contextlib
+    import io
+    import urllib.error
+    from unittest import mock
+    expected = {200: "ok", 403: "warning", 429: "warning", 511: "warning", 404: "problem",
+                410: "problem", 500: "problem", 503: "problem", "no answer": "problem"}
+
+    def server(answer):
+        def urlopen(request, timeout):
+            if answer == "no answer":
+                raise urllib.error.URLError(answer)
+            if answer >= 400:
+                raise urllib.error.HTTPError(request.full_url, answer, "", None, None)
+            return contextlib.nullcontext(argparse.Namespace(status=answer))
+        return urlopen
+
+    problems = []
+    for answer, want in expected.items():
+        printed = io.StringIO()
+        with (mock.patch("urllib.request.urlopen", server(answer)),
+              contextlib.redirect_stdout(printed)):
+            failed = reachable([("self-test", {"id": "example", "url": "https://example.com/"})])
+        got = "problem" if failed else "warning" if "warning:" in printed.getvalue() else "ok"
+        if got != want:
+            problems.append(f"{answer} is reported as {got}, expected {want}")
     return problems
 
 
@@ -151,7 +189,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--online", action="store_true",
                         help="also fetch every URL; not run in the per-push build")
+    parser.add_argument("--self-test", action="store_true",
+                        help="check, offline, which answers --online counts as a dead link")
     args = parser.parse_args()
+
+    if args.self_test:
+        problems = self_test()
+        for problem in problems:
+            print(f"  {problem}")
+        print(f"link check: {len(problems)} problems")
+        return 1 if problems else 0
 
     entries = load()
     problems = validate(entries)
