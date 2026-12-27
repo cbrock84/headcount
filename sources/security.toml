@@ -27,13 +27,13 @@ checked = "2026-09-16"
 id = "fedramp-automation"
 title = "FedRAMP baselines and automation content"
 publisher = "GSA"
-url = "https://www.fedramp.gov/rev5/documents-templates/"
+url = "https://www.fedramp.gov/2026/providers/rev5/"
 license = "public-domain-usgov"
 jurisdiction = "US"
 authoritative_for = "Which SP 800-53 controls apply at low, moderate and high impact for a cloud service selling to the US federal government, and the evidence each requires. FedRAMP's 2026 rules sort these control sets by certification class (Rev5 Class B, C and D) instead of impact level, and tell agencies not to treat a class as a one-for-one replacement for a level."
 data = "https://www.fedramp.gov/2026/sources/"
 skills = ["security:chief-information-security-officer", "security:security-architecture-review", "legal-risk:regulatory-compliance"]
-checked = "2026-12-26"
+checked = "2026-12-27"
 
 [[source]]
 id = "cisa-kev"

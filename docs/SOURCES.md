@@ -204,7 +204,7 @@
 |---|---|---|---|
 | [CIS Critical Security Controls](https://www.cisecurity.org/controls) | Center for Internet Security | Free behind an account | `security:chief-information-security-officer` |
 | [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | CISA | Public domain (US government) | `security:incident-response`, `security:vulnerability-management` |
-| [FedRAMP baselines and automation content](https://www.fedramp.gov/rev5/documents-templates/) | GSA | Public domain (US government) | `legal-risk:regulatory-compliance`, `security:chief-information-security-officer`, `security:security-architecture-review` |
+| [FedRAMP baselines and automation content](https://www.fedramp.gov/2026/providers/rev5/) | GSA | Public domain (US government) | `legal-risk:regulatory-compliance`, `security:chief-information-security-officer`, `security:security-architecture-review` |
 | [ISO/IEC 27001 — Information security management systems](https://www.iso.org/standard/27001) | ISO | Sold | `legal-risk:regulatory-compliance`, `security:chief-information-security-officer` |
 | [MITRE ATT&CK](https://attack.mitre.org/) | The MITRE Corporation | Free to use with attribution | `security:detection-and-monitoring`, `security:incident-response`, `security:security-architecture-review`, `security:threat-modeling` |
 | [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) | NIST | Public domain (US government) | `security:chief-information-security-officer`, `security:security-architecture-review` |

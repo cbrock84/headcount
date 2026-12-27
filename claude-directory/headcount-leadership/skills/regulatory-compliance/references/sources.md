@@ -18,7 +18,7 @@ Machine-readable: <https://www.ecfr.gov/developers/documentation/api/v1>
 
 GSA · US · public domain (US government) — quote freely
 
-<https://www.fedramp.gov/rev5/documents-templates/>
+<https://www.fedramp.gov/2026/providers/rev5/>
 
 Machine-readable: <https://www.fedramp.gov/2026/sources/>
 
