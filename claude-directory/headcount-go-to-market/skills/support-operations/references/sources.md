@@ -8,7 +8,7 @@ Check these before answering on anything they cover, and cite what you used. The
 
 US Congress, via the Office of the Law Revision Counsel · US · public domain (US government) — quote freely
 
-<https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section2511&num=0&edition=prelim>
+<https://uscode.house.gov/us/usc/t18/s2511/>
 
 **Authoritative for:** The federal one-party-consent floor for recording a call, and the criminal exposure for recording without it. It settles only the floor: several states require all-party consent, and there is no free authoritative single document for that matrix — it must be looked up per state.
 

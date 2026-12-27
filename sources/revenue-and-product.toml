@@ -57,23 +57,23 @@ checked = "2026-09-16"
 id = "wiretap-act-2511"
 title = "18 U.S.C. 2511 — interception of communications"
 publisher = "US Congress, via the Office of the Law Revision Counsel"
-url = "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section2511&num=0&edition=prelim"
+url = "https://uscode.house.gov/us/usc/t18/s2511/"
 license = "public-domain-usgov"
 jurisdiction = "US"
 authoritative_for = "The federal one-party-consent floor for recording a call, and the criminal exposure for recording without it. It settles only the floor: several states require all-party consent, and there is no free authoritative single document for that matrix — it must be looked up per state."
 skills = ["revenue:outbound-prospecting", "customer-experience:support-operations"]
-checked = "2026-09-16"
+checked = "2026-12-26"
 
 [[source]]
 id = "rosca-auto-renewal"
 title = "15 U.S.C. 8403 — Restore Online Shoppers' Confidence Act"
 publisher = "US Congress, via the Office of the Law Revision Counsel"
-url = "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section8403&num=0&edition=prelim"
+url = "https://uscode.house.gov/us/usc/t15/s8403/"
 license = "public-domain-usgov"
 jurisdiction = "US"
 authoritative_for = "Whether an online auto-renewal offer is lawful — clear disclosure of material terms before billing, express informed consent, and a simple cancellation mechanism. This area has seen rules issued and struck down, so cite the statute rather than a rule summary."
 skills = ["revenue:pricing-and-packaging", "revenue:retention", "revenue:activation", "product:product-requirements"]
-checked = "2026-09-16"
+checked = "2026-12-26"
 
 [[source]]
 id = "california-arl"
@@ -101,12 +101,12 @@ checked = "2026-09-16"
 id = "esign-act"
 title = "15 U.S.C. 7001 — Electronic Signatures in Global and National Commerce Act"
 publisher = "US Congress, via the Office of the Law Revision Counsel"
-url = "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section7001&num=0&edition=prelim"
+url = "https://uscode.house.gov/us/usc/t15/s7001/"
 license = "public-domain-usgov"
 jurisdiction = "US"
 authoritative_for = "Whether an electronically signed contract, a clickwrap acceptance or an emailed order form is enforceable, and what consumer consent steps must precede it."
 skills = ["revenue:deal-negotiation", "revenue:revenue-operations", "customer-experience:customer-onboarding-and-implementation"]
-checked = "2026-09-16"
+checked = "2026-12-26"
 
 [[source]]
 id = "eidas"
