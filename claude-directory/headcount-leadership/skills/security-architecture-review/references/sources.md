@@ -12,7 +12,7 @@ GSA · US · public domain (US government) — quote freely
 
 Machine-readable: <https://www.fedramp.gov/2026/sources/>
 
-**Authoritative for:** Which SP 800-53 controls apply at low, moderate and high impact for a cloud service selling to the US federal government, and the evidence each requires. FedRAMP's 2026 rules sort these control sets by certification class (Rev5 Class B, C and D) instead of impact level, and tell agencies not to treat a class as a one-for-one replacement for a level.
+**Authoritative for:** Which SP 800-53 controls apply to a cloud service selling to the US federal government, and the evidence each requires. FedRAMP's 2026 rules sort the control sets by certification class (Rev5 Class B, C and D) instead of low, moderate and high impact, and tell agencies not to treat a class as a one-for-one replacement for an impact level.
 
 ## MITRE ATT&CK
 
