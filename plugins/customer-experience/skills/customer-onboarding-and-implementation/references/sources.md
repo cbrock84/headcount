@@ -8,7 +8,7 @@ Check these before answering on anything they cover, and cite what you used. The
 
 US Congress, via the Office of the Law Revision Counsel · US · public domain (US government) — quote freely
 
-<https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section7001&num=0&edition=prelim>
+<https://uscode.house.gov/us/usc/t15/s7001/>
 
 **Authoritative for:** Whether an electronically signed contract, a clickwrap acceptance or an emailed order form is enforceable, and what consumer consent steps must precede it.
 

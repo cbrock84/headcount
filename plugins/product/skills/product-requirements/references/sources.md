@@ -8,7 +8,7 @@ Check these before answering on anything they cover, and cite what you used. The
 
 US Congress, via the Office of the Law Revision Counsel · US · public domain (US government) — quote freely
 
-<https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section8403&num=0&edition=prelim>
+<https://uscode.house.gov/us/usc/t15/s8403/>
 
 **Authoritative for:** Whether an online auto-renewal offer is lawful — clear disclosure of material terms before billing, express informed consent, and a simple cancellation mechanism. This area has seen rules issued and struck down, so cite the statute rather than a rule summary.
 
