@@ -18,11 +18,11 @@ Machine-readable: <https://www.ecfr.gov/developers/documentation/api/v1>
 
 GSA · US · public domain (US government) — quote freely
 
-<https://www.fedramp.gov/rev5/documents-templates/>
+<https://www.fedramp.gov/2026/providers/rev5/>
 
-Machine-readable: <https://github.com/GSA/fedramp-automation>
+Machine-readable: <https://www.fedramp.gov/2026/sources/>
 
-**Authoritative for:** Which SP 800-53 controls apply at low, moderate and high impact for a cloud service selling to the US federal government, and the evidence each requires.
+**Authoritative for:** Which SP 800-53 controls apply to a cloud service selling to the US federal government, and the evidence each requires. FedRAMP's 2026 rules sort the control sets by certification class (Rev5 Class B, C and D) instead of low, moderate and high impact, and tell agencies not to treat a class as a one-for-one replacement for an impact level.
 
 ## ISO/IEC 27001 — Information security management systems
 

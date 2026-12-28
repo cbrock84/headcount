@@ -12,6 +12,9 @@
 # Reachability note. Several publishers here — thecorestandards.org, eclkc.ohs.acf.hhs.gov, loc.gov,
 # naeyc.org — refuse automated requests from some networks with a 403. That is a bot filter rather
 # than a dead link, and `check-sources.py --online` reports it as a warning for exactly that reason.
+# In December 2026 thecorestandards.org began answering some of them with a 511 browser check, which
+# is the same kind of filter. A page that does not exist there still answers 404, so a dead link
+# there still fails.
 # The weekly workflow runs from a different network and is the real verification. Where a specific
 # page could not be confirmed, the entry points at the publisher's canonical landing page rather
 # than at a deep link nobody has fetched.
