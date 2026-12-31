@@ -86,7 +86,7 @@ Centers for Medicare & Medicaid Services · US · public domain (US government) 
 
 ## National Correct Coding Initiative edits
 
-Centers for Medicare & Medicaid Services · US · public domain (US government) — quote freely
+Centers for Medicare & Medicaid Services · US · **read and cite only — copyrighted, do not reproduce**
 
 <https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits>
 
