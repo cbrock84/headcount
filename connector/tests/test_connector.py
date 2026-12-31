@@ -404,7 +404,10 @@ class Worker(unittest.TestCase):
     """The Cloudflare side, checked without its runtime."""
 
     def fetch(self, body, size=None, **headers):
-        """What entry.py answers, with stand-ins for the `workers` module and its request."""
+        """What entry.py answers, with stand-ins for the `workers` module and its request.
+
+        A missing header comes back as a falsy object that is not None, as JavaScript's `null` does
+        once Pyodide hands it to Python (`JsNull`)."""
         read = []
 
         async def text():
@@ -415,9 +418,16 @@ class Worker(unittest.TestCase):
             def __init__(self, body=None, status=200, headers=None):
                 self.body, self.status = body, status
         workers = types.SimpleNamespace(Response=Response, WorkerEntrypoint=object)
+        class JsNull:
+            def __bool__(self):
+                return False
+
+        class Headers(dict):
+            def get(self, name, default=None):
+                return dict.get(self, name, JsNull())
         request = types.SimpleNamespace(
             method="POST", url="https://example.com/mcp?x=1", text=text,
-            headers={"Content-Length": str(len(body) if size is None else size), **headers})
+            headers=Headers({"Content-Length": str(len(body) if size is None else size), **headers}))
         with mock.patch.dict(sys.modules, workers=workers):
             sys.modules.pop("entry", None)
             response = asyncio.run(importlib.import_module("entry").Default().fetch(request))
@@ -427,6 +437,7 @@ class Worker(unittest.TestCase):
         ping = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "ping"})
         self.assertEqual(self.fetch(ping), (200, '{"jsonrpc": "2.0", "id": 1, "result": {}}', True))
         self.assertEqual(self.fetch(ping, **{"MCP-Protocol-Version": "2026-07-28"})[0], 400)
+        self.assertEqual(self.fetch(ping, **{"MCP-Protocol-Version": "2025-06-18"})[0], 200)
         # A body over the limit is refused by its stated size, without being read.
         self.assertEqual(self.fetch(ping, size=1_000_001), (413, None, False))
 

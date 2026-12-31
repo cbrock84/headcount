@@ -29,12 +29,17 @@ Every tool is marked read-only, not destructive, and closed world.
   edit them. Change the skill's script, then run `python3 connector/build.py`.
 - `tests/test_connector.py` reruns each script's own self-test cases through the tool interface,
   then talks to the local server over HTTP.
+- `tests/run-in-pyodide.mjs` runs that suite and the Worker entry point under Pyodide, the Python
+  Cloudflare runs. `tests/smoke.mjs` talks to any running copy as an MCP client.
+- The `connector` workflow starts the Worker in Cloudflare's local runtime (`wrangler dev`) on
+  GitHub and runs both. It needs no Cloudflare account and deploys nothing.
 
 ## Run it
 
     python3 connector/build.py                 # after changing a calculator or a skill description
     python3 connector/tests/test_connector.py  # also run by scripts/check-all.sh
     python3 connector/serve.py --port 8787     # then connect a client to http://127.0.0.1:8787/mcp
+    node connector/tests/smoke.mjs http://127.0.0.1:8787   # any running copy, local or deployed
 
 The endpoint speaks MCP over streamable HTTP, stateless: each POST to `/mcp` gets one JSON reply.
 Deploying it to Cloudflare at `https://mcp.chrisbrockllc.com/mcp` is the next change.
