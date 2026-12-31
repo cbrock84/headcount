@@ -615,10 +615,16 @@ def build(slug, verify):
         # The emitted surface map governs the emitted tree, and `agent-guard check` reads
         # `git ls-files` to know what that tree contains. A consumer gets this repository by
         # cloning it, so verify it the same way: initialize and stage, or the check either errors
-        # out (no repository) or passes vacuously against zero tracked files.
+        # out (no repository) or passes vacuously against zero tracked files. Without git's own
+        # variables: a git hook sets GIT_DIR and GIT_INDEX_FILE, and with those the emitted tree
+        # would be staged in the repository being committed to.
+        own = subprocess.run(["git", "rev-parse", "--local-env-vars"], check=True,
+                             capture_output=True, text=True).stdout.split()
+        env = {key: value for key, value in os.environ.items() if key not in own}
         for command in (["git", "init", "-q", "."], ["git", "add", "-A"]):
-            subprocess.run(command, cwd=out, check=True, capture_output=True)
-        result = subprocess.run(["./scripts/check-all.sh"], cwd=out, capture_output=True, text=True)
+            subprocess.run(command, cwd=out, env=env, check=True, capture_output=True)
+        result = subprocess.run(["./scripts/check-all.sh"], cwd=out, env=env,
+                                capture_output=True, text=True)
         if result.returncode != 0:
             print(f"  {name}: emitted repository fails its own checks")
             for line in (result.stdout + result.stderr).splitlines():

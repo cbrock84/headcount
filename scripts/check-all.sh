@@ -35,7 +35,10 @@ versions_bumped() {
 }
 
 # Moving another agent's file into your own surface is a change to theirs.
-guard_catches_moves() {
+# The body is a subshell without git's own variables. A git hook sets GIT_DIR and GIT_INDEX_FILE, and
+# with those the commit below would land in the repository being committed to.
+guard_catches_moves() (
+  unset $(git rev-parse --local-env-vars)
   local guard="$PWD/plugins/executive/skills/agent-hierarchy/scripts/agent-guard.mjs" repo caught=1
   repo=$(mktemp -d)
   (
@@ -47,7 +50,7 @@ guard_catches_moves() {
   [[ "$(cd "$repo" && node "$guard" diff alpha 2>&1)" == *"belongs to beta"* ]] && caught=0
   rm -rf "$repo"
   return "$caught"
-}
+)
 
 run "Changed skills have a new version" versions_bumped
 run "Surface guard catches a file moved between owners" guard_catches_moves
