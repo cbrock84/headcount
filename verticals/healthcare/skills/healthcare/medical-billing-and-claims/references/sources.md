@@ -86,11 +86,11 @@ Centers for Medicare & Medicaid Services · US · public domain (US government) 
 
 ## National Correct Coding Initiative edits
 
-Centers for Medicare & Medicaid Services · US · public domain (US government) — quote freely
+Centers for Medicare & Medicaid Services · US · **read and cite only — copyrighted, do not reproduce**
 
 <https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits>
 
-**Authoritative for:** Which code pairs Medicare will not pay together and the unit limits, updated quarterly. The files contain CPT codes, which remain licensed.
+**Authoritative for:** Which code pairs Medicare will not pay together and the unit limits, updated quarterly. The files contain CPT codes, licensed by the American Medical Association, so cite the edit and do not copy the tables.
 
 ---
 

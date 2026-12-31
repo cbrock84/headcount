@@ -8,17 +8,17 @@
 
 ## What you may do with it
 
-**168 of 233 are quotable**, with attribution where the license asks for it. The rest are free to read and not free to reproduce, which is the single most useful thing this catalog records — most of what a professional must cite is not open.
+**167 of 233 are quotable**, with attribution where the license asks for it. The rest are free to read and not free to reproduce, which is the single most useful thing this catalog records — most of what a professional must cite is not open.
 
 | License | Sources | What an agent may do |
 |---|---|---|
-| Public domain (US government) | 128 | Quote freely |
+| Public domain (US government) | 127 | Quote freely |
 | Public domain | 9 | Quote freely |
 | CC BY | 8 | Quote with attribution |
 | Open data | 1 | Use the data; read the terms before redistributing |
 | Free to use with attribution | 22 | Quote with the publisher's required credit |
 | CC BY-SA (share-alike) | 3 | Quote with attribution; do not fold into this repository |
-| Free to read, all rights reserved | 49 | **Read and cite only. Never reproduce.** |
+| Free to read, all rights reserved | 50 | **Read and cite only. Never reproduce.** |
 | Free behind an account | 6 | **Cite it; the user fetches it.** |
 | Sold | 7 | **Cite the identifier only, never the text.** |
 
@@ -128,7 +128,7 @@
 | [NCQA credentialing standards](https://www.ncqa.org/programs/health-plans/credentialing/benefits-support/standards/) | National Committee for Quality Assurance | Sold | `healthcare:provider-credentialing-and-enrollment` |
 | [NPDB Guidebook, chapter D, queries](https://www.npdb.hrsa.gov/guidebook/DOverview.jsp) | US Health Resources and Services Administration | Public domain (US government) | `healthcare:provider-credentialing-and-enrollment` |
 | [NPDB Guidebook, chapter E, reporting adverse clinical privileges actions](https://www.npdb.hrsa.gov/guidebook/EClinicalPrivileges.jsp) | US Health Resources and Services Administration | Public domain (US government) | `healthcare:provider-credentialing-and-enrollment` |
-| [National Correct Coding Initiative edits](https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits) | Centers for Medicare & Medicaid Services | Public domain (US government) | `healthcare:medical-billing-and-claims` |
+| [National Correct Coding Initiative edits](https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits) | Centers for Medicare & Medicaid Services | Free to read, all rights reserved | `healthcare:medical-billing-and-claims` |
 | [Physician self-referral](https://www.cms.gov/medicare/regulations-guidance/physician-self-referral) | Centers for Medicare & Medicaid Services | Public domain (US government) | `legal-risk:healthcare-fraud-and-abuse` |
 | [RCA2, improving root cause analyses and actions to prevent harm](https://www.ihi.org/library/tools/rca2-improving-root-cause-analyses-and-actions-prevent-harm) | Institute for Healthcare Improvement | Free behind an account | `healthcare:patient-safety-and-quality` |
 | [Root cause analysis primer](https://psnet.ahrq.gov/primer/root-cause-analysis) | US Agency for Healthcare Research and Quality, PSNet | Public domain (US government) | `healthcare:patient-safety-and-quality` |

@@ -468,7 +468,7 @@ employment, security and controls frameworks, education standards.
 second part is the point: most of what a professional must cite is not open. ISO standards are
 sold, SANS papers are copyrighted, the FASB Codification needs an account — while US federal
 works are public domain by statute and EU legal texts are reusable with attribution.
-168 of the 233 are quotable; the rest are read-and-cite, and the entry
+167 of the 233 are quotable; the rest are read-and-cite, and the entry
 says so in the imperative next to the link.
 
 Links are re-checked weekly by their own workflow rather than on every push, because a

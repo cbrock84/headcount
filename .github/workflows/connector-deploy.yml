@@ -1,0 +1,70 @@
+name: connector-deploy
+
+# Puts the connector online at https://mcp.chrisbrockllc.com/mcp. It runs only when someone starts
+# it by hand from the Actions tab on main and types "deploy"; no push, merge or schedule starts it.
+# connector/DEPLOY.md lists what has to be in place first. Deploying creates the DNS record for
+# mcp.chrisbrockllc.com and replaces whatever version of the Worker is live.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type deploy to put the connector online
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: connector-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'deploy'
+    runs-on: ubuntu-latest
+    # Add required reviewers to this environment in the repository settings to make each deploy wait
+    # for an approval.
+    environment:
+      name: connector-production
+      url: https://mcp.chrisbrockllc.com/mcp
+    env:
+      WRANGLER_SEND_METRICS: "false"
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      # Not secret: OpenAI fetches it from the public address. Empty until the plugin draft exists.
+      OPENAI_APPS_CHALLENGE: ${{ vars.OPENAI_APPS_CHALLENGE }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Settings are in place
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Add the CLOUDFLARE_API_TOKEN secret (see connector/DEPLOY.md)"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Add the CLOUDFLARE_ACCOUNT_ID variable (see connector/DEPLOY.md)"; exit 1; }
+      - run: python3 connector/build.py --check
+      - run: python3 connector/tests/test_connector.py
+      - name: Install Wrangler in a scratch directory
+        run: npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund wrangler@4
+      - name: Deploy
+        working-directory: connector
+        run: |
+          # Wrangler drops Worker variables it is not given, so the token is passed on every deploy.
+          set -- deploy
+          if [ -n "$OPENAI_APPS_CHALLENGE" ]; then set -- "$@" --var "OPENAI_APPS_CHALLENGE:$OPENAI_APPS_CHALLENGE"; fi
+          "$RUNNER_TEMP/tools/node_modules/.bin/wrangler" "$@"
+      - name: Wait for the address to answer
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsS https://mcp.chrisbrockllc.com/ >/dev/null && exit 0
+            sleep 5
+          done
+          echo "::error::https://mcp.chrisbrockllc.com/ did not answer within 5 minutes"
+          exit 1
+      - name: Check it as an MCP client
+        run: node connector/tests/smoke.mjs https://mcp.chrisbrockllc.com
+      - name: Check the domain check file
+        if: env.OPENAI_APPS_CHALLENGE != ''
+        run: |
+          served=$(curl -fsS https://mcp.chrisbrockllc.com/.well-known/openai-apps-challenge)
+          test "$served" = "$OPENAI_APPS_CHALLENGE" || { echo "::error::The domain check file does not match the token"; exit 1; }

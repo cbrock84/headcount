@@ -5,7 +5,8 @@
 # every reader who has nothing to do with healthcare.
 #
 # The regulations and agency pages are US government works. CPT, the NCQA standards and RCA2 are not:
-# cite them, and never copy a code descriptor or a standard's text.
+# cite them, and never copy a code descriptor or a standard's text. The NCCI files are published by a
+# federal agency but carry CPT codes, so they take the more restrictive class too.
 #
 # Three things here are moving, all from November 2026:
 #   - HIPAA Privacy Rule changes (91 FR 74848) take effect January 19, 2027, compliance July 19, 2027.
@@ -222,9 +223,9 @@ id = "cms-ncci"
 title = "National Correct Coding Initiative edits"
 publisher = "Centers for Medicare & Medicaid Services"
 url = "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits"
-license = "public-domain-usgov"
+license = "free-to-read"
 jurisdiction = "US"
-authoritative_for = "Which code pairs Medicare will not pay together and the unit limits, updated quarterly. The files contain CPT codes, which remain licensed."
+authoritative_for = "Which code pairs Medicare will not pay together and the unit limits, updated quarterly. The files contain CPT codes, licensed by the American Medical Association, so cite the edit and do not copy the tables."
 skills = ["healthcare:medical-billing-and-claims"]
 checked = "2026-12-31"
 
