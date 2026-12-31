@@ -1987,3 +1987,15 @@ Cloudflare token exists for GitHub yet; later deploys use the manual `connector-
 The Worker keeps the runtime's own `workers` module (`disable_python_external_sdk`), since it has
 no packages to vendor. OpenAI's domain check is served from a Worker variable, unset until the
 plugin draft gives a token. Submitting the plugin still needs Chris's yes.
+
+## D60: The combined plugin is a new listing named Headcount, version 1.2.1 (2026-12-31)
+
+OpenAI does not let an existing skills-only listing gain a connector, so the combined plugin from
+D51 is a new listing, `headcount`, rather than an update to Executive or Technology. It carries all
+173 department skills under one namespace (no names collide, and `--check` fails if two ever do)
+plus `mcp.json` pointing at `https://mcp.chrisbrockllc.com/mcp` with `auth.type` `"none"`, since
+every tool is a calculator over numbers the user gives. Its version is the newest department
+version it carries. The five positive test cases state the connector's actual answers, and
+`build-listing.py --check` runs each one against the connector code, so a calculator change that
+moves a number fails the check until the case is updated. The sixteen department listings stay as
+they are; whether to retire them once Headcount is live is a separate decision.

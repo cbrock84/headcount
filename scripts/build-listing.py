@@ -18,6 +18,8 @@ Usage:
     build-listing.py --check        validate every listing against the portal's limits; write nothing
     build-listing.py executive      emit dist/chatgpt/headcount-executive-<version>.zip
     build-listing.py --all          emit every listed department
+    build-listing.py --combined     emit dist/chatgpt/headcount-<version>.zip: every department's
+                                    skills and the hosted connector in one package (D51)
 """
 import argparse
 import glob
@@ -53,6 +55,11 @@ def load():
     with open(CONFIG, "rb") as handle:
         config = tomllib.load(handle)
     return config.get("shared", {}), config.get("listing", {})
+
+
+def load_combined():
+    with open(CONFIG, "rb") as handle:
+        return tomllib.load(handle).get("combined")
 
 
 def png_size(path):
@@ -176,21 +183,302 @@ def package(department, listing, shared):
     print(f"{department} {listing['version']}: {count} skills → "
           f"{os.path.relpath(out, ROOT)}")
 
+# The combined plugin (D51). OpenAI's limits for a plugin with a connector, as published on Dec 31,
+# 2026: exactly five positive and three negative test cases, at most twenty capabilities of at most
+# 120 characters, a skill's `plugin:skill` identity at most 64 characters, a skill description at
+# most 1,024 characters, and all four policy URLs.
+CONNECTOR_URL = "https://mcp.chrisbrockllc.com/mcp"
+POSITIVE, NEGATIVE = 5, 3
+MAX_CAPABILITIES, MAX_CAPABILITY = 20, 120
+MAX_IDENTITY, MAX_SKILL_DESCRIPTION = 64, 1024
+COMBINED_REQUIRED = ("name", "version", "display_name", "short_description", "long_description",
+                     "default_prompts", "capabilities", "release_notes", "commerce_description")
+FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+
+
+def departments():
+    return sorted(os.path.basename(os.path.dirname(os.path.dirname(path))) for path in
+                  glob.glob(os.path.join(ROOT, "plugins", "*", ".claude-plugin", "plugin.json")))
+
+
+def version_key(version):
+    return tuple(int(part) for part in version.split("."))
+
+
+def front_field(text, field):
+    match = FRONT.match(text)
+    if not match:
+        return None
+    for line in match.group(1).splitlines():
+        if line.startswith(field + ":"):
+            return line.split(":", 1)[1].strip().strip('"').strip("'")
+    return None
+
+
+def skill_dirs():
+    """Every department's skill directories, as (department, skill name, path)."""
+    found = []
+    for department in departments():
+        for path in sorted(glob.glob(os.path.join(ROOT, "plugins", department, "skills", "*",
+                                                  "SKILL.md"))):
+            found.append((department, os.path.basename(os.path.dirname(path)),
+                          os.path.dirname(path)))
+    return found
+
+
+def connector_answer(tool, arguments):
+    """What the connector returns for these arguments, run in-process from connector/src."""
+    sys.path.insert(0, os.path.join(ROOT, "connector", "src"))
+    import headcount_mcp
+    request = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+               "params": {"name": tool, "arguments": arguments}}
+    reply = headcount_mcp.respond("POST", "/mcp", json.dumps(request))
+    body = [part for part in reply if isinstance(part, (str, bytes))][-1]
+    result = json.loads(body).get("result", {})
+    if result.get("isError"):
+        return None
+    return result.get("structuredContent")
+
+
+def tool_names():
+    sys.path.insert(0, os.path.join(ROOT, "connector", "src"))
+    import headcount_mcp
+    reply = headcount_mcp.respond("POST", "/mcp", json.dumps(
+        {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}))
+    body = [part for part in reply if isinstance(part, (str, bytes))][-1]
+    return {tool["name"] for tool in json.loads(body)["result"]["tools"]}
+
+
+def combined_problems(combined, shared):
+    found = []
+    for key in COMBINED_REQUIRED:
+        if not combined.get(key):
+            found.append(f"combined: missing {key}")
+    for key, limit in LIMITS.items():
+        length = len(combined.get(key, ""))
+        if length > limit:
+            found.append(f"combined: {key} is {length} characters, limit {limit}")
+    skills = skill_dirs()
+    # The package carries every department at its current version, so its own version must not
+    # fall behind the newest of them.
+    newest = max((json.load(open(os.path.join(ROOT, "plugins", d, ".claude-plugin",
+                                              "plugin.json"), encoding="utf-8"))["version"]
+                  for d in departments()), key=version_key)
+    if combined.get("version") and version_key(combined["version"]) < version_key(newest):
+        found.append(f"combined: version {combined['version']} is behind the newest department "
+                     f"version, {newest}")
+    stated = re.search(r"includes ([\w-]+(?: [\w-]+)*?) reusable skills",
+                       combined.get("long_description", ""))
+    if stated:
+        words = stated.group(1).replace("-", " ").split()
+        units = {w: n for n, w in enumerate("zero one two three four five six seven eight nine ten "
+                 "eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen"
+                 .split())}
+        tens = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70,
+                "eighty": 80, "ninety": 90}
+        total = 0
+        for word in words:
+            if word == "hundred":
+                total *= 100
+            elif word in tens:
+                total += tens[word]
+            elif word in units:
+                total += units[word]
+        if total != len(skills):
+            found.append(f"combined: description says {stated.group(1)} skills, the departments "
+                         f"have {len(skills)}")
+    prompts = combined.get("default_prompts", [])
+    if len(prompts) > MAX_PROMPTS:
+        found.append(f"combined: {len(prompts)} starter prompts, limit {MAX_PROMPTS}")
+    for prompt in prompts:
+        if len(prompt) > MAX_PROMPT:
+            found.append(f"combined: a starter prompt is {len(prompt)} characters, limit "
+                         f"{MAX_PROMPT}")
+        if "@" in prompt:
+            found.append("combined: a starter prompt contains an @mention")
+    capabilities = combined.get("capabilities", [])
+    if len(capabilities) > MAX_CAPABILITIES:
+        found.append(f"combined: {len(capabilities)} capabilities, limit {MAX_CAPABILITIES}")
+    for capability in capabilities:
+        if len(capability) > MAX_CAPABILITY:
+            found.append(f"combined: a capability is {len(capability)} characters, limit "
+                         f"{MAX_CAPABILITY}")
+    for key in ("website_url", "support_url", "privacy_policy_url", "terms_of_service_url"):
+        if not shared.get(key, "").startswith("https://"):
+            found.append(f"combined: shared {key} must be an HTTPS address")
+    # Skills from sixteen departments share one namespace in the package.
+    seen = {}
+    for department, name, path in skills:
+        text = open(os.path.join(path, "SKILL.md"), encoding="utf-8").read()
+        declared = front_field(text, "name")
+        if declared != name:
+            found.append(f"combined: {department}/{name} declares name {declared!r}")
+        if name in seen:
+            found.append(f"combined: skill {name} is in both {seen[name]} and {department}")
+        seen[name] = department
+        if len(f"{combined.get('name', '')}:{name}") > MAX_IDENTITY:
+            found.append(f"combined: {combined.get('name')}:{name} is longer than {MAX_IDENTITY}")
+        description = front_field(text, "description") or ""
+        if len(description) > MAX_SKILL_DESCRIPTION:
+            found.append(f"combined: {department}/{name} description is {len(description)} "
+                         f"characters, limit {MAX_SKILL_DESCRIPTION}")
+    positive, negative = combined.get("positive", []), combined.get("negative", [])
+    if len(positive) != POSITIVE:
+        found.append(f"combined: {len(positive)} positive test cases, OpenAI wants {POSITIVE}")
+    if len(negative) != NEGATIVE:
+        found.append(f"combined: {len(negative)} negative test cases, OpenAI wants {NEGATIVE}")
+    # Each positive case states the connector's answer, so check the connector still gives it.
+    tools = tool_names()
+    for case in positive:
+        tool = case.get("tool")
+        if tool not in tools:
+            found.append(f"combined: test case {case.get('description')!r} names unknown tool "
+                         f"{tool!r}")
+            continue
+        answer = connector_answer(tool, case.get("arguments", {}))
+        if answer is None:
+            found.append(f"combined: test case {case.get('description')!r}: the connector "
+                         f"returned an error")
+            continue
+        for key, wanted in case.get("expect", {}).items():
+            got = (answer.get("matches") or [{}])[0].get("department") \
+                if key == "first_department" else answer.get(key)
+            if got != wanted:
+                found.append(f"combined: test case {case.get('description')!r} expects {key} = "
+                             f"{wanted}, the connector returns {got}")
+    for case in positive + negative:
+        for key in ("description", "prompt", "expected_behavior"):
+            if not case.get(key):
+                found.append(f"combined: a test case is missing {key}")
+    return found
+
+
+def combined_manifest(combined, shared):
+    executive = json.load(open(os.path.join(ROOT, "plugins", "executive", ".claude-plugin",
+                                            "plugin.json"), encoding="utf-8"))
+    review = {
+        "test_cases": {
+            "positive": [{"description": c["description"], "prompt": c["prompt"],
+                          "tools_triggered": c["tool"],
+                          "expected_behavior": c["expected_behavior"]}
+                         for c in combined["positive"]],
+            "negative": [{"description": c["description"], "prompt": c["prompt"],
+                          "expected_behavior": c["expected_behavior"]}
+                         for c in combined["negative"]],
+        },
+        "commerce": False,
+        "commerce_description": combined["commerce_description"],
+    }
+    if combined.get("demo_recording_url"):
+        review["demo_recording_url"] = combined["demo_recording_url"]
+    return {
+        "$schema": shared["schema"],
+        "name": combined["name"],
+        "version": combined["version"],
+        "description": "Sixteen business departments of reusable skills, with hosted calculators "
+                       "for runway, unit economics, test sizing, estimates, quota capacity and "
+                       "staffing.",
+        "author": executive["author"],
+        "repository": executive.get("repository", ""),
+        "license": "MIT",
+        "homepage": shared["homepage"],
+        "extensions": {
+            "com.openai": {
+                "interface": {
+                    "displayName": combined["display_name"],
+                    "shortDescription": combined["short_description"],
+                    "longDescription": combined["long_description"],
+                    "developerName": executive["author"]["name"],
+                    "category": shared["category"],
+                    "capabilities": combined["capabilities"],
+                    "websiteURL": shared["website_url"],
+                    "supportURL": shared["support_url"],
+                    "privacyPolicyURL": shared["privacy_policy_url"],
+                    "termsOfServiceURL": shared["terms_of_service_url"],
+                    "logo": "./assets/icon.png",
+                    "composerIcon": "./assets/icon.png",
+                    "defaultPrompt": combined["default_prompts"],
+                },
+                "review": review,
+                "publication": {
+                    "countries": shared.get("countries", []),
+                    "release_notes": combined["release_notes"],
+                },
+            }
+        },
+    }
+
+
+def combined_mcp():
+    # No sign-in: every tool is a calculator over numbers the user gives, so `auth.type` is "none".
+    # The key is required in every uploaded ZIP.
+    return {
+        "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+        "mcpServers": {
+            "headcount": {
+                "type": "streamable-http",
+                "url": CONNECTOR_URL,
+                "extensions": {"com.openai": {"auth": {"type": "none"}}},
+            }
+        },
+    }
+
+
+def combined_package(combined, shared):
+    out_dir = os.path.join(ROOT, "dist", "chatgpt")
+    os.makedirs(out_dir, exist_ok=True)
+    name = combined["name"]
+    out = os.path.join(out_dir, f"{name}-{combined['version']}.zip")
+    entries = {
+        f"{name}/plugin.json":
+            (json.dumps(combined_manifest(combined, shared), indent=2) + "\n").encode("utf-8"),
+        f"{name}/mcp.json": (json.dumps(combined_mcp(), indent=2) + "\n").encode("utf-8"),
+        f"{name}/LICENSE": open(os.path.join(ROOT, "LICENSE"), "rb").read(),
+        f"{name}/assets/icon.png": open(os.path.join(ROOT, "listings", shared["icon"]), "rb").read(),
+    }
+    for _, skill, path in skill_dirs():
+        for file in sorted(glob.glob(os.path.join(path, "**", "*"), recursive=True)):
+            if os.path.isfile(file) and "__pycache__" not in file:
+                rel = os.path.relpath(file, path).replace(os.sep, "/")
+                entries[f"{name}/skills/{skill}/{rel}"] = open(file, "rb").read()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+        for entry in sorted(entries):
+            archive.writestr(zipfile.ZipInfo(entry, EPOCH), entries[entry],
+                             compress_type=zipfile.ZIP_DEFLATED)
+    count = sum(1 for entry in entries if entry.endswith("/SKILL.md"))
+    print(f"{name} {combined['version']}: {count} skills and the connector → "
+          f"{os.path.relpath(out, ROOT)} ({os.path.getsize(out) // 1024} KiB)")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("department", nargs="?", help="listed department to package")
     parser.add_argument("--all", action="store_true", help="every listed department")
     parser.add_argument("--check", action="store_true", help="validate listings; write nothing")
+    parser.add_argument("--combined", action="store_true",
+                        help="the combined plugin with the connector")
     args = parser.parse_args()
 
     shared, listings = load()
+    combined = load_combined()
     if args.check:
         found = [p for d in sorted(listings) for p in problems(d, listings[d], shared)]
+        if combined:
+            found += combined_problems(combined, shared)
         for problem in found:
             print(f"  {problem}")
-        print(f"chatgpt listings: {len(listings)} checked, {len(found)} problems")
+        print(f"chatgpt listings: {len(listings)} checked"
+              f"{' plus the combined plugin' if combined else ''}, {len(found)} problems")
         return 1 if found else 0
+
+    if args.combined:
+        if not combined:
+            sys.exit("build-listing: no [combined] table in listings/chatgpt.toml")
+        found = combined_problems(combined, shared)
+        if found:
+            sys.exit("build-listing: " + "; ".join(found))
+        combined_package(combined, shared)
+        return 0
 
     wanted = sorted(listings) if args.all else ([args.department] if args.department else [])
     if not wanted:
