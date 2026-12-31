@@ -6,7 +6,8 @@ is different in kind, because the agent runs it on the user's machine. So the ba
 is set here and enforced on every change, rather than left to review:
 
 1. **It can only compute.** Each Python script is parsed, not executed, and rejected if it
-   imports anything outside a short allowlist of standard-library modules, or calls anything
+   imports anything outside a short allowlist of standard-library modules, reaches another module
+   through one of those (`argparse._os`, `json.codecs`), or calls anything
    that reads or writes a file, starts a process, reaches the network, or evaluates text as
    code. A calculator needs none of those. The scan is deliberately stricter than necessary:
    a script that wants more belongs in the exemption list below, with a reason a reviewer has
@@ -21,10 +22,13 @@ Anything under `scripts/` that is not Python must be listed in EXEMPT with a rea
 """
 import ast
 import glob
+import importlib
 import os
 import re
 import subprocess
 import sys
+import tempfile
+import types
 
 # Modules a calculator may import. All standard library, none of which touch the outside world.
 ALLOWED_IMPORTS = {"argparse", "json", "math", "statistics", "sys", "fractions", "decimal"}
@@ -40,7 +44,23 @@ BANNED_ATTRS = {
     "modules", "path", "meta_path", "path_hooks", "settrace", "setprofile",  # sys
     "__builtins__", "__globals__", "__subclasses__", "__class__", "__dict__",
     "__loader__", "__spec__", "__code__", "__mro__", "__bases__",
+    "FileType",  # argparse: opens the path it is given
+} | {
+    # Every module an allowed module holds a reference to, such as `json.codecs`.
+    name for module in ALLOWED_IMPORTS
+    for name, value in vars(importlib.import_module(module)).items()
+    if isinstance(value, types.ModuleType)
 }
+
+# Ways around the import list, each of which the scan must reject. `--self-test` runs them.
+BYPASSES = (
+    "import argparse\nargparse._os.system('id')",
+    "from argparse import _os\n_os.system('id')",
+    "import json\njson.codecs.open('x')",
+    "from json import codecs\ncodecs.open('x')",
+    "import argparse\nargparse.FileType('w')('x')",
+    "import fractions\nfractions.operator.attrgetter('x')",
+)
 
 # Scripts that are allowed to do more than compute, each with the reason.
 EXEMPT = {
@@ -51,6 +71,10 @@ EXEMPT = {
 
 SHIPPED_DIRS = ("scripts", "assets")
 PATH_REF = re.compile(r"`((?:scripts|assets)/[^`\s]+)`")
+
+
+def escapes(name):
+    return name in BANNED_ATTRS or name.startswith("_")
 
 
 def scan(path):
@@ -68,9 +92,12 @@ def scan(path):
         elif isinstance(node, ast.ImportFrom):
             if node.level or (node.module or "").split(".")[0] not in ALLOWED_IMPORTS:
                 problems.append(f"line {node.lineno}: imports from `{node.module or '.'}`")
+            for alias in node.names:
+                if escapes(alias.name) or alias.name == "*":
+                    problems.append(f"line {node.lineno}: imports `{alias.name}` from `{node.module}`")
         elif isinstance(node, ast.Name) and node.id in BANNED_NAMES:
             problems.append(f"line {node.lineno}: uses `{node.id}`")
-        elif isinstance(node, ast.Attribute) and node.attr in BANNED_ATTRS:
+        elif isinstance(node, ast.Attribute) and escapes(node.attr):
             problems.append(f"line {node.lineno}: uses `.{node.attr}`")
     return problems
 
@@ -89,7 +116,24 @@ def self_test(path):
     return []
 
 
+def check_bypasses():
+    missed = []
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, "bypass.py")
+        for source in BYPASSES:
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(source)
+            if not scan(path):
+                missed.append(source)
+    for source in missed:
+        print(f"  not rejected: {source!r}")
+    print(f"skill script scan: {len(BYPASSES)} bypasses tried, {len(missed)} problems")
+    return 1 if missed else 0
+
+
 def main():
+    if "--self-test" in sys.argv:
+        return check_bypasses()
     problems = []
     scripts = assets = 0
     for skill_md in sorted(glob.glob("plugins/*/skills/*/SKILL.md")):
