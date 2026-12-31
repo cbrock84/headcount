@@ -90,7 +90,12 @@
 <h2>Add it to your assistant</h2>
 <p class="prose">This skill ships in the Marketing department, with 18 others.</p>
 <div class="panel">
+<h3><a href="https://claude.ai">Claude</a></h3>
+<p><a href="https://claude.ai/customize/plugins/id/baef6d82-5fb9-4d92-bafb-5561de903cdd%40anthropic-plugin-directory?via=directory">Add Headcount: Go-to-Market to Claude</a> from the Claude plugin directory. It includes the Marketing department.</p>
 <h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<p>From your terminal, on version 2.1.292 or later:</p>
+<pre><code>claude plugin install marketing --marketplace cbrock84/headcount</code></pre>
+<p>On an earlier version, from inside a session:</p>
 <pre><code>/plugin marketplace add cbrock84/headcount
 /plugin install marketing@headcount</code></pre>
 <h3>ChatGPT and Codex</h3>
@@ -103,7 +108,10 @@ copilot plugin install marketing@headcount</code></pre>
 <h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
 <p>Gemini CLI installs one skill at a time:</p>
 <pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/marketing/skills/visual-content</code></pre>
-<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+<h3><a href="https://github.com/vercel-labs/skills">Skills CLI</a></h3>
+<p>This skill on its own:</p>
+<pre><code>npx skills add cbrock84/headcount --skill visual-content</code></pre>
+<p class="note">The department skills are identical in every tool. The Claude directory plugins carry light wording changes and leave out the calculator scripts. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
 </div>
 <h2>What the skill tells the assistant</h2>
 <p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/marketing/skills/visual-content/SKILL.md">View the source on GitHub</a>.</p>

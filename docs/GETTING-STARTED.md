@@ -4,18 +4,37 @@ This is a library of expertise, packaged as sixteen independently installable de
 install the ones you need, and the relevant specialist loads itself when you ask something in its
 territory.
 
-It runs in [Claude Code](https://claude.com/claude-code) and in ChatGPT and Codex. The skills are
-the same files in both — only the manifests differ, and both sets are generated from the same tree,
-so a fix reaches both at once.
+It runs in [Claude](https://claude.ai), [Claude Code](https://claude.com/claude-code), ChatGPT and
+Codex, and every edition is generated from the same tree. The department skills are the same files
+in each tool. The Claude directory plugins carry light wording changes and leave out the calculator
+scripts and `executive:agent-hierarchy`.
 
 Nothing here changes your project. Installing a department adds skills to the assistant — it does
 not write to your repository, add dependencies, or run anything on its own.
 
 ## Install
 
+### Claude
+
+Four plugins in the Claude plugin directory cover the sixteen departments by area. Open one and add
+it; there is no command to run.
+
+<!-- BEGIN GENERATED: claude-listings -->
+- [Add Headcount: Leadership & Risk to Claude](https://claude.ai/customize/plugins/id/ed4da5c6-d9c8-46fd-bd56-7347f44a1da4%40anthropic-plugin-directory?via=directory) — 38 skills: the Office of the CEO, corporate strategy, the program office, legal and risk, and security
+- [Add Headcount: Go-to-Market to Claude](https://claude.ai/customize/plugins/id/baef6d82-5fb9-4d92-bafb-5561de903cdd%40anthropic-plugin-directory?via=directory) — 48 skills: marketing, demand generation, revenue, and customer experience
+- [Add Headcount: Finance, People & Ops to Claude](https://claude.ai/customize/plugins/id/2a6dac72-5b3c-4c3d-88ea-e400b003d8d6%40anthropic-plugin-directory?via=directory) — 44 skills: finance, operations, people, and data and analytics
+- [Add Headcount: Product & Technology to Claude](https://claude.ai/customize/plugins/id/bbd6c9a6-d420-41fb-aa3d-c820bd5ef614%40anthropic-plugin-directory?via=directory) — 42 skills: product, technology, and IT operations
+<!-- END GENERATED: claude-listings -->
+
 ### Claude Code
 
-Add the marketplace once:
+From your terminal, on version 2.1.292 or later, one command installs a department:
+
+```
+claude plugin install security --marketplace cbrock84/headcount
+```
+
+On an earlier version, work from inside a session. Add the marketplace once:
 
 ```
 /plugin marketplace add cbrock84/headcount
@@ -69,6 +88,14 @@ gemini skills install https://github.com/cbrock84/headcount.git --path plugins/s
 
 These three follow each tool's published format and have not been run end to end by this
 project. The README says the same.
+
+### One skill at a time
+
+The open source [skills CLI](https://github.com/vercel-labs/skills) installs a single skill:
+
+```
+npx skills add cbrock84/headcount --skill threat-modeling
+```
 
 **Install what you will use, not everything.** Sixteen departments is a lot of surface, and a
 smaller set produces sharper triggering. You can add more at any point.

@@ -26,6 +26,7 @@ site to another domain changes only the canonical links, the sitemap and llms.tx
 """
 import glob
 import html
+import importlib.util
 import json
 import os
 import re
@@ -214,8 +215,20 @@ def _listings():
         return tomllib.load(handle).get("listing", {})
 
 
+def _claude_listings():
+    """The Claude plugin directory listing for each department, and the skills it leaves out."""
+    spec = importlib.util.spec_from_file_location(
+        "build_claude_directory", os.path.join(_here, "build-claude-directory.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    by_dept = {dept: (bundle["title"], module.LISTING_URL.format(bundle["directory_id"]))
+               for bundle in module.BUNDLES.values() for dept in bundle["departments"]}
+    return by_dept, module.EXCLUDED_SKILLS
+
+
 def collect():
     sources, listings = _sources(), _listings()
+    claude, claude_excluded = _claude_listings()
     found = sorted((os.path.basename(os.path.dirname(os.path.dirname(m)))
                     for m in glob.glob("plugins/*/.claude-plugin/plugin.json")),
                    key=lambda d: META[d][0])
@@ -239,12 +252,14 @@ def collect():
                 "path": path,
                 "dir": os.path.dirname(path),
                 "sources": sources.get(f"{slug}:{name}", []),
+                "in_claude": name not in claude_excluded,
             })
         listing = listings.get(slug, {})
         depts.append({
             "slug": slug, "title": META[slug][1], "exec": META[slug][2],
             "reviewer": slug in REVIEWER, "about": manifest["description"],
             "version": manifest["version"], "skills": skills,
+            "claude_name": claude[slug][0], "claude_url": claude[slug][1],
             "chatgpt_name": listing.get("display_name"),
             "chatgpt_url": listing.get("directory_url"),
         })
@@ -431,7 +446,20 @@ def install(dept, skill=None):
     skill page shows its department's steps and says so."""
     slug = dept["slug"]
     parts = ['<div class="panel">']
+    parts.append('<h3><a href="https://claude.ai">Claude</a></h3>')
+    if skill and not skill["in_claude"]:
+        parts.append("<p>This skill sets up a coding agent, so the Claude directory plugin leaves it "
+                     "out. Use the Claude Code steps below.</p>")
+    else:
+        left_out = [s["name"] for s in dept["skills"] if not s["in_claude"]]
+        without = f", except <code>{'</code>, <code>'.join(left_out)}</code>" if left_out else ""
+        parts.append(f'<p><a href="{esc(dept["claude_url"])}">Add {esc(dept["claude_name"])} to '
+                     f'Claude</a> from the Claude plugin directory. It includes the '
+                     f'{esc(dept["title"])} department{without}.</p>')
     parts.append('<h3><a href="https://claude.com/claude-code">Claude Code</a></h3>')
+    parts.append("<p>From your terminal, on version 2.1.292 or later:</p>")
+    parts.append(f"<pre><code>claude plugin install {slug} --marketplace {REPO}</code></pre>")
+    parts.append("<p>On an earlier version, from inside a session:</p>")
     parts.append(f"<pre><code>/plugin marketplace add {REPO}\n/plugin install {slug}@headcount</code></pre>")
     parts.append("<h3>ChatGPT and Codex</h3>")
     if dept["chatgpt_url"]:
@@ -457,7 +485,13 @@ def install(dept, skill=None):
     else:
         parts.append("<p>Gemini CLI installs one skill at a time. Each skill page below has its "
                      "command.</p>")
-    parts.append('<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini '
+    if skill:
+        parts.append('<h3><a href="https://github.com/vercel-labs/skills">Skills CLI</a></h3>')
+        parts.append("<p>This skill on its own:</p>")
+        parts.append(f"<pre><code>npx skills add {REPO} --skill {skill['name']}</code></pre>")
+    parts.append('<p class="note">The department skills are identical in every tool. The Claude '
+                 "directory plugins carry light wording changes and leave out the calculator scripts. "
+                 "The Copilot, Cursor and Gemini "
                  "steps follow each tool's published format and have not been run end to end here.</p>")
     parts.append("</div>")
     return "\n".join(parts)
@@ -569,7 +603,7 @@ def dept_page(dept):
 def index_page(depts):
     url = f"{SITE}/skills/"
     total = sum(len(d["skills"]) for d in depts)
-    lede = (f"{total} skills in {len(depts)} departments, for Claude Code, ChatGPT, Codex, GitHub "
+    lede = (f"{total} skills in {len(depts)} departments, for Claude, Claude Code, ChatGPT, Codex, GitHub "
             "Copilot CLI, Cursor and Gemini CLI. Free and open source. Each one loads only when a "
             "request calls for it.")
     main = ['<p class="eyebrow">Skill directory</p>',
@@ -607,7 +641,7 @@ def llms(depts):
     lines = ["# Headcount", "",
              f"> {total} open-source skills in {len(depts)} departments that give an AI assistant "
              "the working method of each function in a company, from finance to security. They "
-             "install as plugins in Claude Code, ChatGPT, Codex, GitHub Copilot CLI, Cursor and "
+             "install as plugins in Claude, Claude Code, ChatGPT, Codex, GitHub Copilot CLI, Cursor and "
              "Gemini CLI. MIT licensed.", "",
              f"Each skill is one Markdown file. Browse them at {SITE}/skills/ or install from "
              f"https://github.com/{REPO}.", ""]

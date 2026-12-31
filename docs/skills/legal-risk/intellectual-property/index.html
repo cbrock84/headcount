@@ -90,7 +90,12 @@
 <h2>Add it to your assistant</h2>
 <p class="prose">This skill ships in the Legal &amp; Risk department, with 7 others.</p>
 <div class="panel">
+<h3><a href="https://claude.ai">Claude</a></h3>
+<p><a href="https://claude.ai/customize/plugins/id/ed4da5c6-d9c8-46fd-bd56-7347f44a1da4%40anthropic-plugin-directory?via=directory">Add Headcount: Leadership &amp; Risk to Claude</a> from the Claude plugin directory. It includes the Legal &amp; Risk department.</p>
 <h3><a href="https://claude.com/claude-code">Claude Code</a></h3>
+<p>From your terminal, on version 2.1.292 or later:</p>
+<pre><code>claude plugin install legal-risk --marketplace cbrock84/headcount</code></pre>
+<p>On an earlier version, from inside a session:</p>
 <pre><code>/plugin marketplace add cbrock84/headcount
 /plugin install legal-risk@headcount</code></pre>
 <h3>ChatGPT and Codex</h3>
@@ -103,7 +108,10 @@ copilot plugin install legal-risk@headcount</code></pre>
 <h3><a href="https://geminicli.com/docs/cli/skills/">Gemini CLI</a></h3>
 <p>Gemini CLI installs one skill at a time:</p>
 <pre><code>gemini skills install https://github.com/cbrock84/headcount.git --path plugins/legal-risk/skills/intellectual-property</code></pre>
-<p class="note">The skill is identical in every tool. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
+<h3><a href="https://github.com/vercel-labs/skills">Skills CLI</a></h3>
+<p>This skill on its own:</p>
+<pre><code>npx skills add cbrock84/headcount --skill intellectual-property</code></pre>
+<p class="note">The department skills are identical in every tool. The Claude directory plugins carry light wording changes and leave out the calculator scripts. The Copilot, Cursor and Gemini steps follow each tool's published format and have not been run end to end here.</p>
 </div>
 <h2>What the skill tells the assistant</h2>
 <p class="note">The full text, as it installs. <a href="https://github.com/cbrock84/headcount/blob/main/plugins/legal-risk/skills/intellectual-property/SKILL.md">View the source on GitHub</a>.</p>

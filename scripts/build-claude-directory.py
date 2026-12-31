@@ -35,9 +35,14 @@ import re
 import sys
 
 ROOT = "claude-directory"
+# `directory_id` is assigned by the Claude plugin directory when a plugin is submitted, so it is
+# added by hand and nothing in this tree can derive it. It is not part of the bundle: build-readme.py
+# and build-site.py read it to link each listing.
+LISTING_URL = "https://claude.ai/customize/plugins/id/{}%40anthropic-plugin-directory?via=directory"
 BUNDLES = {
     "headcount-leadership": {
         "title": "Headcount: Leadership & Risk",
+        "directory_id": "ed4da5c6-d9c8-46fd-bd56-7347f44a1da4",
         "summary": "the Office of the CEO, corporate strategy, the program office, legal and risk, and security",
         "short": "the CEO's office, strategy, program office, legal and risk, and security",
         "departments": ["executive", "corporate-strategy", "pmo", "legal-risk", "security"],
@@ -45,6 +50,7 @@ BUNDLES = {
     },
     "headcount-go-to-market": {
         "title": "Headcount: Go-to-Market",
+        "directory_id": "baef6d82-5fb9-4d92-bafb-5561de903cdd",
         "summary": "marketing, demand generation, revenue, and customer experience",
         "short": "marketing, demand generation, revenue, and customer experience",
         "departments": ["marketing", "demand-generation", "revenue", "customer-experience"],
@@ -52,6 +58,7 @@ BUNDLES = {
     },
     "headcount-operations": {
         "title": "Headcount: Finance, People & Ops",
+        "directory_id": "2a6dac72-5b3c-4c3d-88ea-e400b003d8d6",
         "summary": "finance, operations, people, and data and analytics",
         "short": "finance, operations, people, and data and analytics",
         "departments": ["finance", "operations", "people", "data-analytics"],
@@ -59,6 +66,7 @@ BUNDLES = {
     },
     "headcount-product-technology": {
         "title": "Headcount: Product & Technology",
+        "directory_id": "bbd6c9a6-d420-41fb-aa3d-c820bd5ef614",
         "summary": "product, technology, and IT operations",
         "short": "product, technology, and IT operations",
         "departments": ["product", "technology", "it-operations"],
