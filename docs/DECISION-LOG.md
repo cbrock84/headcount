@@ -1994,8 +1994,10 @@ OpenAI does not let an existing skills-only listing gain a connector, so the com
 D51 is a new listing, `headcount`, rather than an update to Executive or Technology. It carries all
 173 department skills under one namespace (no names collide, and `--check` fails if two ever do)
 plus `mcp.json` pointing at `https://mcp.chrisbrockllc.com/mcp` with `auth.type` `"none"`, since
-every tool is a calculator over numbers the user gives. Its version is the newest department
-version it carries. The five positive test cases state the connector's actual answers, and
+every tool is a calculator over numbers the user gives. Each skill's generated handoff block says
+to use another department's skill rather than add its plugin, and `references/departments.md` is
+left out, as in the Claude directory plugins (D57). Its version is the newest department version it
+carries. The five positive test cases state the connector's actual answers, and
 `build-listing.py --check` runs each one against the connector code, so a calculator change that
 moves a number fails the check until the case is updated. The sixteen department listings stay as
 they are; whether to retire them once Headcount is live is a separate decision.

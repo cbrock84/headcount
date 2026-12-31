@@ -194,6 +194,14 @@ MAX_IDENTITY, MAX_SKILL_DESCRIPTION = 64, 1024
 COMBINED_REQUIRED = ("name", "version", "display_name", "short_description", "long_description",
                      "default_prompts", "capabilities", "release_notes", "commerce_description")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+# build-handoff.py tells a department's skills that every other department installs separately, and
+# lists the install steps in `references/departments.md`. In this package they are all present, so
+# the block says to use them and the list is left out, as in the Claude directory plugins (D57).
+HANDOFF = re.compile(r"(<!-- BEGIN GENERATED: handoff -->\n).*?"
+                     r"(\n<!-- END GENERATED: handoff -->)", re.S)
+HANDOFF_LIST = "references/departments.md"
+SEPARATE = re.compile(r"installs separately|installs on its own|references/departments\.md"
+                      r"|from the plugin directory|/plugin install ")
 
 
 def departments():
@@ -223,6 +231,25 @@ def skill_dirs():
                                                   "SKILL.md"))):
             found.append((department, os.path.basename(os.path.dirname(path)),
                           os.path.dirname(path)))
+    return found
+
+
+def combined_skill_files(name):
+    """Every skill file the combined package ships, as (path in the package, bytes)."""
+    handoff = ("## Other departments\n\nA skill written as `department:skill` belongs to another "
+               f"department. Every department is in this plugin, so use that skill, as `{name}:skill`.")
+    found = []
+    for _, skill, path in skill_dirs():
+        for file in sorted(glob.glob(os.path.join(path, "**", "*"), recursive=True)):
+            rel = os.path.relpath(file, path).replace(os.sep, "/")
+            if not os.path.isfile(file) or "__pycache__" in file or rel == HANDOFF_LIST:
+                continue
+            with open(file, "rb") as handle:
+                data = handle.read()
+            if rel == "SKILL.md":
+                data = HANDOFF.sub(lambda block: block[1] + handoff + block[2],
+                                   data.decode("utf-8")).encode("utf-8")
+            found.append((f"skills/{skill}/{rel}", data))
     return found
 
 
@@ -322,6 +349,11 @@ def combined_problems(combined, shared):
         if len(description) > MAX_SKILL_DESCRIPTION:
             found.append(f"combined: {department}/{name} description is {len(description)} "
                          f"characters, limit {MAX_SKILL_DESCRIPTION}")
+    separate = [path for path, data in combined_skill_files(combined.get("name", ""))
+                if path.endswith(".md") and SEPARATE.search(data.decode("utf-8"))]
+    if separate:
+        found.append(f"combined: {len(separate)} files tell the reader to install a department on "
+                     f"its own, the first is {separate[0]}")
     positive, negative = combined.get("positive", []), combined.get("negative", [])
     if len(positive) != POSITIVE:
         found.append(f"combined: {len(positive)} positive test cases, OpenAI wants {POSITIVE}")
@@ -436,11 +468,8 @@ def combined_package(combined, shared):
         f"{name}/LICENSE": open(os.path.join(ROOT, "LICENSE"), "rb").read(),
         f"{name}/assets/icon.png": open(os.path.join(ROOT, "listings", shared["icon"]), "rb").read(),
     }
-    for _, skill, path in skill_dirs():
-        for file in sorted(glob.glob(os.path.join(path, "**", "*"), recursive=True)):
-            if os.path.isfile(file) and "__pycache__" not in file:
-                rel = os.path.relpath(file, path).replace(os.sep, "/")
-                entries[f"{name}/skills/{skill}/{rel}"] = open(file, "rb").read()
+    for path, data in combined_skill_files(name):
+        entries[f"{name}/{path}"] = data
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
         for entry in sorted(entries):
             archive.writestr(zipfile.ZipInfo(entry, EPOCH), entries[entry],
