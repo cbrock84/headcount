@@ -1,7 +1,7 @@
 {
   "name": "operations",
   "description": "Program management, process design, vendor and supplier management, and operational delivery.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "Chris Brock"
   },

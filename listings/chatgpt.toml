@@ -131,7 +131,7 @@ default_prompts = [
 release_notes = "First release in the directory."
 
 [listing.operations]
-version = "1.2.0"
+version = "1.2.1"
 display_name = "Headcount: Operations"
 short_description = "Your operations department"
 long_description = "Design a process that holds under load, manage vendors, and run incidents without improvising. Headcount Operations includes twelve reusable skills covering process design, operating cadence, capacity and demand planning, vendor management, procurement, service levels, incident management, quality, business continuity, supply chain and logistics, and facilities. Use it to produce a process map with owners and handoffs, a vendor scorecard, or a continuity plan for a named failure. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
@@ -143,7 +143,7 @@ default_prompts = [
 release_notes = "First release in the directory."
 
 [listing.security]
-version = "1.2.0"
+version = "1.2.1"
 display_name = "Headcount: Security"
 short_description = "Your security department"
 long_description = "Threat-model a system, review an architecture, and respond to an incident in the right order. Headcount Security includes eight reusable skills covering threat modeling, security architecture review, access and identity, data protection and encryption, detection and monitoring, vulnerability management, and incident response. Use it to produce a threat model with ranked risks, a review of a design with blocking findings called out, or an incident response plan. It reviews what you describe and does not scan or test systems. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
@@ -155,7 +155,7 @@ default_prompts = [
 release_notes = "First release in the directory."
 
 [listing.legal-risk]
-version = "1.2.0"
+version = "1.2.1"
 display_name = "Headcount: Legal & Risk"
 short_description = "Your legal and risk department"
 long_description = "Review a contract for what it commits you to, map your privacy obligations, and keep a risk register that drives decisions. Headcount Legal & Risk includes eight reusable skills covering contract review, privacy and data protection, enterprise risk, corporate governance, regulatory compliance, intellectual property, and disputes and legal holds. Use it to produce a clause-by-clause issues list, a summary of which privacy rules apply and why, or a ranked risk register. It gives general information to prepare for, not replace, advice from a qualified lawyer. Works with information you provide and tools available in ChatGPT. Part of the Headcount department skill collection, created by Chris Brock."
