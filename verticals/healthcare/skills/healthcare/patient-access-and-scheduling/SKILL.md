@@ -69,8 +69,8 @@ A hospital emergency department must give an appropriate medical screening exam 
 in and asks for care, and stabilize an emergency condition (42 CFR 489.24).
 
 - Screening and treatment may not wait for questions about payment or insurance.
-- Prior authorization may not be sought from the insurer until screening and stabilizing treatment
-  have begun.
+- Prior authorization may not be sought from the insurer until the screening exam is complete and
+  any stabilizing treatment has begun.
 - Registration may proceed only when it does not delay care or discourage the patient from staying.
 
 The violation is often a script or a sign, not a refusal. Read the intake script aloud as someone who
