@@ -268,7 +268,7 @@ description = "Cash runway with a downside case"
 prompt = "We have $600,000 in the bank, $40,000 a month in revenue and $90,000 a month in costs. How many months of runway do we have, and what if revenue falls 30%?"
 tool = "calculate_runway"
 arguments = { cash = 600000, monthly_revenue = 40000, monthly_costs = 90000, downside_revenue_cut = 0.3 }
-expect = { runway_months_plan = 12, runway_months_downside = 9 }
+expect = { runway_months_plan = 12, runway_months_downside = 9, net_burn_first_month = 50000 }
 expected_behavior = "Calls calculate_runway once and reports 12 months of runway under the plan and 9 months if revenue falls 30%, with the $50,000 first-month net burn."
 
 [[combined.positive]]
@@ -276,7 +276,7 @@ description = "Unit economics and payback"
 prompt = "A customer pays $120 a month, costs us $30 a month to serve, costs $900 to acquire, and 3% of customers cancel each month. What are our payback and LTV to CAC?"
 tool = "calculate_unit_economics"
 arguments = { price = 120, variable_cost = 30, cac = 900, monthly_churn = 0.03 }
-expect = { payback_months_ignoring_churn = 10.0, payback_months_with_churn = 12, ltv_to_cac = 2.22 }
+expect = { contribution_per_month = 90, contribution_margin = 0.75, payback_months_ignoring_churn = 10.0, payback_months_with_churn = 12, ltv_to_cac = 2.22, horizon_months = 36 }
 expected_behavior = "Calls calculate_unit_economics once and reports $90 monthly contribution (75% margin), payback of 10 months ignoring churn and 12 months with churn, and LTV to CAC of 2.22 over a 36-month horizon."
 
 [[combined.positive]]
@@ -284,7 +284,7 @@ description = "A/B test sample size"
 prompt = "Our checkout converts at 4%. How many visitors do we need to detect a 10% relative lift, and how long will it take at 5,000 visitors a day?"
 tool = "calculate_test_sample_size"
 arguments = { baseline = 0.04, relative_lift = 0.10, daily_visitors = 5000 }
-expect = { visitors_per_variant = 39475, weeks_to_run = 3 }
+expect = { visitors_per_variant = 39475, visitors_total = 78950, significance_level = 0.05, power = 0.8, weeks_to_run = 3 }
 expected_behavior = "Calls calculate_test_sample_size once and reports 39,475 visitors per variant (78,950 in total) at 5% significance and 80% power, which takes 3 weeks at 5,000 visitors a day."
 
 [[combined.positive]]
@@ -292,7 +292,7 @@ description = "Contact-center staffing"
 prompt = "We get 120 calls an hour, each takes 6 minutes, and we want 80% answered within 20 seconds. Shrinkage is 30%. How many agents do we need?"
 tool = "calculate_queue_staffing"
 arguments = { contacts_per_hour = 120, handle_seconds = 360, answer_within_seconds = 20, service_level = 0.8, shrinkage = 0.3 }
-expect = { people_working_at_once = 16, people_to_schedule = 23 }
+expect = { people_working_at_once = 16, people_to_schedule = 23, service_level_achieved = 0.836 }
 expected_behavior = "Calls calculate_queue_staffing once and reports 16 agents working at once and 23 to schedule after 30% shrinkage, with about 84% of calls answered within 20 seconds."
 
 [[combined.positive]]
