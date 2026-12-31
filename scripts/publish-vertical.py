@@ -43,7 +43,8 @@ def run(command, cwd=None, check=True):
     result = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
     if check and result.returncode != 0:
         tail = (result.stderr or result.stdout).strip().splitlines()[-3:]
-        raise RuntimeError(f"{' '.join(command[:3])} ... failed: " + " | ".join(tail))
+        # Never the arguments: `git_auth` puts the token in them.
+        raise RuntimeError(f"{os.path.basename(command[0])} failed: " + " | ".join(tail))
     return result
 
 

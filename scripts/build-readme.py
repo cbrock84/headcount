@@ -120,6 +120,31 @@ def _listings():
             for d, _, _ in ORDER if d in listed]
 
 
+def _pack_lines():
+    """The industry packs that are published, read from each vertical's own config.
+
+    Only a vertical with `publish = true` is listed, the same switch `publish-vertical.py` pushes
+    on, so the README cannot link a repository nothing has been published to.
+    """
+    import tomllib
+    packs = []
+    for path in sorted(glob.glob("verticals/*/vertical.toml")):
+        with open(path, "rb") as handle:
+            config = tomllib.load(handle)
+        if config.get("repo", {}).get("publish") is True:
+            packs.append(config)
+    if not packs:
+        return []
+    lines = ["## Industry packs", "",
+             "The same organization made specific to one industry. Each pack is its own repository,"
+             " generated from this one on every release, and installs in place of the core.", ""]
+    for config in packs:
+        vertical, url = config["vertical"], config["repo"]["url"]
+        name = vertical.get("name", f"headcount-{vertical['slug']}")
+        lines.append(f"- **[{name}]({url})** — {vertical['tagline']}")
+    return lines + [""]
+
+
 def _chatgpt_lines():
     live = [(name, url) for name, url in _listings() if url]
     waiting = sum(1 for _, url in _listings() if not url)
@@ -320,6 +345,7 @@ out = [
     "Install as many departments as the project needs. Skills are addressed as `department:skill` —",
     "`security:threat-modeling`, `finance:unit-economics` — so names never collide.",
     "",
+    *_pack_lines(),
     "## Use",
     "",
     "Skills load themselves when a request matches. Ask a question in the department's territory and the",

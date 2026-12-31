@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "An agent organization structured as a C-suite hierarchy. Each department installs independently so only the relevant function loads.",
-    "version": "1.1.0"
+    "version": "1.2.1"
   },
   "plugins": [
     {

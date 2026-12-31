@@ -17,6 +17,40 @@ run() {
   if "$@"; then :; else fail=1; printf '  FAILED\n'; fi
 }
 
+# Claude Code gives an installed user a new copy only when the version changes, so a skill edited
+# without a bump never reaches them. Compared with main, or on main with the commit before.
+versions_bumped() {
+  local base dept manifest bad=0
+  base=$(git merge-base HEAD origin/main) || { echo "  needs origin/main and full history"; return 1; }
+  if [ "$base" = "$(git rev-parse HEAD)" ]; then base=$(git rev-parse --verify HEAD^) || return 1; fi
+  for dept in $(git diff --name-only "$base" -- 'plugins/*/skills/*' | cut -d/ -f2 | sort -u); do
+    manifest="plugins/$dept/.claude-plugin/plugin.json"
+    [ -f "$manifest" ] || continue
+    if [ "$(git show "$base:$manifest" 2>/dev/null | grep '"version"')" = "$(grep '"version"' "$manifest")" ]; then
+      echo "  $dept: skills changed, version did not — bump it in plugin.json, marketplace.json and listings/chatgpt.toml"
+      bad=1
+    fi
+  done
+  return "$bad"
+}
+
+# Moving another agent's file into your own surface is a change to theirs.
+guard_catches_moves() {
+  local guard="$PWD/plugins/executive/skills/agent-hierarchy/scripts/agent-guard.mjs" repo caught=1
+  repo=$(mktemp -d)
+  (
+    cd "$repo" && git init -q . && mkdir -p docs a b && echo text > b/file.md &&
+    printf '```roster\nalpha builder installed\nbeta builder installed\n```\n```surface:alpha\na/**\n```\n```surface:beta\nb/**\n```\n' > docs/AGENT-SURFACES.md &&
+    git add -A && git -c user.name=t -c user.email=t@example.com commit -qm base && git mv b/file.md a/file.md
+  ) || { rm -rf "$repo"; return 1; }
+  # Captured, not piped: the guard exits 1 when it works, which pipefail would report as a failure.
+  [[ "$(cd "$repo" && node "$guard" diff alpha 2>&1)" == *"belongs to beta"* ]] && caught=0
+  rm -rf "$repo"
+  return "$caught"
+}
+
+run "Changed skills have a new version" versions_bumped
+run "Surface guard catches a file moved between owners" guard_catches_moves
 run "Surface map is coherent" \
   node plugins/executive/skills/agent-hierarchy/scripts/agent-guard.mjs check
 run "Skill frontmatter is valid" \
@@ -57,6 +91,8 @@ run "No two skills claim the same request" \
   python3 scripts/check-overlap.py
 run "Eval cases and scorecard are current" \
   python3 scripts/run-evals.py check
+run "Skill script scan rejects the known bypasses" \
+  python3 scripts/check-skill-scripts.py --self-test
 run "Skill scripts only compute, pass their self-tests, and are referenced" \
   python3 scripts/check-skill-scripts.py
 run "Verticals emit and pass their own checks" \
