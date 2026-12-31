@@ -84,6 +84,19 @@ class Protocol(unittest.TestCase):
         self.assertEqual(mcp.handle_body("[]")[1]["error"]["code"], -32600)
         self.assertEqual(mcp.handle({"id": 1, "method": "ping"})["error"]["code"], -32600)
 
+    def test_domain_check(self):
+        path = "/.well-known/openai-apps-challenge"
+        # No token yet: the path does not exist.
+        self.assertEqual(mcp.respond("GET", path, "")[0], 404)
+        self.assertEqual(mcp.respond("GET", path, "", challenge="")[0], 404)
+        # With one, the body is the token alone, as plain text.
+        status, headers, text = mcp.respond("GET", path, "", challenge=" abc123\n")
+        self.assertEqual((status, text), (200, "abc123"))
+        self.assertTrue(headers["Content-Type"].startswith("text/plain"))
+        self.assertEqual(mcp.respond("POST", path, "", challenge="abc123")[0], 404)
+        # The token changes nothing else.
+        self.assertEqual(mcp.respond("GET", "/", "", challenge="abc123")[2], mcp.HOME)
+
     def test_a_body_too_large_to_be_a_message_is_refused(self):
         self.assertEqual(mcp.respond("POST", "/mcp", " " * 1_000_001)[0], 413)
         self.assertTrue(mcp.too_deep("[" * 51))
@@ -403,7 +416,7 @@ class OverHttp(unittest.TestCase):
 class Worker(unittest.TestCase):
     """The Cloudflare side, checked without its runtime."""
 
-    def fetch(self, body, size=None, **headers):
+    def fetch(self, body, size=None, method="POST", path="/mcp", env=None, **headers):
         """What entry.py answers, with stand-ins for the `workers` module and its request.
 
         A missing header comes back as a falsy object that is not None, as JavaScript's `null` does
@@ -426,11 +439,14 @@ class Worker(unittest.TestCase):
             def get(self, name, default=None):
                 return dict.get(self, name, JsNull())
         request = types.SimpleNamespace(
-            method="POST", url="https://example.com/mcp?x=1", text=text,
+            method=method, url=f"https://example.com{path}?x=1", text=text,
             headers=Headers({"Content-Length": str(len(body) if size is None else size), **headers}))
         with mock.patch.dict(sys.modules, workers=workers):
             sys.modules.pop("entry", None)
-            response = asyncio.run(importlib.import_module("entry").Default().fetch(request))
+            worker = importlib.import_module("entry").Default()
+            # The runtime sets `env`. A variable that is not set reads as missing.
+            worker.env = types.SimpleNamespace(**(env or {}))
+            response = asyncio.run(worker.fetch(request))
         return response.status, response.body, bool(read)
 
     def test_entry_point(self):
@@ -440,6 +456,12 @@ class Worker(unittest.TestCase):
         self.assertEqual(self.fetch(ping, **{"MCP-Protocol-Version": "2025-06-18"})[0], 200)
         # A body over the limit is refused by its stated size, without being read.
         self.assertEqual(self.fetch(ping, size=1_000_001), (413, None, False))
+
+    def test_domain_check_token_comes_from_the_worker_variable(self):
+        path = "/.well-known/openai-apps-challenge"
+        self.assertEqual(self.fetch("", method="GET", path=path)[0], 404)
+        self.assertEqual(self.fetch("", method="GET", path=path, env={"OPENAI_APPS_CHALLENGE": "tok"})[:2],
+                         (200, "tok"))
 
     def test_every_data_file_is_uploaded(self):
         # Wrangler uploads the Python files by itself, and any other file only when a rule names it.

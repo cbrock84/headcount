@@ -42,4 +42,5 @@ Every tool is marked read-only, not destructive, and closed world.
     node connector/tests/smoke.mjs http://127.0.0.1:8787   # any running copy, local or deployed
 
 The endpoint speaks MCP over streamable HTTP, stateless: each POST to `/mcp` gets one JSON reply.
-Deploying it to Cloudflare at `https://mcp.chrisbrockllc.com/mcp` is the next change.
+It runs on Cloudflare at `https://mcp.chrisbrockllc.com/mcp`; [DEPLOY.md](DEPLOY.md) says how it gets
+there and how OpenAI's domain check is served.

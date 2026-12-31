@@ -47,7 +47,9 @@ loader = unittest.TestLoader()
 tests = unittest.TestSuite()
 for case in unittest.defaultTestLoader.loadTestsFromModule(test_connector):
     for test in case:
-        if type(test).__name__ != "OverHttp" and test.id() != "test_connector.Worker.test_entry_point":
+        # The Worker tests that call entry.py through asyncio.run; step 2 makes the same requests.
+        awaits = {"test_entry_point", "test_domain_check_token_comes_from_the_worker_variable"}
+        if type(test).__name__ != "OverHttp" and test.id().split(".")[-1] not in awaits:
             tests.addTest(test)
 result = unittest.TextTestRunner(verbosity=1).run(tests)
 f"{result.testsRun} {len(result.failures) + len(result.errors)}"
@@ -73,10 +75,18 @@ function request(method, path, body, headers = {}) {
     text: async () => body ?? "",
   };
 }
-const fetch = pyodide.runPython("lambda request: entry.Default().fetch(request)");
+// The runtime hands the Worker its variables as a JavaScript object in `env`.
+const start = pyodide.runPython(`
+def start(request, env):
+    worker = entry.Default()
+    worker.env = env
+    return worker.fetch(request)
+start
+`);
+const fetch = (request, env = {}) => start(request, env);
 const checks = [];
-async function expect(label, req, test) {
-  const response = await fetch(req);
+async function expect(label, req, test, env) {
+  const response = await fetch(req, env);
   const status = response.status;
   const body = response.body ?? "";
   let ok;
@@ -109,6 +119,10 @@ await expect("tools/call with no version header", request("POST", "/mcp", rpc({ 
 await expect("unsupported version header", request("POST", "/mcp", rpc({ id: 6, method: "ping" }), { "MCP-Protocol-Version": "1999-01-01" }),
   (s) => s === 400);
 await expect("oversized body", request("POST", "/mcp", "x", { "Content-Length": "100000000" }), (s) => s === 413);
+const challenge = "/.well-known/openai-apps-challenge";
+await expect("domain check, no token set", request("GET", challenge), (s) => s === 404);
+await expect("domain check, token set", request("GET", challenge),
+  (s, b) => s === 200 && b === "tok-123", { OPENAI_APPS_CHALLENGE: "tok-123" });
 
 const failed = broken + checks.filter((ok) => !ok).length;
 console.log(`\npyodide: ${ran} tests and ${checks.length} worker requests, ${failed} problems`);

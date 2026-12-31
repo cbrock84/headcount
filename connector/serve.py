@@ -23,7 +23,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         body = self.rfile.read(length).decode("utf-8", "replace") if length else ""
         status, headers, text = respond(self.command, self.path.split("?")[0], body,
-                                        self.headers.get("MCP-Protocol-Version"))
+                                        self.headers.get("MCP-Protocol-Version"),
+                                        getattr(self.server, "challenge", None))
         data = text.encode("utf-8")
         self.send_response(status)
         for key, value in headers.items():
@@ -40,17 +41,20 @@ class Handler(BaseHTTPRequestHandler):
             super().log_message(*args)
 
 
-def make_server(port, quiet=False):
+def make_server(port, quiet=False, challenge=None):
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     server.quiet = quiet
+    server.challenge = challenge
     return server
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--port", type=int, default=8787)
+    parser.add_argument("--challenge", default=os.environ.get("OPENAI_APPS_CHALLENGE"),
+                        help="OpenAI domain check token to serve (default: $OPENAI_APPS_CHALLENGE)")
     args = parser.parse_args()
-    server = make_server(args.port)
+    server = make_server(args.port, challenge=args.challenge)
     print(f"Headcount MCP server on http://127.0.0.1:{args.port}/mcp")
     try:
         server.serve_forever()

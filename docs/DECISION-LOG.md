@@ -1976,3 +1976,14 @@ directory copies now swap those web addresses for equivalent official pages, rep
 calculator section with the same calculation done by hand, and reword the `$X` text and the
 remaining download words. `--check` covers every category the portal has named, ignores the
 generated-file comments, and fails when a wording change stops matching its source.
+
+## D59: The connector goes online at mcp.chrisbrockllc.com through the Cloudflare API (2026-12-31)
+
+Chris approved merging the connector and putting it online. It runs as the Worker `headcount-mcp`
+in the Chris Brock LLC account, on the custom domain `mcp.chrisbrockllc.com` only (no workers.dev
+or preview addresses), with Workers Logs and traces off so the privacy notice can say no request
+logs are kept. The first deploy goes through the Cloudflare API from the merged `main`, because no
+Cloudflare token exists for GitHub yet; later deploys use the manual `connector-deploy` workflow.
+The Worker keeps the runtime's own `workers` module (`disable_python_external_sdk`), since it has
+no packages to vendor. OpenAI's domain check is served from a Worker variable, unset until the
+plugin draft gives a token. Submitting the plugin still needs Chris's yes.

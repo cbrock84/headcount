@@ -499,6 +499,9 @@ def handle_body(body, version=None):
 # --- HTTP --------------------------------------------------------------------------------------
 
 MCP_PATH = "/mcp"
+# OpenAI checks that the server's domain is ours by fetching this path. It must answer with the token
+# from the plugin portal and nothing else. Until a token is set, the path does not exist.
+CHALLENGE_PATH = "/.well-known/openai-apps-challenge"
 CORS = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -511,11 +514,14 @@ HOME = (
 )
 
 
-def respond(method, path, body, version=None):
-    """Answer one HTTP request. `version` is its MCP-Protocol-Version header.
+def respond(method, path, body, version=None, challenge=None):
+    """Answer one HTTP request. `version` is its MCP-Protocol-Version header. `challenge` is the
+    domain check token from OpenAI's plugin portal, or None before there is one.
 
     Returns (status, headers, body text)."""
     path = path.rstrip("/") or "/"
+    if path == CHALLENGE_PATH and challenge and method in ("GET", "HEAD"):
+        return 200, {"Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store"}, challenge.strip()
     if path == MCP_PATH:
         if method == "OPTIONS":
             return 204, dict(CORS), ""

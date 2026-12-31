@@ -5,6 +5,9 @@ from workers import Response, WorkerEntrypoint
 
 from headcount_mcp import LIMIT, respond
 
+# The name of the Worker variable that holds OpenAI's domain check token. See connector/DEPLOY.md.
+CHALLENGE = "OPENAI_APPS_CHALLENGE"
+
 
 def header(request, name):
     """A request header as text, or None when the request has none.
@@ -16,6 +19,12 @@ def header(request, name):
     return value if isinstance(value, str) else None
 
 
+def setting(env, name):
+    """A Worker variable as text, or None when it is not set (JavaScript's `undefined`)."""
+    value = getattr(env, name, None)
+    return value if isinstance(value, str) and value.strip() else None
+
+
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
         size = header(request, "Content-Length")
@@ -23,5 +32,6 @@ class Default(WorkerEntrypoint):
             return Response(None, status=413)
         body = await request.text() if request.method == "POST" else ""
         status, headers, text = respond(request.method, urlparse(request.url).path, body,
-                                        header(request, "MCP-Protocol-Version"))
+                                        header(request, "MCP-Protocol-Version"),
+                                        setting(getattr(self, "env", None), CHALLENGE))
         return Response(text if text else None, status=status, headers=headers)

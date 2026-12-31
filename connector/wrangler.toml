@@ -1,5 +1,5 @@
-# The Headcount MCP server as a Cloudflare Worker. Deploying, the domain route and the domain-check
-# file are the next change; this file only names the Worker and its entry point.
+# The Headcount MCP server as a Cloudflare Worker. Deploy it only with the `connector-deploy`
+# workflow; connector/DEPLOY.md says what has to be in place first.
 name = "headcount-mcp"
 main = "src/entry.py"
 compatibility_date = "2026-11-01"
@@ -7,8 +7,26 @@ compatibility_date = "2026-11-01"
 # by pywrangler. This Worker needs no packages, so it keeps the runtime's own copy instead.
 compatibility_flags = ["python_workers", "disable_python_external_sdk"]
 
+# The one public address. Deploying creates its DNS record in the chrisbrockllc.com zone, which must
+# be in the same Cloudflare account. No workers.dev address, so there is one URL to review and support.
+routes = [{ pattern = "mcp.chrisbrockllc.com", custom_domain = true }]
+workers_dev = false
+preview_urls = false
+
+# The privacy notice says no request logs are kept. Keep Workers Logs and traces off to match it.
+[observability]
+enabled = false
+
+[observability.logs]
+enabled = false
+invocation_logs = false
+
 # Only the Python files are uploaded by themselves. The department finder reads this one.
 [[rules]]
 type = "Text"
 globs = ["departments.json"]
 fallthrough = true
+
+# OPENAI_APPS_CHALLENGE, the domain check token from OpenAI's plugin portal, is set as a Worker
+# variable at deploy time (see DEPLOY.md). It is not secret, since anyone can fetch it, but it is not
+# known until the plugin draft exists, so it is not written here.
