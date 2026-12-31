@@ -95,6 +95,10 @@ run "Skill script scan rejects the known bypasses" \
   python3 scripts/check-skill-scripts.py --self-test
 run "Skill scripts only compute, pass their self-tests, and are referenced" \
   python3 scripts/check-skill-scripts.py
+run "Connector copies of the calculators are current" \
+  python3 connector/build.py --check
+run "Connector serves its seven tools correctly" \
+  python3 connector/tests/test_connector.py
 run "Verticals emit and pass their own checks" \
   python3 scripts/build-vertical.py --all --verify
 run "Manifests parse" \

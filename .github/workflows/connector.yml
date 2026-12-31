@@ -1,0 +1,47 @@
+name: connector
+
+# Runs the connector in Cloudflare's own Workers runtime (`wrangler dev`, local, no account) and
+# under plain Pyodide, then talks to it the way an MCP client does. Kept apart from `checks`
+# because it downloads Wrangler, Pyodide and Cloudflare's Pyodide bundle; every other check runs
+# offline. Nothing here deploys: `wrangler dev` serves on the runner and stops with the job.
+on:
+  pull_request:
+    paths: ["connector/**", "plugins/*/skills/*/scripts/**", ".github/workflows/connector.yml"]
+  push:
+    branches: [main]
+    paths: ["connector/**", "plugins/*/skills/*/scripts/**", ".github/workflows/connector.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: python3 connector/build.py --check
+      - name: Install Wrangler and Pyodide in a scratch directory
+        run: npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund wrangler@4 pyodide
+      - name: Test suite and entry point under Pyodide
+        working-directory: ${{ runner.temp }}/tools
+        run: node "$GITHUB_WORKSPACE/connector/tests/run-in-pyodide.mjs"
+      - name: Start the Worker in the local Workers runtime
+        working-directory: connector
+        run: |
+          "$RUNNER_TEMP/tools/node_modules/.bin/wrangler" dev --ip 127.0.0.1 --port 8787 > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+          for _ in $(seq 1 90); do
+            curl -fsS http://127.0.0.1:8787/ > /dev/null 2>&1 && exit 0
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/wrangler.log"
+          exit 1
+      - name: Talk to it as an MCP client
+        run: node connector/tests/smoke.mjs http://127.0.0.1:8787
+      - name: Wrangler log
+        if: always()
+        run: cat "$RUNNER_TEMP/wrangler.log" 2>/dev/null || true
