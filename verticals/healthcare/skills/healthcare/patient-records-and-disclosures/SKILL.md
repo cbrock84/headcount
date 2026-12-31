@@ -83,8 +83,8 @@ until the doctor has called" is not an exception by itself.
 ## When records go to the wrong place
 
 Treat it as a presumed breach until a documented assessment shows a low probability of compromise.
-The four factors: what the information was, who received it, whether it was actually viewed, and how
-far the risk was reduced.
+The four factors: what the information was, who received it, whether it was actually acquired or
+viewed, and how far the risk was reduced.
 
 Call the recipient at once, because mitigation counts and loses value by the hour. Then hand it to
 the privacy officer. `security:incident-response` holds the notification clocks.
