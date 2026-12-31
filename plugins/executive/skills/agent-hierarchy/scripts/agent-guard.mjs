@@ -293,24 +293,16 @@ function changedPaths(base) {
   // and octal-escapes non-ASCII bytes, so `plugins/finance/skills/a b.md` arrives as
   // `"plugins/finance/skills/a b.md"` and fails the prefix test below — the guard then reports
   // no violation for a file squarely inside another agent's surface. NUL-delimited output is
-  // the raw byte path, and it also removes the need to guess where a ` -> ` is a rename arrow
-  // rather than part of a filename.
+  // the raw byte path. `--no-renames` on both, because a rename is reported by its destination:
+  // moving a file out of another agent's surface has to show as the deletion it is.
   if (base) {
-    return execFileSync('git', ['diff', '--name-only', '-z', `${base}...HEAD`], { encoding: 'utf8' })
+    return execFileSync('git', ['diff', '--name-only', '--no-renames', '-z', `${base}...HEAD`], { encoding: 'utf8' })
       .split('\0').filter(Boolean);
   }
   // Default: the working tree, because a builder has not committed. That is the point
   // at which this is worth running.
-  const records = execFileSync('git', ['status', '--porcelain', '-z'], { encoding: 'utf8' })
-    .split('\0').filter(Boolean);
-  const paths = [];
-  for (let i = 0; i < records.length; i += 1) {
-    const status = records[i].slice(0, 2);
-    paths.push(records[i].slice(3));
-    // A rename or copy writes the destination in this record and the source in the next one.
-    if (status.includes('R') || status.includes('C')) i += 1;
-  }
-  return paths;
+  return execFileSync('git', ['status', '--porcelain', '--no-renames', '-z'], { encoding: 'utf8' })
+    .split('\0').filter(Boolean).map((record) => record.slice(3));
 }
 
 function diff(agentId, base) {
