@@ -138,7 +138,7 @@ only for that skill.
 | What | Characters | Tokens, about |
 |---|---|---|
 | Every skill's full instructions | 925,166 | 231,300 |
-| Their references, templates and calculators | 567,795 | 141,900 |
+| Their references, templates and calculators | 570,219 | 142,600 |
 | What is loaded up front with all 16 departments installed | 70,238 | 17,600 |
 | What is loaded up front with one department installed | 2,631 to 7,630 | 700 to 1,900 |
 

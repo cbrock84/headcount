@@ -54,6 +54,7 @@ Every check CI runs, in one script — the workflow calls this same file, so the
 
 | Check | What it enforces |
 |---|---|
+| Version bump | A department whose skills changed since `main` has a new version, or installed users never receive the change |
 | Surface map | Every tracked path has exactly one owner |
 | Skill frontmatter | `name` equals the directory name, lowercase-hyphenated, unique, description substantial |
 | Provenance | No license headers, copyright notices, license-named files, or font assets |
