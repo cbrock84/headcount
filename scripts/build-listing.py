@@ -294,6 +294,18 @@ def combined_problems(combined, shared):
     if combined.get("version") and version_key(combined["version"]) < version_key(newest):
         found.append(f"combined: version {combined['version']} is behind the newest department "
                      f"version, {newest}")
+    # The package records the department versions it carries. A department that moves changes
+    # the package, so its new version must be recorded here, which is the signal to raise the
+    # combined version too: one package version, one set of contents (D60).
+    recorded = combined.get("departments", {})
+    for department in departments():
+        current = json.load(open(os.path.join(ROOT, "plugins", department, ".claude-plugin",
+                                              "plugin.json"), encoding="utf-8"))["version"]
+        if recorded.get(department) != current:
+            found.append(f"combined: {department} is {current}, [combined.departments] records "
+                         f"{recorded.get(department)}; record it and raise the combined version")
+    for department in sorted(set(recorded) - set(departments())):
+        found.append(f"combined: [combined.departments] names {department}, which does not exist")
     stated = re.search(r"includes ([\w-]+(?: [\w-]+)*?) reusable skills",
                        combined.get("long_description", ""))
     if stated:
@@ -434,11 +446,21 @@ def combined_manifest(combined, shared):
                 "review": review,
                 "publication": {
                     "countries": shared.get("countries", []),
-                    "release_notes": combined["release_notes"],
+                    "release_notes": combined_release_notes(combined),
                 },
             }
         },
     }
+
+
+def combined_release_notes(combined):
+    """The release notes, with `{departments}` filled from the recorded department versions."""
+    by_version = {}
+    for department, version in sorted(combined.get("departments", {}).items()):
+        by_version.setdefault(version, []).append(department)
+    parts = [f"{', '.join(names)} {version}" for version, names in
+             sorted(by_version.items(), key=lambda item: version_key(item[0]))]
+    return combined["release_notes"].format(departments="; ".join(parts))
 
 
 def combined_mcp():

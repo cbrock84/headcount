@@ -236,6 +236,10 @@ release_notes = "First release in the directory."
 # OpenAI wants exactly five positive and three negative test cases for a plugin with a connector,
 # imported from the package. The expected results below are the connector's own answers to these
 # inputs, so a change to a calculator that moves a number fails `--check` until the case is updated.
+# `[combined.departments]` records the department versions the package carries. `--check` fails
+# when a department's manifest moves past what is recorded: update the record and raise `version`.
+# `{departments}` in the release notes is filled from it.
+#
 # `demo_recording_url` stays empty until the walkthrough is recorded; the package builds without it
 # and the portal asks for it at final submission.
 [combined]
@@ -259,9 +263,27 @@ capabilities = [
   "Contact-center staffing by the Erlang C formula",
   "Find the department and skills that own a business question",
 ]
-release_notes = "First release of Headcount as one plugin: all sixteen departments' skills (department versions 1.2.0; Legal & Risk, Operations and Security 1.2.1) and a hosted connector with six read-only business calculators and a department finder."
+release_notes = "First release of Headcount as one plugin: all sixteen departments' skills ({departments}) and a hosted connector with six read-only business calculators and a department finder."
 demo_recording_url = ""
 commerce_description = "Headcount is free. It does not sell products or process payments."
+
+[combined.departments]
+corporate-strategy = "1.2.0"
+customer-experience = "1.2.0"
+data-analytics = "1.2.0"
+demand-generation = "1.2.0"
+executive = "1.2.0"
+finance = "1.2.0"
+it-operations = "1.2.0"
+legal-risk = "1.2.1"
+marketing = "1.2.0"
+operations = "1.2.1"
+people = "1.2.0"
+pmo = "1.2.0"
+product = "1.2.0"
+revenue = "1.2.0"
+security = "1.2.1"
+technology = "1.2.0"
 
 [[combined.positive]]
 description = "Cash runway with a downside case"
