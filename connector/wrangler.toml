@@ -3,7 +3,9 @@
 name = "headcount-mcp"
 main = "src/entry.py"
 compatibility_date = "2026-11-01"
-compatibility_flags = ["python_workers"]
+# Since the 2026-04-21 date, the runtime leaves the `workers` module out and expects a copy vendored
+# by pywrangler. This Worker needs no packages, so it keeps the runtime's own copy instead.
+compatibility_flags = ["python_workers", "disable_python_external_sdk"]
 
 # Only the Python files are uploaded by themselves. The department finder reads this one.
 [[rules]]
