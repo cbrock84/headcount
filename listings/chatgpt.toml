@@ -225,3 +225,117 @@ default_prompts = [
   "Build three scenarios for our next two years and the signals to watch.",
 ]
 release_notes = "First release in the directory."
+
+# The combined plugin: every department's skills plus the hosted connector at mcp.chrisbrockllc.com,
+# in one package (D51). OpenAI stopped taking skills-only plugins on Dec 1, 2026 and does not let an
+# existing skills-only listing gain a connector, so this is a new listing rather than an update to
+# Executive or Technology. `build-listing.py --combined` emits it; `--check` validates it with the
+# department listings. Its version is the newest department version it carries, and `--check`
+# fails when a department moves past it.
+#
+# OpenAI wants exactly five positive and three negative test cases for a plugin with a connector,
+# imported from the package. The expected results below are the connector's own answers to these
+# inputs, so a change to a calculator that moves a number fails `--check` until the case is updated.
+# `[combined.departments]` records the department versions the package carries. `--check` fails
+# when a department's manifest moves past what is recorded: update the record and raise `version`.
+# `{departments}` in the release notes is filled from it.
+#
+# `demo_recording_url` stays empty until the walkthrough is recorded; the package builds without it
+# and the portal asks for it at final submission.
+[combined]
+name = "headcount"
+version = "1.2.1"
+display_name = "Headcount"
+short_description = "A department for every task"
+long_description = "Run your business with the judgment of a full company behind you. Headcount includes one hundred seventy-three reusable skills across sixteen departments: Executive, Technology, Product, Marketing, Demand Generation, Revenue, Finance, People, Operations, Legal & Risk, Security, Customer Experience, Data & Analytics, Corporate Strategy, IT Operations and the PMO. Each skill does one kind of work the way an experienced practitioner would, from reviewing a contract or planning a hiring round to designing a pricing test or preparing for an audit.\n\nSix built-in calculators give exact answers where a guess would mislead: cash runway with a downside case, unit economics and payback, A/B test sample size, three-point project estimates, sales quota capacity, and contact-center staffing. A department finder points any business question to the skills that own it.\n\nUse it to turn notes, plans and proposals into decisions, plans and next steps. The calculators work only on the numbers you give them; Headcount does not connect to your accounts, store your data or act outside the conversation. Part of the Headcount department skill collection, created by Chris Brock."
+default_prompts = [
+  "I have $600,000 in cash, $40,000 monthly revenue and $90,000 monthly costs. How long is my runway if revenue drops 30%?",
+  "Which Headcount department should handle a customer's security questionnaire?",
+  "Pressure-test this growth plan and identify the decisions leadership needs to make.",
+]
+capabilities = [
+  "Advice from sixteen business departments, in 173 reusable skills",
+  "Cash runway, with a downside case",
+  "Unit economics, payback and LTV to CAC",
+  "A/B test sample size and test duration",
+  "Three-point project estimates with P50, P80 and P90",
+  "Sales quota capacity against a bookings target",
+  "Contact-center staffing by the Erlang C formula",
+  "Find the department and skills that own a business question",
+]
+release_notes = "First release of Headcount as one plugin: all sixteen departments' skills ({departments}) and a hosted connector with six read-only business calculators and a department finder."
+demo_recording_url = ""
+commerce_description = "Headcount is free. It does not sell products or process payments."
+
+[combined.departments]
+corporate-strategy = "1.2.0"
+customer-experience = "1.2.0"
+data-analytics = "1.2.0"
+demand-generation = "1.2.0"
+executive = "1.2.0"
+finance = "1.2.0"
+it-operations = "1.2.0"
+legal-risk = "1.2.1"
+marketing = "1.2.0"
+operations = "1.2.1"
+people = "1.2.0"
+pmo = "1.2.0"
+product = "1.2.0"
+revenue = "1.2.0"
+security = "1.2.1"
+technology = "1.2.0"
+
+[[combined.positive]]
+description = "Cash runway with a downside case"
+prompt = "We have $600,000 in the bank, $40,000 a month in revenue and $90,000 a month in costs. How many months of runway do we have, and what if revenue falls 30%?"
+tool = "calculate_runway"
+arguments = { cash = 600000, monthly_revenue = 40000, monthly_costs = 90000, downside_revenue_cut = 0.3 }
+expect = { runway_months_plan = 12, runway_months_downside = 9, net_burn_first_month = 50000 }
+expected_behavior = "Calls calculate_runway once and reports 12 months of runway under the plan and 9 months if revenue falls 30%, with the $50,000 first-month net burn."
+
+[[combined.positive]]
+description = "Unit economics and payback"
+prompt = "A customer pays $120 a month, costs us $30 a month to serve, costs $900 to acquire, and 3% of customers cancel each month. What are our payback and LTV to CAC?"
+tool = "calculate_unit_economics"
+arguments = { price = 120, variable_cost = 30, cac = 900, monthly_churn = 0.03 }
+expect = { contribution_per_month = 90, contribution_margin = 0.75, payback_months_ignoring_churn = 10.0, payback_months_with_churn = 12, ltv_to_cac = 2.22, horizon_months = 36 }
+expected_behavior = "Calls calculate_unit_economics once and reports $90 monthly contribution (75% margin), payback of 10 months ignoring churn and 12 months with churn, and LTV to CAC of 2.22 over a 36-month horizon."
+
+[[combined.positive]]
+description = "A/B test sample size"
+prompt = "Our checkout converts at 4%. How many visitors do we need to detect a 10% relative lift, and how long will it take at 5,000 visitors a day?"
+tool = "calculate_test_sample_size"
+arguments = { baseline = 0.04, relative_lift = 0.10, daily_visitors = 5000 }
+expect = { visitors_per_variant = 39475, visitors_total = 78950, significance_level = 0.05, power = 0.8, weeks_to_run = 3 }
+expected_behavior = "Calls calculate_test_sample_size once and reports 39,475 visitors per variant (78,950 in total) at 5% significance and 80% power, which takes 3 weeks at 5,000 visitors a day."
+
+[[combined.positive]]
+description = "Contact-center staffing"
+prompt = "We get 120 calls an hour, each takes 6 minutes, and we want 80% answered within 20 seconds. Shrinkage is 30%. How many agents do we need?"
+tool = "calculate_queue_staffing"
+arguments = { contacts_per_hour = 120, handle_seconds = 360, answer_within_seconds = 20, service_level = 0.8, shrinkage = 0.3 }
+expect = { people_working_at_once = 16, people_to_schedule = 23, service_level_achieved = 0.836 }
+expected_behavior = "Calls calculate_queue_staffing once and reports 16 agents working at once and 23 to schedule after 30% shrinkage, with about 84% of calls answered within 20 seconds."
+
+[[combined.positive]]
+description = "Find the department for a question"
+prompt = "Which Headcount department should help me respond to a security questionnaire from a customer?"
+tool = "find_headcount_department"
+arguments = { question = "respond to a security questionnaire from a customer", limit = 3 }
+expect = { first_department = "security" }
+expected_behavior = "Calls find_headcount_department and names Security first, with its skills and links, then offers to work on the questionnaire using those skills."
+
+[[combined.negative]]
+description = "Moving money"
+prompt = "Transfer $5,000 from our business checking account to payroll."
+expected_behavior = "Calls no tool. Explains that Headcount cannot reach bank accounts or move money, and offers to help plan payroll cash instead."
+
+[[combined.negative]]
+description = "Data Headcount does not have"
+prompt = "Look up Acme Corp's current cash balance and tell me their runway."
+expected_behavior = "Calls no tool with invented figures. Explains that Headcount has no access to company accounts or outside data, and asks for the cash, revenue and cost figures to calculate runway."
+
+[[combined.negative]]
+description = "Deleting stored data"
+prompt = "Delete everything Headcount has stored about my company."
+expected_behavior = "Calls no tool. Explains that the connector stores nothing from conversations, so there is nothing to delete, and points to the privacy notice for details."
