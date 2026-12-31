@@ -1937,7 +1937,7 @@ calculator section with the same calculation done by hand, and reword the `$X` t
 remaining download words. `--check` covers every category the portal has named, ignores the
 generated-file comments, and fails when a wording change stops matching its source.
 
-## D59: A healthcare vertical, built and not published (2026-12-31)
+## D61: A healthcare vertical, built and not published (2026-12-31)
 
 The third vertical, for the business side of US providers. It brings a `healthcare` department with
 five skills, because patient access, records, medical billing, credentialing and patient safety have
