@@ -245,7 +245,7 @@ display_name = "Headcount"
 short_description = "A department for every task"
 long_description = "Run your business with the judgment of a full company behind you. Headcount includes one hundred seventy-three reusable skills across sixteen departments: Executive, Technology, Product, Marketing, Demand Generation, Revenue, Finance, People, Operations, Legal & Risk, Security, Customer Experience, Data & Analytics, Corporate Strategy, IT Operations and the PMO. Each skill does one kind of work the way an experienced practitioner would, from reviewing a contract or planning a hiring round to designing a pricing test or preparing for an audit.\n\nSix built-in calculators give exact answers where a guess would mislead: cash runway with a downside case, unit economics and payback, A/B test sample size, three-point project estimates, sales quota capacity, and contact-center staffing. A department finder points any business question to the skills that own it.\n\nUse it to turn notes, plans and proposals into decisions, plans and next steps. The calculators work only on the numbers you give them; Headcount does not connect to your accounts, store your data or act outside the conversation. Part of the Headcount department skill collection, created by Chris Brock."
 default_prompts = [
-  "I have $600,000 in cash and burn $50,000 a month. How long is my runway, and what if revenue drops 30%?",
+  "I have $600,000 in cash, $40,000 monthly revenue and $90,000 monthly costs. How long is my runway if revenue drops 30%?",
   "Which Headcount department should handle a customer's security questionnaire?",
   "Pressure-test this growth plan and identify the decisions leadership needs to make.",
 ]
