@@ -29,8 +29,8 @@ It stops at the exam room door. Nothing here advises on diagnosis or treatment.
 
 [repo]
 url = "https://github.com/cbrock84/headcount-healthcare"
-# Not published: `publish = true` is absent on purpose. The repository above does not exist yet, and
-# `scripts/publish-vertical.py` skips a vertical that has not opted in.
+# Opt-in: `scripts/publish-vertical.py` pushes only a vertical that says so here.
+publish = true
 upstream = "https://github.com/cbrock84/headcount"
 
 [[department]]
