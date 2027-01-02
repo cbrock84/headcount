@@ -66,7 +66,10 @@ PORT = load_port()
 
 # Workflows that cannot run downstream. `sources.yml` calls `scripts/check-sources.py`, which stays
 # upstream with the catalog it reads, so the emitted copy failed every Monday in every vertical.
-UPSTREAM_ONLY_WORKFLOWS = ["sources.yml"]
+# The connector and the publishing script stay upstream too.
+UPSTREAM_ONLY_WORKFLOWS = ["sources.yml", "connector.yml", "connector-deploy.yml", "publish-packs.yml"]
+# A repository script as a workflow names it: `scripts/check-all.sh`, `connector/build.py`.
+WORKFLOW_SCRIPT = re.compile(r"[\w-]+(?:/[\w.-]+)*/[\w-]+\.(?:py|sh|mjs|js)\b")
 
 # Copied into the emitted repository verbatim. The three document generators are deliberately not
 # among them: the emitted README is written by this script, so a "README is current" check
@@ -462,8 +465,10 @@ def emit(slug, config, out):
         surfaces = re.sub(rf"^{gone}\s+builder\s+installed\s+\w+\n", "", surfaces, flags=re.M)
         surfaces = re.sub(rf"```surface:{gone}\n.*?```\n\n", "", surfaces, flags=re.S)
         os.remove(os.path.join(out, ".claude", "agents", f"{gone}.md"))
-    # The directory listings stay upstream too, so repo-meta does not claim them downstream.
-    surfaces = surfaces.replace("listings/**\n", "", 1)
+    # The directory listings and the connector stay upstream too, so repo-meta does not claim them
+    # downstream.
+    for gone in ("listings/**\n", "connector/**\n"):
+        surfaces = surfaces.replace(gone, "", 1)
     open(os.path.join(out, "docs", "AGENT-SURFACES.md"), "w", encoding="utf-8").write(surfaces)
     os.makedirs(os.path.join(out, "scripts"))
     for script in EMIT_SCRIPTS:
@@ -515,6 +520,14 @@ def emit(slug, config, out):
                               cwd=out, capture_output=True, text=True)
         if done.returncode != 0:
             die(f"{script} failed in the emitted tree: {done.stdout}{done.stderr}")
+
+    # A workflow whose script stays upstream fails in the emitted repository every time it starts.
+    for path in sorted(glob.glob(os.path.join(out, ".github", "workflows", "*.y*ml"))):
+        text = open(path, encoding="utf-8").read().replace("$GITHUB_WORKSPACE/", "")
+        for script in sorted(set(WORKFLOW_SCRIPT.findall(text))):
+            if not os.path.exists(os.path.join(out, script)):
+                die(f"{os.path.basename(path)} runs {script}, which is not emitted — add the "
+                    f"workflow to UPSTREAM_ONLY_WORKFLOWS")
     return sum(counts.values()), len(departments)
 
 
@@ -602,10 +615,16 @@ def build(slug, verify):
         # The emitted surface map governs the emitted tree, and `agent-guard check` reads
         # `git ls-files` to know what that tree contains. A consumer gets this repository by
         # cloning it, so verify it the same way: initialize and stage, or the check either errors
-        # out (no repository) or passes vacuously against zero tracked files.
+        # out (no repository) or passes vacuously against zero tracked files. Without git's own
+        # variables: a git hook sets GIT_DIR and GIT_INDEX_FILE, and with those the emitted tree
+        # would be staged in the repository being committed to.
+        own = subprocess.run(["git", "rev-parse", "--local-env-vars"], check=True,
+                             capture_output=True, text=True).stdout.split()
+        env = {key: value for key, value in os.environ.items() if key not in own}
         for command in (["git", "init", "-q", "."], ["git", "add", "-A"]):
-            subprocess.run(command, cwd=out, check=True, capture_output=True)
-        result = subprocess.run(["./scripts/check-all.sh"], cwd=out, capture_output=True, text=True)
+            subprocess.run(command, cwd=out, env=env, check=True, capture_output=True)
+        result = subprocess.run(["./scripts/check-all.sh"], cwd=out, env=env,
+                                capture_output=True, text=True)
         if result.returncode != 0:
             print(f"  {name}: emitted repository fails its own checks")
             for line in (result.stdout + result.stderr).splitlines():
