@@ -1,0 +1,450 @@
+# US healthcare provider rules: access, records, billing, enrollment, safety, fraud and abuse.
+#
+# Mapped only to skills in `verticals/healthcare`. Mapping one to a core skill would add it to that
+# skill's generated `references/sources.md` in the core and in the Claude directory plugins, for
+# every reader who has nothing to do with healthcare.
+#
+# The regulations and agency pages are US government works. CPT, the NCQA standards and RCA2 are not:
+# cite them, and never copy a code descriptor or a standard's text. The NCCI files are published by a
+# federal agency but carry CPT codes, so they take the more restrictive class too.
+#
+# Three things here are moving, all from November 2026:
+#   - HIPAA Privacy Rule changes (91 FR 74848) take effect January 19, 2027, compliance July 19, 2027.
+#     Until then 45 CFR part 164 on eCFR shows the old text with a cross-reference to the new.
+#   - Medicare enrollment changes (91 FR 72022) take effect January 4, 2027. The rule's DATES line
+#     said 2026 by mistake; the correction is 91 FR 85227.
+#   - A proposed rule (91 FR 74680) would shorten enrollment reporting to 30 days for every change.
+#     It is a proposal, with comments open to January 19, 2027.
+#
+# Reachability note. Every page was read live on the `checked` date through a page-reading service,
+# because the build container cannot reach these hosts. `check-sources.py --online` has therefore not
+# been run against them from here; the weekly workflow is the first run from an open network.
+
+[[source]]
+id = "hipaa-privacy-final-rule-2026"
+title = "HIPAA Privacy Rule final rule fact sheet, care coordination and individual access"
+publisher = "US Department of Health and Human Services"
+url = "https://www.hhs.gov/hipaa/for-professionals/privacy/changes-support-coordinated-care-individual-engagement-reduce-regulatory-burdens-final-rule.html"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "What the November 2026 final rule changes and when: the 15-day access deadline, fees, identity verification, notices, and the January 19 and July 19, 2027 dates."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-45-164"
+title = "45 CFR part 164, HIPAA security, breach notification and privacy rules"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "The controlling HIPAA text, including patient access at 164.524 and breach notification in subpart D. Check for a cross-reference to a pending change before quoting a deadline."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "hhs-breach-notification"
+title = "Breach Notification Rule"
+publisher = "US Department of Health and Human Services"
+url = "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "When an impermissible disclosure is presumed a breach, the four-factor assessment, and who is notified by when."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "hhs-baa-provisions"
+title = "Sample business associate agreement provisions"
+publisher = "US Department of Health and Human Services"
+url = "https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Who is a business associate and the terms the agreement must contain, with sample language that may be reused."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "hhs-deidentification"
+title = "Guidance on de-identification of protected health information"
+publisher = "US Department of Health and Human Services"
+url = "https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "The two lawful de-identification methods and how the date, age and ZIP code limits work."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "hhs-hipaa-marketing"
+title = "HIPAA Privacy Rule guidance on marketing"
+publisher = "US Department of Health and Human Services"
+url = "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/marketing/index.html"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "When a communication counts as marketing and needs a signed authorization, and the exceptions."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "hhs-online-tracking"
+title = "Use of online tracking technologies by HIPAA covered entities"
+publisher = "US Department of Health and Human Services"
+url = "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/hipaa-online-tracking/index.html"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "When website and app trackers disclose patient information. Part of it was vacated by a court in June 2024, and the page says which part."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-42-2"
+title = "42 CFR part 2, confidentiality of substance use disorder patient records"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-2"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Which programs are covered, what a consent must contain, redisclosure, and the limits on use in legal proceedings."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "hhs-part-2"
+title = "Understanding confidentiality of substance use disorder patient records"
+publisher = "US Department of Health and Human Services"
+url = "https://www.hhs.gov/hipaa/part-2/index.html"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "The agency overview of 42 CFR part 2 and its enforcement."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-45-171"
+title = "45 CFR part 171, information blocking"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-D/part-171"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "What counts as information blocking by a provider, and the conditions each exception requires."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "healthit-information-blocking"
+title = "Information blocking"
+publisher = "HHS, Office of the National Coordinator for Health IT"
+url = "https://healthit.gov/information-blocking/"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Agency explanations and frequently asked questions on information blocking."
+skills = ["healthcare:patient-records-and-disclosures"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-42-489-24"
+title = "42 CFR 489.24, emergency medical screening and stabilization"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-489/subpart-B/section-489.24"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "What a hospital emergency department owes anyone who comes in, and what registration may not delay."
+skills = ["healthcare:patient-access-and-scheduling"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-45-149-610"
+title = "45 CFR 149.610, good faith estimates for uninsured and self-pay patients"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-G/section-149.610"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Who must receive a written estimate, by when, what it contains, and when it must be reissued."
+skills = ["healthcare:patient-access-and-scheduling", "healthcare:medical-billing-and-claims"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cms-nsa-provider-duties"
+title = "Key responsibilities of providers under the No Surprises Act"
+publisher = "Centers for Medicare & Medicaid Services"
+url = "https://www.cms.gov/files/document/nsa-key-responsibilities-providers.pdf"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Balance billing limits, notice and consent, directory accuracy, and patient dispute duties in one summary."
+skills = ["healthcare:patient-access-and-scheduling", "healthcare:medical-billing-and-claims"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-45-92"
+title = "45 CFR part 92, nondiscrimination in health programs (Section 1557)"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-92"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Interpreter and translation duties, notices, telehealth access, and patient care decision support tools at 92.210."
+skills = ["healthcare:patient-access-and-scheduling"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-42-401-305"
+title = "42 CFR 401.305, reporting and returning Medicare overpayments"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-A/part-401/subpart-D/section-401.305"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "When a Medicare overpayment is identified, the 60-day deadline, the investigation suspension, and the 6-year lookback."
+skills = ["healthcare:medical-billing-and-claims", "legal-risk:healthcare-fraud-and-abuse"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-42-424-44"
+title = "42 CFR 424.44, time limits for filing Medicare claims"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-424/subpart-C/section-424.44"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "The one-year Medicare filing limit and its exceptions."
+skills = ["healthcare:medical-billing-and-claims"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cms-claims-manual-29"
+title = "Medicare Claims Processing Manual, chapter 29, appeals of claims decisions"
+publisher = "Centers for Medicare & Medicaid Services"
+url = "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c29.pdf"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Levels, deadlines and contents of an original Medicare appeal."
+skills = ["healthcare:medical-billing-and-claims"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cms-ncci"
+title = "National Correct Coding Initiative edits"
+publisher = "Centers for Medicare & Medicaid Services"
+url = "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits"
+license = "free-to-read"
+jurisdiction = "US"
+authoritative_for = "Which code pairs Medicare will not pay together and the unit limits, updated quarterly. The files contain CPT codes, licensed by the American Medical Association, so cite the edit and do not copy the tables."
+skills = ["healthcare:medical-billing-and-claims"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cms-0057-f"
+title = "Interoperability and Prior Authorization final rule fact sheet (CMS-0057-F)"
+publisher = "Centers for Medicare & Medicaid Services"
+url = "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Which payers must decide prior authorizations within 72 hours or 7 days and give a reason, and what is excluded."
+skills = ["healthcare:medical-billing-and-claims"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cdc-icd-10-cm"
+title = "ICD-10-CM"
+publisher = "US Centers for Disease Control and Prevention, National Center for Health Statistics"
+url = "https://www.cdc.gov/nchs/icd/icd-10-cm/index.html"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "The US diagnosis code set and official guidelines by effective date."
+skills = ["healthcare:medical-billing-and-claims"]
+checked = "2026-12-31"
+
+[[source]]
+id = "ama-cpt"
+title = "CPT coding system"
+publisher = "American Medical Association"
+url = "https://www.ama-assn.org/about/cpt-editorial-panel/purpose-cpt-coding-system-cpt-editorial-panel"
+license = "paywalled"
+jurisdiction = "US"
+authoritative_for = "How procedure codes are created and updated. The code set is copyrighted and licensed: cite a code number, never its descriptor."
+skills = ["healthcare:medical-billing-and-claims"]
+checked = "2026-12-31"
+
+[[source]]
+id = "irs-501r6"
+title = "Billing and collections, section 501(r)(6)"
+publisher = "US Internal Revenue Service"
+url = "https://www.irs.gov/charities-non-profits/billing-and-collections-section-501r6"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "What a nonprofit hospital must do before extraordinary collection actions, with the 120-day and 240-day periods."
+skills = ["healthcare:medical-billing-and-claims"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-42-424-p"
+title = "42 CFR part 424, subpart P, Medicare enrollment"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-424/subpart-P"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Enrollment, effective dates, reporting deadlines at 424.516, revalidation, and grounds for revocation."
+skills = ["healthcare:provider-credentialing-and-enrollment"]
+checked = "2026-12-31"
+
+[[source]]
+id = "fr-2026-medicare-enrollment"
+title = "CY 2027 Home Health final rule, Medicare provider enrollment provisions (91 FR 72022)"
+publisher = "Centers for Medicare & Medicaid Services"
+url = "https://www.federalregister.gov/documents/2026/11/09/2026-22750/calendar-year-2027-home-health-prospective-payment-system-hh-pps-rate-update-requirements-for-the-hh"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Enrollment changes for every provider type despite the title, including revocations that reach back to a missed reporting deadline."
+skills = ["healthcare:provider-credentialing-and-enrollment"]
+checked = "2026-12-31"
+
+[[source]]
+id = "fr-2026-medicare-enrollment-correction"
+title = "Correction to the CY 2027 Home Health final rule (91 FR 85227)"
+publisher = "Centers for Medicare & Medicaid Services"
+url = "https://www.federalregister.gov/documents/2026/12/23/2026-26168/calendar-year-2027-home-health-prospective-payment-system-hh-pps-rate-update-requirements-for-the-hh"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "The correct effective date of the enrollment changes, January 4, 2027."
+skills = ["healthcare:provider-credentialing-and-enrollment"]
+checked = "2026-12-31"
+
+[[source]]
+id = "oig-exclusion-bulletin"
+title = "Special Advisory Bulletin on the effect of exclusion"
+publisher = "HHS Office of Inspector General"
+url = "https://www.oig.hhs.gov/exclusions/special-advisory-bulletin-and-other-guidance/the-effect-of-exclusion-from-participation-in-federal-health-care-programs/"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "What federal programs will not pay for when an excluded person is involved, who to screen, and how often."
+skills = ["healthcare:provider-credentialing-and-enrollment", "legal-risk:healthcare-fraud-and-abuse"]
+checked = "2026-12-31"
+
+[[source]]
+id = "npdb-queries"
+title = "NPDB Guidebook, chapter D, queries"
+publisher = "US Health Resources and Services Administration"
+url = "https://www.npdb.hrsa.gov/guidebook/DOverview.jsp"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "When a hospital must query the National Practitioner Data Bank and what follows when it does not."
+skills = ["healthcare:provider-credentialing-and-enrollment"]
+checked = "2026-12-31"
+
+[[source]]
+id = "npdb-privileges-reports"
+title = "NPDB Guidebook, chapter E, reporting adverse clinical privileges actions"
+publisher = "US Health Resources and Services Administration"
+url = "https://www.npdb.hrsa.gov/guidebook/EClinicalPrivileges.jsp"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Which privileges actions and surrenders are reportable, and which are not."
+skills = ["healthcare:provider-credentialing-and-enrollment"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-42-482"
+title = "42 CFR part 482, conditions of participation for hospitals"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Medical staff and telemedicine credentialing at 482.22, the quality program at 482.21, and patient grievances at 482.13."
+skills = ["healthcare:provider-credentialing-and-enrollment", "healthcare:patient-safety-and-quality"]
+checked = "2026-12-31"
+
+[[source]]
+id = "ncqa-credentialing"
+title = "NCQA credentialing standards"
+publisher = "National Committee for Quality Assurance"
+url = "https://www.ncqa.org/programs/health-plans/credentialing/benefits-support/standards/"
+license = "paywalled"
+jurisdiction = "US"
+authoritative_for = "The accreditation standards many health plans hold credentialing to. Sold by the publisher."
+skills = ["healthcare:provider-credentialing-and-enrollment"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-42-3"
+title = "42 CFR part 3, patient safety organizations and patient safety work product"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-3"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "What safety analysis is privileged, what is excluded from protection, and the disclosure rules."
+skills = ["healthcare:patient-safety-and-quality"]
+checked = "2026-12-31"
+
+[[source]]
+id = "ahrq-rca"
+title = "Root cause analysis primer"
+publisher = "US Agency for Healthcare Research and Quality, PSNet"
+url = "https://psnet.ahrq.gov/primer/root-cause-analysis"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "How root cause analysis works in healthcare and the evidence on why it often produces weak actions."
+skills = ["healthcare:patient-safety-and-quality"]
+checked = "2026-12-31"
+
+[[source]]
+id = "ihi-rca2"
+title = "RCA2, improving root cause analyses and actions to prevent harm"
+publisher = "Institute for Healthcare Improvement"
+url = "https://www.ihi.org/library/tools/rca2-improving-root-cause-analyses-and-actions-prevent-harm"
+license = "registration-required"
+jurisdiction = "US"
+authoritative_for = "Event selection, team make-up, and the hierarchy of action strength. Copyrighted, and downloaded through a form."
+skills = ["healthcare:patient-safety-and-quality"]
+checked = "2026-12-31"
+
+[[source]]
+id = "oig-fraud-abuse-laws"
+title = "Fraud and abuse laws"
+publisher = "HHS Office of Inspector General"
+url = "https://oig.hhs.gov/compliance/physician-education/fraud-abuse-laws/"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Plain explanations of the five main federal laws and the intent each requires."
+skills = ["legal-risk:healthcare-fraud-and-abuse", "healthcare:medical-billing-and-claims"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cms-self-referral"
+title = "Physician self-referral"
+publisher = "Centers for Medicare & Medicaid Services"
+url = "https://www.cms.gov/medicare/regulations-guidance/physician-self-referral"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Designated health services, the annual code list, and the self-referral disclosure protocol."
+skills = ["legal-risk:healthcare-fraud-and-abuse"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-42-411-j"
+title = "42 CFR part 411, subpart J, physician self-referral exceptions"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-411/subpart-J"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "Every element of each self-referral exception, the 90-day writing and signature rule, and payment reconciliation."
+skills = ["legal-risk:healthcare-fraud-and-abuse"]
+checked = "2026-12-31"
+
+[[source]]
+id = "cfr-42-1001-952"
+title = "42 CFR 1001.952, Anti-Kickback Statute safe harbors"
+publisher = "US Government, Office of the Federal Register"
+url = "https://www.ecfr.gov/current/title-42/chapter-V/subchapter-B/part-1001/subpart-C/section-1001.952"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "The conditions of each safe harbor."
+skills = ["legal-risk:healthcare-fraud-and-abuse"]
+checked = "2026-12-31"
+
+[[source]]
+id = "oig-advisory-opinions"
+title = "Advisory opinion process"
+publisher = "HHS Office of Inspector General"
+url = "https://oig.hhs.gov/compliance/advisory-opinions/process/"
+license = "public-domain-usgov"
+jurisdiction = "US"
+authoritative_for = "How to request an opinion, what the agency will answer, and who may rely on one."
+skills = ["legal-risk:healthcare-fraud-and-abuse"]
+checked = "2026-12-31"

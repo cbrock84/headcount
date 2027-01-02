@@ -1987,3 +1987,15 @@ Cloudflare token exists for GitHub yet; later deploys use the manual `connector-
 The Worker keeps the runtime's own `workers` module (`disable_python_external_sdk`), since it has
 no packages to vendor. OpenAI's domain check is served from a Worker variable, unset until the
 plugin draft gives a token. Submitting the plugin still needs Chris's yes.
+
+## D61: A healthcare vertical, built and not published (2026-12-31)
+
+The third vertical, for the business side of US providers. It brings a `healthcare` department with
+five skills, because patient access, records, medical billing, credentialing and patient safety have
+no home in the core (D39). It adds one skill to `legal-risk` and extends seven core skills in place,
+which is the shape D8 described. Three choices are worth recording. HIPAA appears as sections in the
+skills whose advice it changes, not as a compliance program, which is a separate product. Its sources
+map only to its own skills, so no core skill and no directory copy changes. And `publish` is absent
+from its config, so the publishing workflow skips it (D50) until the owner decides otherwise. Two final
+rules from November 2026 take effect during 2027, so the skills state both the old and the new
+patient access deadline with dates; that table needs an edit after July 19, 2027.

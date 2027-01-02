@@ -1,0 +1,44 @@
+# The healthcare vertical: the business side of a US provider organization.
+#
+# Scope is deliberate. It covers the office around care — access, records, billing, credentialing,
+# safety reporting, referral arrangements — for practices, clinics and hospitals. It does not advise
+# on diagnosis or treatment, and it is not a HIPAA compliance program.
+
+[vertical]
+slug = "healthcare"
+name = "headcount-healthcare"
+title = "Healthcare"
+tagline = "An agent organization for medical practices, clinics and hospitals — the full cross-industry core, plus patient access, records, billing, credentialing and patient safety."
+description = "An agent organization for the business side of US healthcare providers. Each department installs independently so only the relevant function loads."
+keywords = ["healthcare", "medical-practice", "revenue-cycle", "credentialing", "patient-safety"]
+rationale = """
+A provider organization runs like a business until money, information or a referral moves, and then
+rules apply that no other industry has. The price is set by a payer, the bill can be recalled years
+later, a clinician cannot be paid for until a payer has enrolled them, and a referral bonus that is
+ordinary in software can be a crime here. A cross-industry core that says nothing about this gives
+confident advice that is wrong.
+
+This vertical keeps every core skill, adds the functions the core has no reason to carry, and
+extends the core skills whose ordinary advice changes in a healthcare setting. Its rules move: two
+final rules published in November 2026 change patient access deadlines and Medicare enrollment
+consequences during 2027. The skills give the date beside a rule that is changing, and send the
+reader to the current regulation before they rely on it.
+
+It stops at the exam room door. Nothing here advises on diagnosis or treatment.
+"""
+
+[repo]
+url = "https://github.com/cbrock84/headcount-healthcare"
+# Not published: `publish = true` is absent on purpose. The repository above does not exist yet, and
+# `scripts/publish-vertical.py` skips a vertical that has not opted in.
+upstream = "https://github.com/cbrock84/headcount"
+
+[[department]]
+name = "healthcare"
+title = "Healthcare"
+description = "Patient access, records and disclosures, medical billing, provider credentialing and enrollment, and patient safety."
+keywords = ["healthcare", "patient-access", "medical-billing", "credentialing", "patient-safety"]
+category = "healthcare"
+
+[emit]
+exclude_departments = []
