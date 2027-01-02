@@ -145,6 +145,21 @@ def _pack_lines():
     return lines + [""]
 
 
+def _claude_lines():
+    """The Claude plugin directory listings, with the skill count each bundle actually holds."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_claude_directory",
+                                                  "scripts/build-claude-directory.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    lines = []
+    for slug, bundle in module.BUNDLES.items():
+        count = len(glob.glob(f"{module.ROOT}/{slug}/skills/*/SKILL.md"))
+        url = module.LISTING_URL.format(bundle["directory_id"])
+        lines.append(f"- [Add {bundle['title']} to Claude]({url}) — {count} skills: {bundle['summary']}")
+    return lines
+
+
 def _chatgpt_lines():
     live = [(name, url) for name, url in _listings() if url]
     waiting = sum(1 for _, url in _listings() if not url)
@@ -308,7 +323,18 @@ out = [
     "",
     "## Install",
     "",
-    "**[Claude Code](https://claude.com/claude-code)**",
+    "**[Claude](https://claude.ai)** — four plugins in the Claude plugin directory, by area:",
+    "",
+    *_claude_lines(),
+    "",
+    "**[Claude Code](https://claude.com/claude-code)** — one department, one command, from your",
+    "terminal (version 2.1.292 or later):",
+    "",
+    "```",
+    "claude plugin install security --marketplace cbrock84/headcount",
+    "```",
+    "",
+    "On an earlier version, from inside a session:",
     "",
     "```",
     "/plugin marketplace add cbrock84/headcount",
@@ -337,8 +363,15 @@ out = [
     "gemini skills install https://github.com/cbrock84/headcount.git --path plugins/security/skills/threat-modeling",
     "```",
     "",
-    "The skills are identical in every tool; only the manifests differ, and every set is generated",
-    "from this tree, so a fix reaches all of them at once. See `AGENTS.md`. The Copilot, Cursor and",
+    "**One skill at a time**, with the open source [skills CLI](https://github.com/vercel-labs/skills):",
+    "",
+    "```",
+    "npx skills add cbrock84/headcount --skill threat-modeling",
+    "```",
+    "",
+    "Every edition is generated from this tree. The department skills are identical in every tool;",
+    "only the manifests differ. The Claude directory plugins carry light wording changes and leave out",
+    "the calculator scripts and `executive:agent-hierarchy`. See `AGENTS.md`. The Copilot, Cursor and",
     "Gemini steps follow each tool's published format and have not been run end to end here; if one",
     "fails for you, [open an issue](https://github.com/cbrock84/headcount/issues).",
     "",
@@ -548,6 +581,14 @@ guide_new = re.sub(
     r"<!-- BEGIN GENERATED: chatgpt-listings -->.*?<!-- END GENERATED: chatgpt-listings -->",
     lambda _: guide_block,
     guide_current,
+    flags=re.S,
+)
+claude_block = ("<!-- BEGIN GENERATED: claude-listings -->\n" + "\n".join(_claude_lines())
+                + "\n<!-- END GENERATED: claude-listings -->")
+guide_new = re.sub(
+    r"<!-- BEGIN GENERATED: claude-listings -->.*?<!-- END GENERATED: claude-listings -->",
+    lambda _: claude_block,
+    guide_new,
     flags=re.S,
 )
 

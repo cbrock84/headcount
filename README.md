@@ -45,7 +45,21 @@ needs rather than all of them at once.
 
 ## Install
 
-**[Claude Code](https://claude.com/claude-code)**
+**[Claude](https://claude.ai)** — four plugins in the Claude plugin directory, by area:
+
+- [Add Headcount: Leadership & Risk to Claude](https://claude.ai/customize/plugins/id/ed4da5c6-d9c8-46fd-bd56-7347f44a1da4%40anthropic-plugin-directory?via=directory) — 38 skills: the Office of the CEO, corporate strategy, the program office, legal and risk, and security
+- [Add Headcount: Go-to-Market to Claude](https://claude.ai/customize/plugins/id/baef6d82-5fb9-4d92-bafb-5561de903cdd%40anthropic-plugin-directory?via=directory) — 48 skills: marketing, demand generation, revenue, and customer experience
+- [Add Headcount: Finance, People & Ops to Claude](https://claude.ai/customize/plugins/id/2a6dac72-5b3c-4c3d-88ea-e400b003d8d6%40anthropic-plugin-directory?via=directory) — 44 skills: finance, operations, people, and data and analytics
+- [Add Headcount: Product & Technology to Claude](https://claude.ai/customize/plugins/id/bbd6c9a6-d420-41fb-aa3d-c820bd5ef614%40anthropic-plugin-directory?via=directory) — 42 skills: product, technology, and IT operations
+
+**[Claude Code](https://claude.com/claude-code)** — one department, one command, from your
+terminal (version 2.1.292 or later):
+
+```
+claude plugin install security --marketplace cbrock84/headcount
+```
+
+On an earlier version, from inside a session:
 
 ```
 /plugin marketplace add cbrock84/headcount
@@ -77,8 +91,15 @@ into `~/.cursor/plugins/local/` and reload the window.
 gemini skills install https://github.com/cbrock84/headcount.git --path plugins/security/skills/threat-modeling
 ```
 
-The skills are identical in every tool; only the manifests differ, and every set is generated
-from this tree, so a fix reaches all of them at once. See `AGENTS.md`. The Copilot, Cursor and
+**One skill at a time**, with the open source [skills CLI](https://github.com/vercel-labs/skills):
+
+```
+npx skills add cbrock84/headcount --skill threat-modeling
+```
+
+Every edition is generated from this tree. The department skills are identical in every tool;
+only the manifests differ. The Claude directory plugins carry light wording changes and leave out
+the calculator scripts and `executive:agent-hierarchy`. See `AGENTS.md`. The Copilot, Cursor and
 Gemini steps follow each tool's published format and have not been run end to end here; if one
 fails for you, [open an issue](https://github.com/cbrock84/headcount/issues).
 

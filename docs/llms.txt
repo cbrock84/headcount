@@ -1,6 +1,6 @@
 # Headcount
 
-> 173 open-source skills in 16 departments that give an AI assistant the working method of each function in a company, from finance to security. They install as plugins in Claude Code, ChatGPT, Codex, GitHub Copilot CLI, Cursor and Gemini CLI. MIT licensed.
+> 173 open-source skills in 16 departments that give an AI assistant the working method of each function in a company, from finance to security. They install as plugins in Claude, Claude Code, ChatGPT, Codex, GitHub Copilot CLI, Cursor and Gemini CLI. MIT licensed.
 
 Each skill is one Markdown file. Browse them at https://cbrock84.github.io/headcount/skills/ or install from https://github.com/cbrock84/headcount.
 
