@@ -90,6 +90,7 @@ Install as many departments as the project needs. Skills are addressed as `depar
 The same organization made specific to one industry. Each pack is its own repository, generated from this one on every release, and installs in place of the core.
 
 - **[headcount-education](https://github.com/cbrock84/headcount-education)** — An agent organization for people who make learning materials — the full cross-industry core, plus standards alignment, materials design and assessment.
+- **[headcount-healthcare](https://github.com/cbrock84/headcount-healthcare)** — An agent organization for medical practices, clinics and hospitals — the full cross-industry core, plus patient access, records, billing, credentialing and patient safety.
 - **[headcount-industrial](https://github.com/cbrock84/headcount-industrial)** — An agent organization for companies that make and ship physical things — the full cross-industry core, plus the plant floor.
 
 ## Use

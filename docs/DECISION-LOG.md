@@ -1999,3 +1999,6 @@ map only to its own skills, so no core skill and no directory copy changes. And 
 from its config, so the publishing workflow skips it (D50) until the owner decides otherwise. Two final
 rules from November 2026 take effect during 2027, so the skills state both the old and the new
 patient access deadline with dates; that table needs an edit after July 19, 2027.
+
+**Update, 2027-01-02.** The owner chose to publish it. The config now says `publish = true`, and the
+pack goes to `cbrock84/headcount-healthcare`.
